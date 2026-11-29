@@ -1,5 +1,9 @@
 // A página de assinar: entra com a mesma conta do app e abre o pagamento do Stripe (cartão ou Pix).
 const $ = (s) => document.querySelector(s);
+// 29/11: a mesma lógica serve /assinar.html e /en/subscribe.html
+const INGLES = document.documentElement.lang === 'en';
+const tr = (pt, en) => (INGLES ? en : pt);
+const LOCAL = INGLES ? 'en-US' : 'pt-BR';
 const cfg = window.TSFX;
 const sb = window.supabase.createClient(cfg.supabaseUrl, cfg.supabaseChave, { auth: { flowType: 'pkce', detectSessionInUrl: true, persistSession: true } });
 const FUNCAO = `${cfg.supabaseUrl}/functions/v1/sfx-ia`;
@@ -14,7 +18,8 @@ function avisar(texto) {
 function mostrarConta(s) {
   sessao = s;
   const email = s?.user?.email;
-  $('#conta-texto').textContent = email ? `Conta: ${email}. É esta conta que será liberada.` : 'Entre com a mesma conta que você usa no app.';
+  $('#conta-texto').textContent = email ? tr(`Conta: ${email}. É esta conta que será liberada.`, `Account: ${email}. This is the account that will be unlocked.`)
+                                       : tr('Entre com a mesma conta que você usa no app.', 'Sign in with the same account you use in the app.');
   $('#entrar').hidden = !!email;
   $('#sair').hidden = !email;
   $('#portal').hidden = !email;
@@ -32,11 +37,12 @@ function retomar() {
   if (botao) irPara(botao, 'checkout', p);
 }
 const parametros = new URLSearchParams(location.search);
-if (parametros.has('pago')) avisar('Pagamento enviado. Assim que ele cair, o plano libera sozinho e você recebe os dados no seu e-mail. Para usar, baixe o app na página inicial e entre com esta mesma conta.');
+if (parametros.has('pago')) avisar(tr('Pagamento enviado. Assim que ele cair, o plano libera sozinho e você recebe os dados no seu e-mail. Para usar, baixe o app na página inicial e entre com esta mesma conta.',
+  "Payment sent. As soon as it goes through, your plan unlocks on its own and you'll get the details by email. To use it, download the app from the home page and sign in with this same account."));
 if (parametros.has('teste')) $('#teste').hidden = false;
-if (parametros.has('cancelou')) avisar('O pagamento não foi concluído. Nada foi cobrado.');
+if (parametros.has('cancelou')) avisar(tr('O pagamento não foi concluído. Nada foi cobrado.', "The payment wasn't completed. You haven't been charged."));
 const escolhido = parametros.get('plano');
-if (escolhido && /^(Pro|Premium|Full)$/.test(escolhido)) {
+if (escolhido && /^(Pro|Premium|Studio|Full)$/.test(escolhido) && document.querySelector(`#plano-${escolhido}`)) {
   $(`#plano-${escolhido}`).classList.add('plano--escolhido');
   $(`#plano-${escolhido}`).scrollIntoView({ block: 'center' });
 }
@@ -46,22 +52,23 @@ async function entrar() {
     provider: 'google',
     options: { redirectTo: location.origin + location.pathname + location.search, queryParams: { prompt: 'select_account' } },
   });
-  if (error) avisar('Não deu para abrir o login do Google. Tente de novo.');
+  if (error) avisar(tr('Não deu para abrir o login do Google. Tente de novo.', "Couldn't open the Google sign-in. Please try again."));
 }
 async function pedir(rota, corpo) {
   const r = await fetch(`${FUNCAO}/${rota}`, {
     method: 'POST',
     headers: { authorization: `Bearer ${sessao.access_token}`, 'content-type': 'application/json' },
-    body: JSON.stringify(corpo),
+    // 29/11: a página diz a moeda (o /en/ cobra em dólar; o Pix de teste é sempre em real)
+    body: JSON.stringify({ ...corpo, moeda: INGLES && corpo.tipo !== 'teste' ? 'usd' : 'brl' }),
   });
   const j = await r.json().catch(() => ({}));
-  if (!r.ok || !j.url) throw new Error(j.erro || j.error?.message || 'Não deu para abrir o pagamento. Tente de novo.');
+  if (!r.ok || !j.url) throw new Error(j.erro || j.error?.message || tr('Não deu para abrir o pagamento. Tente de novo.', "Couldn't open the payment. Please try again."));
   return j.url;
 }
 async function irPara(botao, rota, corpo) {
   const texto = botao.textContent;
   botao.disabled = true;
-  botao.textContent = 'Abrindo…';
+  botao.textContent = tr('Abrindo…', 'Opening…');
   try {
     location.href = await pedir(rota, corpo);
   } catch (e) {
@@ -72,7 +79,7 @@ async function irPara(botao, rota, corpo) {
 }
 // cupom de testador: os créditos entram na conta e o ElevenLabs do estúdio fica liberado por alguns dias
 const CUPOM_PENDENTE = 'tsfx-cupom';
-const data = (d) => new Date(d).toLocaleDateString('pt-BR');
+const data = (d) => new Date(d).toLocaleDateString(LOCAL);
 async function usarCupom(codigo) {
   const b = $('#cupom button');
   b.disabled = true;
@@ -80,8 +87,10 @@ async function usarCupom(codigo) {
     const r = await fetch(`${FUNCAO}/cupom`, { method: 'POST', headers: { authorization: `Bearer ${sessao.access_token}`, 'content-type': 'application/json' },
                                               body: JSON.stringify({ codigo }) });
     const j = await r.json().catch(() => ({}));
-    if (!r.ok) throw new Error(j.erro || 'Não deu para usar o cupom agora. Tente de novo.');
-    avisar(`Pronto: ${j.creditos.toLocaleString('pt-BR')} créditos de IA na sua conta. Até ${data(j.testador_ate)}, você também gera sons pelo ElevenLabs do estúdio, sem chave nenhuma. Baixe o app na página inicial e entre com esta mesma conta.`);
+    if (!r.ok) throw new Error(j.erro || tr('Não deu para usar o cupom agora. Tente de novo.', "Couldn't use the coupon right now. Please try again."));
+    const creditos = j.creditos.toLocaleString(LOCAL), ate = data(j.testador_ate);
+    avisar(tr(`Pronto: ${creditos} créditos de IA na sua conta. Até ${ate}, você também gera sons pelo ElevenLabs do estúdio, sem chave nenhuma. Baixe o app na página inicial e entre com esta mesma conta.`,
+              `Done: ${creditos} AI credits are in your account. Until ${ate}, you can also generate sounds with the studio's ElevenLabs, no key needed. Download the app from the home page and sign in with this same account.`));
     $('#cupom-codigo').value = '';
   } catch (e) { avisar(e.message); }
   b.disabled = false;

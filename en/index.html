@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="../lingua.js"></script>
+<title>Timeline SFX · AI sound design for Mac and Windows</title>
+<meta name="description" content="Timeline SFX watches your video shot by shot, maps everything that needs a sound and builds the sound design in layers, ready for Logic, Pro Tools, Premiere and Resolve.">
+<meta property="og:title" content="Timeline SFX · AI sound design for Mac and Windows">
+<meta property="og:description" content="Automatic SFX. Hand-made craft. For video makers, ad creatives and audio producers.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:url" content="https://www.timelinesfx.com/en/">
+<meta property="og:image" content="https://www.timelinesfx.com/midia/og-timeline-3d-en.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#EFE6D6">
+<link rel="alternate" hreflang="pt-BR" href="https://www.timelinesfx.com/">
+<link rel="alternate" hreflang="en" href="https://www.timelinesfx.com/en/">
+<link rel="alternate" hreflang="x-default" href="https://www.timelinesfx.com/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230B0B0D'/%3E%3Crect x='7' y='14' width='5' height='11' rx='1.5' fill='%23F5C451'/%3E%3Crect x='13.5' y='7' width='5' height='18' rx='1.5' fill='%23F5C451'/%3E%3Crect x='20' y='11' width='5' height='14' rx='1.5' fill='%23F5C451'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=Instrument+Sans:wght@400..700&family=JetBrains+Mono:wght@400;600&family=Sora:wght@800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../estilo.css">
+<script type="importmap">{ "imports": { "three": "../vendor/three.module.min.js" } }</script>
+</head>
+<body>
+<a class="pular" href="#conteudo">Skip to content</a>
+
+<header class="topo">
+  <a class="marca" href="#inicio" aria-label="Timeline SFX, home">
+    <span class="barras" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span class="nome">Timeline <b>SFX</b></span>
+  </a>
+  <nav aria-label="Main">
+    <a href="#como">How it works</a>
+    <a href="#videos">Videos</a>
+    <a href="#aberto">Open model</a>
+    <a href="#valores">Plans</a>
+  </nav>
+  <div class="lingua" role="group" aria-label="Language">
+    <a href="../" hreflang="pt-BR" lang="pt-BR" data-lingua="pt" aria-label="Versão em português">PT</a>
+    <span aria-current="true" title="English">EN</span>
+  </div>
+  <a class="botao botao--tinta botao--p" href="#baixar">Download</a>
+</header>
+
+<main id="conteudo">
+  <section class="heroi" id="inicio">
+    <h1>This ad came in silent.<br>The AI designed <mark>every sound.</mark></h1>
+    <div class="heroi-pe">
+      <p>Timeline SFX is a Mac and Windows app that watches your video shot by shot, maps everything that needs a sound and builds the sound design in layers, ready to mix.</p>
+      <div class="heroi-acoes">
+        <a class="botao botao--tinta" href="#baixar">Download for Mac or Windows</a>
+        <button class="botao botao--fio" type="button" data-ligar-som>Hear the demo</button>
+      </div>
+    </div>
+
+    <div class="video-cena">
+      <div class="video-palco" id="palco-video">
+        <video id="demo" autoplay muted loop playsinline preload="metadata" poster="../midia/poster-gls.jpg" aria-label="Demo: the GLS commercial with sound by Timeline SFX, with the project timeline running below">
+          <source src="../midia/demo.mp4" type="video/mp4">
+        </video>
+        <div class="video-controles">
+          <button class="botao botao--amarelo" type="button" id="som" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="onda" d="M15.5 8.8a4.6 4.6 0 0 1 0 6.4M18.2 6.2a8.4 8.4 0 0 1 0 11.6"/><path class="corte" d="M16 9.5l5 5m0-5l-5 5"/></svg>
+            <span>Turn sound on</span>
+          </button>
+          <button class="botao botao--vidro" type="button" id="abrir-review" aria-label="Watch the full review, 1 minute 37 seconds">Review · 1:37</button>
+        </div>
+      </div>
+      <p class="legenda">GLS commercial “That Parcel On Your Mind”. It came in with no audio; every sound is by Timeline SFX, no music.</p>
+    </div>
+  </section>
+
+  <section class="manifesto">
+    <p class="manifesto-texto" id="manifesto">This is not a one-off sound generator. Timeline SFX watches the film, writes a map of everything that happens and designs all of the sound, each element on the right frame.</p>
+    <ul class="sons" aria-label="Some of the sounds in the commercial">
+      <li>Footsteps on wood</li><li>High heels</li><li>Leather jacket</li><li>Cutlery on the table</li>
+      <li>Waiter in the background</li><li>Pigeons taking off</li><li>Bike bell</li><li>Wheels under the box</li>
+      <li>Creaking cardboard</li><li>Office applause</li><li>Locker beep</li><li class="seu"><mark>Your film*</mark></li>
+    </ul>
+    <p class="nota">*Some of the 421 sounds the AI put into this 30-second commercial.</p>
+  </section>
+
+  <section class="cena" id="como" aria-label="How it works">
+    <div class="cena-fixa">
+      <div class="cena-palco" id="cena-palco">
+        <canvas id="cena3d" aria-hidden="true"></canvas>
+        <div class="rotulos" id="rotulos" aria-hidden="true"></div>
+        <ol class="passos" id="passos">
+          <li class="passo">
+            <span class="passo-n">01</span>
+            <h2>Watches.</h2>
+            <p>The AI reads the whole film, shot by shot: who’s in it, where they step, what they touch.</p>
+            <span class="passo-dado">19 shots · 30 seconds</span>
+          </li>
+          <li class="passo">
+            <span class="passo-n">02</span>
+            <h2>Maps.</h2>
+            <p>Every action becomes a line on the map, with the exact frame where it happens.</p>
+            <span class="passo-dado">759 lines on the map</span>
+          </li>
+          <li class="passo">
+            <span class="passo-n">03</span>
+            <h2>Designs in layers.</h2>
+            <p>Ambience, footsteps, cloth, props, people and camera. Every sound on its own track.</p>
+            <span class="passo-dado">421 sounds · 11 tracks</span>
+          </li>
+          <li class="passo">
+            <span class="passo-n">04</span>
+            <h2>Exports.</h2>
+            <p>Take it to Logic, Pro Tools, Premiere or Resolve and mix it your way.</p>
+            <span class="passo-dado">AAF · XML · WAV per track</span>
+          </li>
+        </ol>
+        <div class="cena-barra" aria-hidden="true"><i id="cena-progresso"></i></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="aberto" id="aberto">
+    <div class="aberto-topo">
+      <h2>Open.<br>Your sounds, our AI.</h2>
+      <p>Timeline SFX brings the AI. The sounds are yours: it searches your own library, under the licenses you already have, straight from your computer.</p>
+    </div>
+    <div class="aberto-grade">
+      <article class="card card--biblioteca">
+        <span class="etiqueta">Your folders</span>
+        <h3>The bigger your library, <mark>the better the sound.</mark></h3>
+        <p>Timeline SFX specializes in searching your own sound library, under the licenses you already have. The more sounds you’ve downloaded, the more it gets right the first time.</p>
+        <div class="bib-medidor" role="img" aria-label="The more sounds in your library, the more Timeline SFX gets right the first time">
+          <span class="bib-rotulo" aria-hidden="true">Right the first time</span>
+          <div class="bib-barras" aria-hidden="true"><i style="--n:1"></i><i style="--n:2"></i><i style="--n:3"></i><i style="--n:4"></i><i style="--n:5"></i><i style="--n:6"></i><i style="--n:7"></i><i style="--n:8"></i><i style="--n:9"></i><i style="--n:10"></i><i style="--n:11"></i><i style="--n:12"></i></div>
+          <div class="bib-eixo" aria-hidden="true"><span>few sounds downloaded</span><span>big library</span></div>
+        </div>
+        <div class="bib-dicas">
+          <h4>Build yours before you test</h4>
+          <ol>
+            <li>Subscribe to a library with a usage license, such as Artlist or Epidemic Sound, and download as much as you can.</li>
+            <li>Start with what every film needs: footsteps, cloth, ambiences, doors and props.</li>
+            <li>Keep everything in folders on your computer and point to them in Sound library. The files stay where they are.</li>
+            <li>Give them clear names, because the app reads the name and the duration. Like this:</li>
+          </ol>
+        </div>
+        <ul class="arquivos" aria-hidden="true">
+          <li>Footsteps - dress shoes, wood 01.wav</li>
+          <li>Cloth - cotton, arm 03.wav</li>
+          <li>Pigeons - flight, wings 02.wav</li>
+          <li>Quiet street - Paris, morning.wav</li>
+        </ul>
+      </article>
+      <ul class="conectores">
+        <li><b>Claude</b><span>The brain: watches the film and makes the map. Included, paid with credits</span></li>
+        <li><b>ElevenLabs</b><span>Creates any sound that’s missing</span></li>
+        <li><b>fal</b><span>Other sound generators</span></li>
+        <li><b>Stability</b><span>One more generator in the queue</span></li>
+        <li class="fim"><b>And other connectors</b><span>The list grows with the app</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="videos" id="videos">
+    <div class="aberto-topo">
+      <h2>On video.</h2>
+      <p>Two short vertical videos, made for your phone: one shows the app from the inside, the other is the pitch for companies and investors. For now, both are narrated in Portuguese.</p>
+    </div>
+    <div class="videos-grade">
+      <article class="video-card">
+        <button class="video-capa" type="button" tabindex="-1" aria-hidden="true" data-video="../midia/overview.mp4" data-capa="../midia/capa-overview.jpg" data-nome="Timeline SFX overview">
+          <img src="../midia/capa-overview.jpg" alt="" width="540" height="960" loading="lazy" decoding="async">
+          <span class="video-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg></span>
+        </button>
+        <div class="video-texto">
+          <span class="etiqueta" data-duracao="overview">Overview · 1:35 · Portuguese</span>
+          <h3>How it works, from start to finish</h3>
+          <p>From a silent video to a session in Logic and Pro Tools, step by step inside the app.</p>
+          <button class="botao botao--amarelo" type="button" data-video="../midia/overview.mp4" data-capa="../midia/capa-overview.jpg" data-nome="Timeline SFX overview">Watch the overview</button>
+        </div>
+      </article>
+      <article class="video-card">
+        <button class="video-capa" type="button" tabindex="-1" aria-hidden="true" data-video="../midia/apresentacao.mp4" data-capa="../midia/capa-apresentacao.jpg" data-nome="Timeline SFX presentation">
+          <img src="../midia/capa-apresentacao.jpg" alt="" width="540" height="960" loading="lazy" decoding="async">
+          <span class="video-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg></span>
+        </button>
+        <div class="video-texto">
+          <span class="etiqueta" data-duracao="apresentacao">Presentation · 2:08 · Portuguese</span>
+          <h3>For companies and investors</h3>
+          <p>What Timeline SFX does, the proof on a 30-second commercial, the plans and why it’s made in Brazil.</p>
+          <button class="botao botao--amarelo" type="button" data-video="../midia/apresentacao.mp4" data-capa="../midia/capa-apresentacao.jpg" data-nome="Timeline SFX presentation">Watch the presentation</button>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="valores" id="valores">
+    <div class="aberto-topo">
+      <h2>Plans.</h2>
+      <p>You pay monthly for the tool. Every plan comes with AI credits, so you can start right away; when you need more, you buy credits as you go. Try it free for 15 days, no card needed: one person, with 60 credits.</p>
+    </div>
+    <div class="planos planos--4">
+      <article class="plano">
+        <span class="etiqueta">For one editor</span>
+        <h3>Pro</h3>
+        <p class="plano-preco">US$ 39<small>/month</small></p>
+        <p class="plano-nota">60 AI credits a month.</p>
+        <ul>
+          <li>The full app and our AI</li>
+          <li>About 1 minute of film a month at Economy quality</li>
+          <li>1 person, on up to 2 computers</li>
+        </ul>
+        <a class="botao botao--fio" href="#baixar">Try 15 days free</a>
+        <a class="plano-assinar" href="subscribe.html?plano=Pro">Subscribe now</a>
+      </article>
+      <article class="plano plano--destaque">
+        <span class="etiqueta">For a small team</span>
+        <h3>Premium</h3>
+        <p class="plano-preco">US$ 119<small>/month</small></p>
+        <p class="plano-nota">300 AI credits a month.</p>
+        <ul>
+          <li>The full app and our AI</li>
+          <li>About 5 minutes of film a month at Economy quality, or 1 minute at Cinema</li>
+          <li>10% off extra credits</li>
+          <li>Up to 3 people, each with their own login</li>
+        </ul>
+        <a class="botao botao--amarelo" href="#baixar">Try 15 days free</a>
+        <a class="plano-assinar" href="subscribe.html?plano=Premium">Subscribe now</a>
+      </article>
+      <article class="plano" id="plano-Studio">
+        <span class="etiqueta">For a studio</span>
+        <h3>Studio</h3>
+        <p class="plano-preco">US$ 219<small>/month</small></p>
+        <p class="plano-nota">600 AI credits a month.</p>
+        <ul>
+          <li>The full app and our AI</li>
+          <li>About 10 minutes of film a month at Economy quality, or 2 minutes at Cinema</li>
+          <li>15% off extra credits</li>
+          <li>Up to 6 people, each with their own login</li>
+        </ul>
+        <a class="botao botao--fio" href="#baixar">Try 15 days free</a>
+        <a class="plano-assinar" href="subscribe.html?plano=Studio">Subscribe now</a>
+      </article>
+      <article class="plano">
+        <span class="etiqueta">For a production company</span>
+        <h3>Full</h3>
+        <p class="plano-preco">US$ 349<small>/month</small></p>
+        <p class="plano-nota">1,000 AI credits a month.</p>
+        <ul>
+          <li>The full app and our AI</li>
+          <li>About 16 minutes of film a month at Economy quality, or 3 minutes at Cinema</li>
+          <li>20% off extra credits</li>
+          <li>Up to 10 people, each with their own login</li>
+        </ul>
+        <a class="botao botao--fio" href="#baixar">Try 15 days free</a>
+        <a class="plano-assinar" href="subscribe.html?plano=Full">Subscribe now</a>
+      </article>
+    </div>
+    <p class="planos-sons"><b>Sounds aren’t included in the plan.</b> They come from your library or from a generation account of your own, such as ElevenLabs or fal.</p>
+    <p class="planos-miudo">Each person signs in with their own email and uses up to 2 computers, and the plan’s credits are shared by the whole team. More than 10 people? <a href="mailto:contato@eugeniofim.com">Talk to us</a>. Prices in US dollars. Pay by card; your plan renews on its own every month. If payments stop, you can still open and listen to your projects, and nothing is deleted.</p>
+    <div class="valores-grade">
+      <article class="valor valor--chaves">
+        <h3>You pay by the length of the film</h3>
+        <p class="valor-grande"><b>1</b> credit</p>
+        <p>per second of film at Economy quality, or 5 per second at Cinema, the quality for cinema and long-form films. A 30-second ad uses 30 credits at Economy and 150 at Cinema. Each request in the chat uses 1 credit. The app shows how many credits a film will use before it starts.</p>
+      </article>
+      <article class="valor valor--creditos">
+        <h3>Pay-as-you-go credits</h3>
+        <table>
+          <caption class="oculto">Credit packs</caption>
+          <tbody>
+            <tr><th scope="row">US$ 25</th><td>100 credits</td></tr>
+            <tr><th scope="row">US$ 100</th><td>400 credits</td></tr>
+            <tr><th scope="row">US$ 250</th><td>1,000 credits</td></tr>
+          </tbody>
+        </table>
+        <p class="nota">For when you need more: they add to your plan and never expire. US$ 15 per minute of film at Economy, US$ 75 at Cinema. Premium pays 10% less, Studio 15% and Full 20%. Buy them by card on the <a href="subscribe.html#creditos">subscribe page</a>.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="baixar" id="baixar">
+    <div class="baixar-palco">
+      <div class="marca marca--grande" aria-hidden="true">
+        <span class="barras"><i></i><i></i><i></i></span>
+        <span class="nome">Timeline <b>SFX</b></span>
+      </div>
+      <h2 class="oculto">Download Timeline SFX</h2>
+
+      <div class="baixar-caixa" id="caixa-entrar">
+        <p class="baixar-frase">Sign in with Google, download it to your Mac or PC and try it free for 15 days, with 60 credits.</p>
+        <button class="botao botao--branco botao--g" type="button" id="entrar-google">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5a5.5 5.5 0 0 1-2.4 3.6v3h3.9c2.2-2.1 3.5-5.1 3.5-8.8z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-2.9l-3.9-3c-1.1.7-2.5 1.2-4.1 1.2-3.1 0-5.8-2.1-6.7-5H1.2v3.1A12 12 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.3 14.3a7.2 7.2 0 0 1 0-4.6V6.6H1.2a12 12 0 0 0 0 10.8z"/><path fill="#EA4335" d="M12 4.8c1.8 0 3.3.6 4.6 1.8l3.4-3.4A11.9 11.9 0 0 0 1.2 6.6l4.1 3.1c.9-2.9 3.6-4.9 6.7-4.9z"/></svg>
+          Continue with Google
+        </button>
+        <p class="baixar-aviso" id="aviso-entrar" role="status"></p>
+        <p class="baixar-miudo">We use your Google email only to create your Timeline SFX account, the same one you use in the app. By continuing, you agree to the <a href="terms.html">Terms</a> and the <a href="privacy.html">Privacy Policy</a>.</p>
+      </div>
+
+      <div class="baixar-caixa" id="caixa-baixar" hidden>
+        <p class="baixar-frase">You’re all set, <span id="quem"></span>.</p>
+        <div class="baixar-botoes">
+          <a class="botao botao--amarelo botao--g" id="link-dmg" href="#" download data-sistema="mac">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 20h16"/></svg>
+            <span>Download for Mac</span>
+          </a>
+          <a class="botao botao--branco botao--g" id="link-exe" href="#" download data-sistema="windows">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 20h16"/></svg>
+            <span>Download for Windows</span>
+          </a>
+        </div>
+        <p class="baixar-miudo" id="dmg-dados"></p>
+        <ol class="baixar-passos" data-sistema="mac">
+          <li>Open the file and drag Timeline SFX into Applications.</li>
+          <li>The first time, your Mac warns that it couldn’t verify the app. Open System Settings, then Privacy &amp; Security, and click Open Anyway.</li>
+          <li>Sign in inside the app with this same Google account.</li>
+        </ol>
+        <ol class="baixar-passos" data-sistema="windows" hidden>
+          <li>Open the installer and click Next until the end. It doesn’t ask for an administrator password.</li>
+          <li>The first time, Windows may show “Windows protected your PC”. Click More info and then Run anyway.</li>
+          <li>Open Timeline SFX from the Start menu and sign in with this same Google account.</li>
+        </ol>
+        <button class="link-sair" type="button" id="sair">Sign out of this account</button>
+      </div>
+
+      <p class="baixar-req">Mac with Apple Silicon (M1 or newer), macOS 13 or newer · Windows 10 or 11, 64-bit, 8 GB of memory</p>
+    </div>
+  </section>
+</main>
+
+<footer class="rodape">
+  <span>© 2026 Ti Artes</span>
+  <nav class="rodape-links" aria-label="Footer">
+    <a href="privacy.html">Privacy</a>
+    <a href="terms.html">Terms</a>
+    <a href="mailto:contato@eugeniofim.com">contato@eugeniofim.com</a>
+  </nav>
+</footer>
+
+<a class="whats" href="https://wa.me/5541991566444?text=Hi!%20I%20found%20you%20through%20the%20Timeline%20SFX%20website%20and%20I%27d%20like%20to%20know%20more." target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  <span>Chat on WhatsApp</span>
+</a>
+
+<button class="voz" id="voz" type="button" aria-pressed="false" aria-label="Listen to the site’s narration as you scroll" data-audio="../midia/voz-rolagem-en.mp3" data-mapa="../dados/voz-rolagem-en.json">
+  <span class="voz-disco" aria-hidden="true"></span>
+  <span class="voz-rotulo">Listen while scrolling</span>
+</button>
+
+<dialog id="d-review" aria-label="Full Timeline SFX review">
+  <button class="fechar" type="button" id="fechar-review" aria-label="Close">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+  </button>
+  <video id="review" controls playsinline preload="none" poster="../midia/poster-gls.jpg"></video>
+</dialog>
+
+<script src="../vendor/gsap.min.js"></script>
+<script src="../vendor/ScrollTrigger.min.js"></script>
+<script src="../vendor/lenis.min.js"></script>
+<script src="../vendor/supabase.js"></script>
+<script src="../config.js"></script>
+<script type="module" src="../app.js"></script>
+</body>
+</html>

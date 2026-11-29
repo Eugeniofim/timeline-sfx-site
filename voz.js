@@ -3,7 +3,15 @@
 export const vozDepuracao = {};   // para conferir de fora, sem tocar em nada aqui
 
 export function criarVoz({ passos, faixas, aoLigar }) {
-  const botao = document.querySelector('#voz'), rotulo = botao.querySelector('.voz-rotulo'), disco = botao.querySelector('.voz-disco');
+  // 29/11: a página em inglês ainda não tem a voz dela; sem o disco, nada aqui roda
+  const botao = document.querySelector('#voz');
+  if (!botao) return { desligar() {}, pausar() {} };
+  const ingles = document.documentElement.lang === 'en';
+  const tr = (pt, en) => (ingles ? en : pt);
+  // o áudio e o mapa das falas: o disco pode apontar outros (data-audio, data-mapa, relativos à página); sem isso, os em português
+  const ARQ_AUDIO = botao.dataset.audio ? new URL(botao.dataset.audio, document.baseURI) : new URL('midia/voz-rolagem.mp3', import.meta.url);
+  const ARQ_MAPA = botao.dataset.mapa ? new URL(botao.dataset.mapa, document.baseURI) : new URL('dados/voz-rolagem.json', import.meta.url);
+  const rotulo = botao.querySelector('.voz-rotulo'), disco = botao.querySelector('.voz-disco');
   const ROTULO_DESLIGADA = rotulo.textContent;
   let ctx = null, agulha = null, falas = null, pontos = [], ligada = false, pausada = false, carregando = false, ultimo = -1, dica = 0;
 
@@ -70,10 +78,10 @@ export function criarVoz({ passos, faixas, aoLigar }) {
   async function preparar() {
     ctx = new AudioContext({ latencyHint: 'interactive' });
     ctx.resume();                                   // ainda dentro do clique: é o que libera o som
-    await ctx.audioWorklet.addModule('voz-vinil.js');
+    await ctx.audioWorklet.addModule(new URL('voz-vinil.js', import.meta.url));
     const [mapa, bruto] = await Promise.all([
-      fetch('dados/voz-rolagem.json').then((r) => r.json()),
-      fetch('midia/voz-rolagem.mp3').then((r) => { if (!r.ok) throw new Error('sem áudio'); return r.arrayBuffer(); }),
+      fetch(ARQ_MAPA).then((r) => r.json()),
+      fetch(ARQ_AUDIO).then((r) => { if (!r.ok) throw new Error('sem áudio'); return r.arrayBuffer(); }),
     ]);
     const audio = await ctx.decodeAudioData(bruto);
     agulha = new AudioWorkletNode(ctx, 'voz-vinil', { numberOfInputs: 0, outputChannelCount: [2] });
@@ -97,7 +105,7 @@ export function criarVoz({ passos, faixas, aoLigar }) {
   async function ligar() {
     if (carregando) return;
     carregando = true;
-    mostrar('Carregando…');
+    mostrar(tr('Carregando…', 'Loading…'));
     try {
       if (!ctx) await preparar();
       await ctx.resume();
@@ -107,12 +115,12 @@ export function criarVoz({ passos, faixas, aoLigar }) {
       agulha.port.postMessage({ alvo: ultimo, saltar: true, ligada: true });
       ligada = true;
       pausada = false;
-      mostrar('Role a página');
+      mostrar(tr('Role a página', 'Scroll the page'));
       clearTimeout(dica);
-      dica = setTimeout(() => { if (ligada) mostrar('Desligar a voz'); }, 3500);
+      dica = setTimeout(() => { if (ligada) mostrar(tr('Desligar a voz', 'Turn off the voice')); }, 3500);
     } catch {
       ligada = false;
-      mostrar('Voz indisponível');
+      mostrar(tr('Voz indisponível', 'Voice unavailable'));
       botao.disabled = true;
     }
     carregando = false;

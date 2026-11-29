@@ -4,6 +4,10 @@ import { criarVoz } from './voz.js';
 const $ = (s) => document.querySelector(s);
 const FAIXAS = [[0, 0.24], [0.24, 0.54], [0.56, 0.82], [0.85, 1.01]];   // em que parte da cena 3D cada passo aparece
 let voz = null;
+// 29/11: a mesma página serve o português (/) e o inglês (/en/); os textos que o código escreve vêm daqui
+const INGLES = document.documentElement.lang === 'en';
+const tr = (pt, en) => (INGLES ? en : pt);
+const perto = (arq) => new URL(arq, import.meta.url).href;   // mídia ao lado deste arquivo, em / e em /en/
 const parado = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const temWebGL = (() => { try { return !!document.createElement('canvas').getContext('webgl2'); } catch { return false; } })();
 gsap.registerPlugin(ScrollTrigger);
@@ -33,7 +37,7 @@ function ligarSom(ligar, doComeco) {
   if (ligar && doComeco) demo.currentTime = 0;
   if (ligar) { demo.play().catch(() => {}); voz?.desligar(); }
   som.setAttribute('aria-pressed', String(ligar));
-  som.querySelector('span').textContent = ligar ? 'Desligar o som' : 'Ligar o som';
+  som.querySelector('span').textContent = ligar ? tr('Desligar o som', 'Turn sound off') : tr('Ligar o som', 'Turn sound on');
 }
 som.addEventListener('click', () => ligarSom(demo.muted, true));
 $('[data-ligar-som]').addEventListener('click', () => {
@@ -53,7 +57,7 @@ function abrirVideo(src, capa, nome) {
   dlg.showModal();
   review.play().catch(() => {});
 }
-$('#abrir-review').addEventListener('click', () => abrirVideo('midia/review.mp4', 'midia/poster-gls.jpg', 'Review completo do Timeline SFX'));
+$('#abrir-review').addEventListener('click', () => abrirVideo(perto('midia/review.mp4'), perto('midia/poster-gls.jpg'), tr('Review completo do Timeline SFX', 'Full Timeline SFX review')));
 for (const b of document.querySelectorAll('[data-video]')) b.addEventListener('click', () => abrirVideo(b.dataset.video, b.dataset.capa, b.dataset.nome));
 // o evento "close" pode atrasar: o áudio tem que parar na hora, em qualquer jeito de fechar
 const parouReview = () => { review.pause(); lenis?.start(); voz?.pausar(false); };
@@ -146,10 +150,11 @@ function escolherSistema(sistema) {
   }
   for (const ol of document.querySelectorAll('.baixar-passos[data-sistema]')) ol.hidden = ol.dataset.sistema !== sistema;
   const w = cfg.windows || {};
-  const qual = sistema === 'windows' ? `Windows · versão ${w.versao} · ${w.tamanho}` : `Mac · versão ${cfg.versao} · ${cfg.tamanho}`;
+  const versao = tr('versão', 'version');
+  const qual = sistema === 'windows' ? `Windows · ${versao} ${w.versao} · ${w.tamanho}` : `Mac · ${versao} ${cfg.versao} · ${cfg.tamanho}`;
   // o instalador é do computador: no celular, avisa antes de gastar a internet da pessoa
   const noCelular = /iPhone|iPad|Android/i.test(navigator.userAgent);
-  $('#dmg-dados').textContent = `${qual} · ${EMAIL}${noCelular ? ' · abra este site no seu computador para instalar' : ''}`;
+  $('#dmg-dados').textContent = `${qual} · ${EMAIL}${noCelular ? tr(' · abra este site no seu computador para instalar', ' · open this site on your computer to install') : ''}`;
 }
 for (const a of document.querySelectorAll('.baixar-botoes .botao')) a.addEventListener('click', () => escolherSistema(a.dataset.sistema));
 
@@ -183,7 +188,7 @@ $('#entrar-google').addEventListener('click', async () => {
     provider: 'google',
     options: { redirectTo: location.origin + location.pathname, queryParams: { prompt: 'select_account' } },
   });
-  if (error) $('#aviso-entrar').textContent = 'Não deu para abrir o login do Google. Tente de novo.';
+  if (error) $('#aviso-entrar').textContent = tr('Não deu para abrir o login do Google. Tente de novo.', "Couldn't open the Google sign-in. Please try again.");
 });
 $('#sair').addEventListener('click', () => sb.auth.signOut());
 

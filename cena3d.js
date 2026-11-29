@@ -12,6 +12,8 @@ const POR_SEG = 3, MEIO = 15, DZ = 1.25, META_TRILHA = 5, ABERTO = 2.6, FECHADO 
 const X = (t) => (t - MEIO) * POR_SEG;
 const liso = (a, b, v) => { const t = Math.min(1, Math.max(0, (v - a) / (b - a))); return t * t * (3 - 2 * t); };
 const mistura = (a, b, t) => a + (b - a) * t;
+const TRILHAS_EN = { 'Objetos': 'Props', 'Roupa e corpo': 'Cloth and body', 'Passos': 'Footsteps', 'Fundo': 'Background',
+  'Ambiente A': 'Ambience A', 'Ambiente B': 'Ambience B', 'Cidade': 'City', 'Pássaros': 'Birds' };
 
 // câmera por trecho da rolagem: [progresso, posição, alvo]
 const CAM = [
@@ -33,7 +35,7 @@ function camera(p, pos, alvo) {
 }
 
 export async function criarCena(canvas, palco, caixaRotulos) {
-  const dados = await fetch('dados/gls.json').then((r) => r.json());
+  const dados = await fetch(new URL('dados/gls.json', import.meta.url)).then((r) => r.json());   // perto deste arquivo: vale para / e /en/
   const celular = window.matchMedia('(max-width: 680px)').matches;
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, celular ? 1.5 : 2));
@@ -66,7 +68,7 @@ export async function criarCena(canvas, palco, caixaRotulos) {
   cena.add(blocos);
 
   // a imagem do filme, em tira, atrás das trilhas e no mesmo tempo
-  const texFilme = await new THREE.TextureLoader().loadAsync('midia/filme-tira.jpg');
+  const texFilme = await new THREE.TextureLoader().loadAsync(new URL('midia/filme-tira.jpg', import.meta.url).href);
   texFilme.colorSpace = THREE.SRGBColorSpace;
   texFilme.anisotropy = renderer.capabilities.getMaxAnisotropy();
   const alturaFilme = (30 * POR_SEG) * (115 / (204 * 30));
@@ -103,10 +105,11 @@ export async function criarCena(canvas, palco, caixaRotulos) {
     composer.addPass(new OutputPass());
   }
 
-  // os nomes das trilhas, em HTML, presos às camadas abertas
+  // os nomes das trilhas, em HTML, presos às camadas abertas (no /en/, os nomes que o app usa em inglês)
+  const ingles = document.documentElement.lang === 'en';
   const rotulos = dados.trilhas.map((t) => {
     const e = document.createElement('span');
-    e.textContent = t.nome;
+    e.textContent = ingles ? (TRILHAS_EN[t.nome] || t.nome) : t.nome;
     caixaRotulos.appendChild(e);
     return e;
   });
