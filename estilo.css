@@ -90,10 +90,11 @@ h1, h2 { font-family: var(--titulo); font-weight: 800; font-stretch: 125%; font-
 .selo { display: inline-block; margin-bottom: 14px; padding: 7px 14px; border-radius: 999px; background: var(--amarelo); font-size: 15px; font-weight: 600; line-height: 1.2; }
 .studio-video { margin-top: 56px; border-radius: var(--raio); overflow: hidden; background: var(--palco); }
 .studio-video video { width: 100%; height: auto; aspect-ratio: 16 / 9; }
-.conversa { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-top: 72px; }
-.conversa img { width: 100%; height: auto; border-radius: 24px; background: var(--palco); }
+.conversa { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-top: 72px; counter-reset: passo; }
+.conversa li { counter-increment: passo; padding-top: 22px; border-top: 3px solid var(--tinta); }
+.conversa li::before { content: counter(passo); display: block; font-family: var(--titulo); font-weight: 800; font-stretch: 118%; font-variation-settings: 'wdth' 118; font-size: clamp(2.6rem, 4vw, 4.2rem); line-height: 1; letter-spacing: -.04em; }
 .studio h3 { font-family: var(--titulo); font-weight: 800; font-stretch: 118%; font-variation-settings: 'wdth' 118; letter-spacing: -.02em; text-wrap: balance; }
-.conversa h3 { margin-top: 20px; font-size: clamp(1.35rem, 1.7vw, 1.8rem); line-height: 1.1; }
+.conversa h3 { margin-top: 28px; font-size: clamp(1.35rem, 1.7vw, 1.8rem); line-height: 1.1; }
 .conversa p { margin-top: 10px; font-size: 18px; line-height: 1.4; color: var(--tinta-2); }
 .studio-grade { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; margin-top: 72px; }
 .card-studio { border-radius: var(--raio); padding: 44px; display: flex; flex-direction: column; background: var(--papel); }
@@ -122,8 +123,8 @@ h1, h2 { font-family: var(--titulo); font-weight: 800; font-stretch: 125%; font-
 @media (max-width: 680px) {
   .studio { padding-top: 96px; }
   .studio-video { margin-top: 36px; border-radius: 20px; }
-  .conversa { grid-template-columns: 1fr; gap: 44px; margin-top: 52px; }
-  .conversa img { aspect-ratio: 1; object-fit: cover; object-position: 50% 100%; }
+  .conversa { grid-template-columns: 1fr; gap: 36px; margin-top: 52px; }
+  .conversa h3 { margin-top: 14px; }
   .studio-grade { margin-top: 52px; }
   .card-studio { padding: 30px; }
   .ferramentas li { grid-template-columns: 1fr; gap: 4px; }
@@ -462,3 +463,8 @@ dialog#d-review video { height: min(90vh, 900px); height: min(90svh, 900px); wid
   .zap-custo thead th { font-size: 14px; }
   .zap-linha .botao { width: 100%; }
 }
+.cupons-form label[hidden] { display: none; }
+.cupons-form label { min-width: 0; }
+.cupons-form input, .cupons-form select { width: 100%; min-width: 0; box-sizing: border-box; }
+.cupons-form select { min-height: 44px; padding: 0 12px; border: 1.5px solid var(--linha); border-radius: 12px; background: #fff; font: 600 16px/1.2 var(--texto, inherit); color: var(--tinta); }
+.cupons-custo { grid-column: 1 / -1; margin: 0; font-size: 15px; }

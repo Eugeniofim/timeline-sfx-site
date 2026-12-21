@@ -88,7 +88,12 @@ async function usarCupom(codigo) {
                                               body: JSON.stringify({ codigo }) });
     const j = await r.json().catch(() => ({}));
     if (!r.ok) throw new Error(j.erro || tr('Não deu para usar o cupom agora. Tente de novo.', "Couldn't use the coupon right now. Please try again."));
-    const creditos = j.creditos.toLocaleString(LOCAL), ate = data(j.testador_ate);
+    const creditos = j.creditos.toLocaleString(LOCAL), ate = data(j.testador_ate || j.ate);
+    if (j.minutos) {                                    // 21/12: o cupom de minutos no melhor
+      const m = (+j.minutos).toLocaleString(LOCAL), um = +j.minutos === 1;
+      avisar(tr(`Pronto: você ganhou ${m} ${um ? 'minuto' : 'minutos'} de filme na melhor qualidade, com a nossa IA, até ${ate}. Baixe o app na página inicial e entre com esta mesma conta: o melhor já vem marcado.`,
+                `Done: you got ${m} ${um ? 'minute' : 'minutes'} of film in the best quality, with our AI, until ${ate}. Download the app from the home page and sign in with this same account: the best is already selected.`));
+    } else
     avisar(tr(`Pronto: ${creditos} créditos de IA na sua conta. Até ${ate}, você também gera sons pelo ElevenLabs do estúdio, sem chave nenhuma. Baixe o app na página inicial e entre com esta mesma conta.`,
               `Done: ${creditos} AI credits are in your account. Until ${ate}, you can also generate sounds with the studio's ElevenLabs, no key needed. Download the app from the home page and sign in with this same account.`));
     $('#cupom-codigo').value = '';

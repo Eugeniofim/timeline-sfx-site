@@ -21,7 +21,7 @@
 </header>
 <main class="assinar">
   <h1>Cupons de teste.</h1>
-  <p class="assinar-lead">Cada cupom dá créditos da nossa IA e libera o ElevenLabs do estúdio por alguns dias. Mande o link para o testador: ele entra com o Google e o cupom já vem preenchido.</p>
+  <p class="assinar-lead">O cupom de 1 minuto dá o melhor do Timeline SFX: a Máxima, com o Gemini assistindo junto, sem chave e sem cartão. Mande o convite: a pessoa entra com o Google e o cupom já vem preenchido.</p>
   <p class="assinar-aviso" id="aviso" role="status" hidden></p>
   <div class="assinar-conta">
     <span id="conta-texto">Entre com a conta do estúdio.</span>
@@ -29,11 +29,14 @@
   </div>
   <form class="cupons-form" id="novo" hidden>
     <label>Código<input id="c-codigo" required maxlength="30" placeholder="TESTE-JOAO"></label>
-    <label>Créditos<input id="c-creditos" type="number" min="1" max="10000" value="500"></label>
-    <label>Dias de ElevenLabs<input id="c-dias" type="number" min="1" max="365" value="30"></label>
+    <label>O que dá<select id="c-tipo"><option value="minuto">Minutos no melhor</option><option value="creditos">Créditos de IA</option></select></label>
+    <label id="l-minutos">Minutos de filme<input id="c-minutos" type="number" min="0.5" max="5" step="0.5" value="1"></label>
+    <label id="l-creditos" hidden>Créditos<input id="c-creditos" type="number" min="1" max="10000" value="500"></label>
+    <label>Dias de teste<input id="c-dias" type="number" min="1" max="365" value="15"></label>
     <label>Quantas pessoas<input id="c-usos" type="number" min="1" max="1000" value="1"></label>
     <label>Vale para usar por (dias)<input id="c-validade" type="number" min="1" max="365" value="30"></label>
     <label>Para quem<input id="c-nota" maxlength="120" placeholder="Ex.: João, produtora X"></label>
+    <p class="cupons-custo" id="c-custo"></p>
     <button class="botao botao--amarelo" type="submit">Criar cupom</button>
   </form>
   <div class="cupons-lista" id="lista"></div>
