@@ -67,6 +67,15 @@ dlg.addEventListener('cancel', parouReview);
 dlg.addEventListener('close', parouReview);
 dlg.addEventListener('click', (e) => { if (e.target === dlg) fecharReview(); });
 
+// ---- o vídeo do Timeline Studio (21/12): toca na própria página, na língua da página; só um som por vez
+const studio = $('#video-studio');
+if (studio) {
+  studio.addEventListener('play', () => { ligarSom(false); voz?.pausar(true); });
+  for (const ev of ['pause', 'ended']) studio.addEventListener(ev, () => voz?.pausar(false));
+  $('[data-ligar-som]').addEventListener('click', () => studio.pause());
+  som.addEventListener('click', () => studio.pause());
+}
+
 // ---- movimento
 const passos = [...document.querySelectorAll('.passo')];
 voz = criarVoz({ passos, faixas: FAIXAS, aoLigar: () => ligarSom(false) });

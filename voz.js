@@ -31,7 +31,7 @@ export function criarVoz({ passos, faixas, aoLigar }) {
       return [y + curso * faixas[i][0], y + curso * faixas[i][1]];
     };
     return {
-      heroi: [0, topo('.manifesto') - vh * 0.7],
+      heroi: [0, topo('#studio') - vh * 0.7],   // 21/12: a seção do Studio vem antes do manifesto e não tem locução
       manifesto: [topo('#manifesto') - vh * 0.85, base('#manifesto') - vh * 0.4],
       passo1: passo(0), passo2: passo(1), passo3: passo(2), passo4: passo(3),
       aberto: [topo('.aberto .aberto-topo') - vh * 0.8, topo('.aberto-grade') - vh * 0.55],
