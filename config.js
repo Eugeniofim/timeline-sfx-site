@@ -7,9 +7,9 @@ window.TSFX = {
   dmg: 'https://github.com/Eugeniofim/timeline-sfx-site/releases/download/v0.2.73/Timeline-SFX-0.2.73.dmg',
   // o Timeline Studio (só Mac). Fica sempre DEPOIS da versão do Timeline SFX: o app do SFX lê a primeira que achar
   studio: {
-    versao: '0.13.0',
+    versao: '0.13.1',
     tamanho: '2 GB',
-    dmg: 'https://github.com/Eugeniofim/timeline-sfx-site/releases/download/studio-v0.13.0/Timeline-Studio-0.13.0.dmg',
+    dmg: 'https://github.com/Eugeniofim/timeline-sfx-site/releases/download/studio-v0.13.1/Timeline-Studio-0.13.1.dmg',
   },
   // 11/11: a versão Windows (montada e conferida num Windows de verdade, no GitHub Actions)
   windows: {
