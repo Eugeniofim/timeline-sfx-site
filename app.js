@@ -148,9 +148,10 @@ const sb = window.supabase.createClient(cfg.supabaseUrl, cfg.supabaseChave, { au
 const VOLTOU = 'tsfx-volta-baixar';
 
 // 11/11: Mac e Windows. O botão do sistema de quem visita vem amarelo e na frente; clicar no outro troca os passos.
+const WINDOWS = Boolean(cfg.windows?.aberto && cfg.windows?.exe);      // 23/12: por enquanto só Mac (config.js, aberto: false)
 const SISTEMA = /Windows/i.test(navigator.userAgent) ? 'windows' : 'mac';
 let EMAIL = '';
-if (SISTEMA === 'windows') $('.baixar-botoes').prepend($('#link-exe'));
+if (WINDOWS && SISTEMA === 'windows') $('.baixar-botoes').prepend($('#link-exe'));
 function escolherSistema(sistema) {
   for (const a of document.querySelectorAll('.baixar-botoes .botao')) {
     a.classList.toggle('botao--amarelo', a.dataset.sistema === sistema);
@@ -175,9 +176,9 @@ function mostrarConta(sessao) {
   $('#quem').textContent = String(nome).split(/\s+/)[0];
   $('#link-dmg').href = cfg.dmg;
   $('#link-exe').href = cfg.windows?.exe || '#';
-  $('#link-exe').hidden = !cfg.windows?.exe;
+  $('#link-exe').hidden = !WINDOWS;
   EMAIL = u.email;
-  escolherSistema(cfg.windows?.exe ? SISTEMA : 'mac');
+  escolherSistema(WINDOWS ? SISTEMA : 'mac');
 }
 
 sb.auth.onAuthStateChange((_ev, sessao) => {

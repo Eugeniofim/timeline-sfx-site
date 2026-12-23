@@ -41,8 +41,9 @@ if (parametros.has('pago')) avisar(tr('Pagamento enviado. Assim que ele cair, o 
   "Payment sent. As soon as it goes through, your plan unlocks on its own and you'll get the details by email. To use it, download the app from the home page and sign in with this same account."));
 if (parametros.has('teste')) $('#teste').hidden = false;
 if (parametros.has('cancelou')) avisar(tr('O pagamento não foi concluído. Nada foi cobrado.', "The payment wasn't completed. You haven't been charged."));
-const escolhido = parametros.get('plano');
-if (escolhido && /^(Pro|Premium|Studio|Full)$/.test(escolhido) && document.querySelector(`#plano-${escolhido}`)) {
+let escolhido = parametros.get('plano');
+if (!INGLES && escolhido === 'Studio') escolhido = 'Estudio';      // em real, o Timeline Studio; 'Studio' em dólar é outro plano, do SFX
+if (escolhido && /^(Pro|Premium|Studio|Full|Estudio)$/.test(escolhido) && document.querySelector(`#plano-${escolhido}`)) {
   $(`#plano-${escolhido}`).classList.add('plano--escolhido');
   $(`#plano-${escolhido}`).scrollIntoView({ block: 'center' });
 }
