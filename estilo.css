@@ -112,6 +112,18 @@ h1, h2 { font-family: var(--titulo); font-weight: 800; font-stretch: 125%; font-
 .ferramentas b { font-size: 21px; font-weight: 700; }
 .ferramentas span { font-size: 18px; line-height: 1.35; color: var(--tinta-2); }
 .card-studio .miudo { margin-top: auto; padding-top: 16px; font-size: 15px; }
+/* o que o Studio já faz (23/12): oito funções em fios; embaixo, o que ainda vem */
+.faz { margin-top: 96px; }
+.faz-topo { display: flex; align-items: baseline; justify-content: space-between; gap: 16px 32px; flex-wrap: wrap; }
+.faz-topo h3 { font-size: clamp(1.9rem, 3.4vw, 3.4rem); line-height: 1.04; }
+.faz-topo p { font-size: 18px; color: var(--tinta-2); }
+.faz-lista { display: grid; grid-template-columns: repeat(4, 1fr); gap: 44px 20px; margin-top: 36px; }
+.faz-lista li { padding-top: 18px; border-top: 1px solid var(--tinta); }
+.faz h4 { margin: 0; font: 800 clamp(1.25rem, 1.5vw, 1.6rem)/1.1 var(--titulo); font-stretch: 118%; font-variation-settings: 'wdth' 118; letter-spacing: -.02em; }
+.faz li p { margin-top: 10px; max-width: 34ch; font-size: 18px; line-height: 1.4; color: var(--tinta-2); }
+.faz-vem { display: grid; grid-template-columns: 1fr 3fr; gap: 20px; align-items: start; margin-top: 56px; padding: 32px 0; border-block: 1px solid var(--linha); }
+.faz-vem .selo { justify-self: start; margin: 0; }
+.faz-vem ul { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px 20px; }
 .studio-fim { display: flex; align-items: center; justify-content: space-between; gap: 32px; margin-top: 40px; }
 .studio-fim p { max-width: 46ch; font-size: 20px; line-height: 1.4; }
 .studio-fim .botao { flex: none; }
@@ -119,6 +131,8 @@ h1, h2 { font-family: var(--titulo); font-weight: 800; font-stretch: 125%; font-
   .conversa { grid-template-columns: repeat(2, 1fr); gap: 40px 20px; }
   .studio-grade { grid-template-columns: 1fr; }
   .studio-fim { flex-direction: column; align-items: flex-start; gap: 22px; }
+  .faz-lista { grid-template-columns: repeat(2, 1fr); }
+  .faz-vem { grid-template-columns: 1fr; }
 }
 @media (max-width: 680px) {
   .studio { padding-top: 96px; }
@@ -129,6 +143,9 @@ h1, h2 { font-family: var(--titulo); font-weight: 800; font-stretch: 125%; font-
   .card-studio { padding: 30px; }
   .ferramentas li { grid-template-columns: 1fr; gap: 4px; }
   .studio-fim .botao { width: 100%; }
+  .faz { margin-top: 64px; }
+  .faz-lista, .faz-vem ul { grid-template-columns: 1fr; gap: 28px; }
+  .faz li p { max-width: none; }
 }
 
 /* manifesto */
