@@ -46,10 +46,11 @@ $('[data-ligar-som]').addEventListener('click', () => {
 });
 new IntersectionObserver(([e]) => { if (!e.isIntersecting && !demo.muted) ligarSom(false); }, { threshold: 0.15 }).observe(demo);
 
-// ---- o review completo e os vídeos em pé (10/11): todos tocam no mesmo diálogo
-const dlg = $('#d-review'), review = $('#review');
+// ---- os vídeos (23/12): os da seção Em vídeo e o do botão do palco tocam no mesmo diálogo
+const dlg = $('#d-review'), review = $('#review'), studio = $('#video-studio');
 function abrirVideo(src, capa, nome) {
   ligarSom(false);
+  studio?.pause();
   voz?.pausar(true);
   lenis?.stop();
   if (review.getAttribute('src') !== src) { review.poster = capa || ''; review.src = src; }
@@ -57,21 +58,19 @@ function abrirVideo(src, capa, nome) {
   dlg.showModal();
   review.play().catch(() => {});
 }
-$('#abrir-review').addEventListener('click', () => abrirVideo(perto('midia/review.mp4'), perto('midia/poster-gls.jpg'), tr('Review completo do Timeline SFX', 'Full Timeline SFX review')));
 for (const b of document.querySelectorAll('[data-video]')) b.addEventListener('click', () => abrirVideo(b.dataset.video, b.dataset.capa, b.dataset.nome));
 // o evento "close" pode atrasar: o áudio tem que parar na hora, em qualquer jeito de fechar
 const parouReview = () => { review.pause(); lenis?.start(); voz?.pausar(false); };
 const fecharReview = () => { dlg.close(); parouReview(); };
 $('#fechar-review').addEventListener('click', fecharReview);
 dlg.addEventListener('cancel', parouReview);
-dlg.addEventListener('close', parouReview);
+dlg.addEventListener('close', () => { if (!dlg.open) parouReview(); });   // atrasado, ele calaria o vídeo aberto em seguida
 dlg.addEventListener('click', (e) => { if (e.target === dlg) fecharReview(); });
 
 // ---- o vídeo do Timeline Studio (21/12): toca na própria página, na língua da página; só um som por vez
-const studio = $('#video-studio');
 if (studio) {
   studio.addEventListener('play', () => { ligarSom(false); voz?.pausar(true); });
-  for (const ev of ['pause', 'ended']) studio.addEventListener(ev, () => voz?.pausar(false));
+  for (const ev of ['pause', 'ended']) studio.addEventListener(ev, () => { if (!dlg.open) voz?.pausar(false); });
   $('[data-ligar-som]').addEventListener('click', () => studio.pause());
   som.addEventListener('click', () => studio.pause());
 }

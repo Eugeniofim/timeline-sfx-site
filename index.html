@@ -69,7 +69,7 @@
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="onda" d="M15.5 8.8a4.6 4.6 0 0 1 0 6.4M18.2 6.2a8.4 8.4 0 0 1 0 11.6"/><path class="corte" d="M16 9.5l5 5m0-5l-5 5"/></svg>
             <span>Ligar o som</span>
           </button>
-          <button class="botao botao--vidro" type="button" id="abrir-review" aria-label="Ver o review completo, 1 minuto e 37 segundos">Review · 1:37</button>
+          <button class="botao botao--vidro" type="button" aria-label="Ver o vídeo completo do Timeline SFX, 1 minuto e 6 segundos" data-video="midia/videos/sfx-completo-pt.mp4" data-capa="midia/videos/sfx-completo-pt.jpg" data-nome="Timeline SFX, completo">Ver o vídeo · 1:06</button>
         </div>
       </div>
       <p class="legenda">Comercial “That Parcel On Your Mind”, da GLS. Chegou sem áudio; todo o som é do Timeline SFX, sem música.</p>
@@ -299,34 +299,95 @@
   <section class="videos" id="videos">
     <div class="aberto-topo">
       <h2>Em vídeo.</h2>
-      <p>Dois vídeos curtos, em pé, para ver no celular: um mostra o app por dentro, o outro é a apresentação para empresas e investidores.</p>
+      <p>Comece pelos três completos. Depois, veja cada parte em menos de um minuto.</p>
     </div>
     <div class="videos-grade">
-      <article class="video-card">
-        <button class="video-capa" type="button" tabindex="-1" aria-hidden="true" data-video="midia/overview.mp4" data-capa="midia/capa-overview.jpg" data-nome="Overview do Timeline SFX">
-          <img src="midia/capa-overview.jpg" alt="" width="540" height="960" loading="lazy" decoding="async">
+      <article class="filme">
+        <button class="video-capa" type="button" aria-label="Ver o vídeo: Timeline SFX, completo, 1:06" data-video="midia/videos/sfx-completo-pt.mp4" data-capa="midia/videos/sfx-completo-pt.jpg" data-nome="Timeline SFX, completo">
+          <img src="midia/videos/sfx-completo-pt.jpg" alt="" width="960" height="540" loading="lazy" decoding="async">
           <span class="video-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg></span>
         </button>
-        <div class="video-texto">
-          <span class="etiqueta" data-duracao="overview">Overview · 1:35</span>
-          <h3>Como funciona, do vídeo mudo ao projeto pronto</h3>
-          <p>Do vídeo mudo à sessão no Logic e no Pro Tools, com o passo a passo da janela Conexões.</p>
-          <button class="botao botao--amarelo" type="button" data-video="midia/overview.mp4" data-capa="midia/capa-overview.jpg" data-nome="Overview do Timeline SFX">Ver o overview</button>
-        </div>
+        <span class="etiqueta">1:06 · Disponível</span>
+        <h3>Timeline SFX, completo</h3>
+        <p>Como nasce o som de um filme: ele assiste, busca nos bancos, escolhe e põe no quadro.</p>
       </article>
-      <article class="video-card">
-        <button class="video-capa" type="button" tabindex="-1" aria-hidden="true" data-video="midia/apresentacao.mp4" data-capa="midia/capa-apresentacao.jpg" data-nome="Apresentação do Timeline SFX">
-          <img src="midia/capa-apresentacao.jpg" alt="" width="540" height="960" loading="lazy" decoding="async">
+      <article class="filme">
+        <button class="video-capa" type="button" aria-label="Ver o vídeo: Timeline Studio, completo, 1:34" data-video="midia/videos/studio-completo-pt.mp4" data-capa="midia/videos/studio-completo-pt.jpg" data-nome="Timeline Studio, completo">
+          <img src="midia/videos/studio-completo-pt.jpg" alt="" width="960" height="540" loading="lazy" decoding="async">
           <span class="video-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg></span>
         </button>
-        <div class="video-texto">
-          <span class="etiqueta" data-duracao="apresentacao">Apresentação · 2:08</span>
-          <h3>Para empresas e investidores</h3>
-          <p>O que o Timeline SFX faz, a prova num comercial de 30 segundos, os planos e por que é feito no Brasil.</p>
-          <button class="botao botao--amarelo" type="button" data-video="midia/apresentacao.mp4" data-capa="midia/capa-apresentacao.jpg" data-nome="Apresentação do Timeline SFX">Ver a apresentação</button>
-        </div>
+        <span class="etiqueta">1:34 · Em breve</span>
+        <h3>Timeline Studio, completo</h3>
+        <p>Jogue o vídeo, a trilha e o briefing no chat. Ele monta o projeto e muda o que você pedir.</p>
+      </article>
+      <article class="filme">
+        <button class="video-capa" type="button" aria-label="Ver o vídeo: Timeline Music, completo, 1:04" data-video="midia/videos/music-completo-pt.mp4" data-capa="midia/videos/music-completo-pt.jpg" data-nome="Timeline Music, completo">
+          <img src="midia/videos/music-completo-pt.jpg" alt="" width="960" height="540" loading="lazy" decoding="async">
+          <span class="video-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg></span>
+        </button>
+        <span class="etiqueta">1:04 · Em breve</span>
+        <h3>Timeline Music, completo</h3>
+        <p>Você pede a trilha e ele toca com o Splice e o Arcade.</p>
       </article>
     </div>
+    <h3 class="videos-sub">Uma parte de cada vez</h3>
+    <div class="videos-grade videos-grade--curtos">
+      <article class="filme">
+        <button class="video-capa" type="button" aria-label="Ver o vídeo: Timeline SFX, 0:35" data-video="midia/videos/sfx-pt.mp4" data-capa="midia/videos/sfx-pt.jpg" data-nome="Timeline SFX">
+          <img src="midia/videos/sfx-pt.jpg" alt="" width="960" height="540" loading="lazy" decoding="async">
+          <span class="video-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg></span>
+        </button>
+        <span class="etiqueta">0:35 · Disponível</span>
+        <h4>SFX</h4>
+        <p>Os efeitos sonoros do seu vídeo, na cena pronta.</p>
+      </article>
+      <article class="filme">
+        <button class="video-capa" type="button" aria-label="Ver o vídeo: Timeline Music, 0:42" data-video="midia/videos/music-pt.mp4" data-capa="midia/videos/music-pt.jpg" data-nome="Timeline Music">
+          <img src="midia/videos/music-pt.jpg" alt="" width="960" height="540" loading="lazy" decoding="async">
+          <span class="video-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg></span>
+        </button>
+        <span class="etiqueta">0:42 · Em breve</span>
+        <h4>Music</h4>
+        <p>A trilha do seu vídeo, pedida por escrito.</p>
+      </article>
+      <article class="filme">
+        <button class="video-capa" type="button" aria-label="Ver o vídeo: Timeline Studio, 0:37" data-video="midia/videos/studio-pt.mp4" data-capa="midia/videos/studio-pt.jpg" data-nome="Timeline Studio">
+          <img src="midia/videos/studio-pt.jpg" alt="" width="960" height="540" loading="lazy" decoding="async">
+          <span class="video-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg></span>
+        </button>
+        <span class="etiqueta">0:37 · Em breve</span>
+        <h4>Studio</h4>
+        <p>Efeitos, música e voz num projeto só.</p>
+      </article>
+      <article class="filme">
+        <button class="video-capa" type="button" aria-label="Ver o vídeo: Timeline Chorus, 0:36" data-video="midia/videos/chorus-pt.mp4" data-capa="midia/videos/chorus-pt.jpg" data-nome="Timeline Chorus">
+          <img src="midia/videos/chorus-pt.jpg" alt="" width="960" height="540" loading="lazy" decoding="async">
+          <span class="video-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg></span>
+        </button>
+        <span class="etiqueta">0:36 · Em breve</span>
+        <h4>Chorus</h4>
+        <p>Uma voz vira um coro.</p>
+      </article>
+      <article class="filme">
+        <button class="video-capa" type="button" aria-label="Ver o vídeo: Timeline Groove, 0:32" data-video="midia/videos/groove-pt.mp4" data-capa="midia/videos/groove-pt.jpg" data-nome="Timeline Groove">
+          <img src="midia/videos/groove-pt.jpg" alt="" width="960" height="540" loading="lazy" decoding="async">
+          <span class="video-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg></span>
+        </button>
+        <span class="etiqueta">0:32 · Em breve</span>
+        <h4>Groove</h4>
+        <p>A sua batida vira bateria.</p>
+      </article>
+      <article class="filme">
+        <button class="video-capa" type="button" aria-label="Ver o vídeo: WhatsApp e Drive, 0:46" data-video="midia/videos/workflow-pt.mp4" data-capa="midia/videos/workflow-pt.jpg" data-nome="WhatsApp e Drive">
+          <img src="midia/videos/workflow-pt.jpg" alt="" width="960" height="540" loading="lazy" decoding="async">
+          <span class="video-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg></span>
+        </button>
+        <span class="etiqueta">0:46 · Em breve</span>
+        <h4>WhatsApp e Drive</h4>
+        <p>O estúdio no seu WhatsApp, com o projeto no Google Drive.</p>
+      </article>
+    </div>
+    <p class="legenda">Vídeos com legendas na tela, sem locução. O filme de demonstração é o comercial da GLS. A música e as vozes são de demonstração, licenciadas. As marcas são dos seus donos.</p>
   </section>
 
   <section class="valores" id="valores">
@@ -466,11 +527,11 @@
   <span class="voz-rotulo">Ouvir enquanto rola</span>
 </button>
 
-<dialog id="d-review" aria-label="Review completo do Timeline SFX">
+<dialog id="d-review" aria-label="Timeline SFX, completo">
   <button class="fechar" type="button" id="fechar-review" aria-label="Fechar">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
   </button>
-  <video id="review" controls playsinline preload="none" poster="midia/poster-gls.jpg"></video>
+  <video id="review" controls playsinline preload="none"></video>
 </dialog>
 
 <script src="vendor/gsap.min.js"></script>
