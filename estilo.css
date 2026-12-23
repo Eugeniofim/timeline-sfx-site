@@ -298,6 +298,9 @@ h1, h2 { font-family: var(--titulo); font-weight: 800; font-stretch: 125%; font-
 .videos h2 { font-size: clamp(2.5rem, 5.5vw, 6.2rem); }
 .videos-grade { display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px 20px; margin-top: 64px; }
 .videos-grade--curtos { margin-top: 28px; }
+.filme--destaque { display: grid; grid-template-columns: 1.9fr 1fr; gap: 40px; align-items: center; margin-top: 64px; }
+.filme--destaque .etiqueta { margin-top: 0; }
+.filme--destaque h3 { font-size: clamp(1.7rem, 2.7vw, 2.7rem); }
 .videos-sub { margin-top: 88px; font: 800 clamp(1.7rem, 2.7vw, 2.7rem)/1.06 var(--titulo); font-stretch: 118%; font-variation-settings: 'wdth' 118; letter-spacing: -.02em; }
 .filme .etiqueta { display: block; margin-top: 18px; color: var(--tinta-2); }
 .filme h3, .filme h4 { margin: 8px 0 0; font: 800 clamp(1.35rem, 1.7vw, 1.8rem)/1.1 var(--titulo); font-stretch: 118%; font-variation-settings: 'wdth' 118; letter-spacing: -.02em; }
@@ -413,6 +416,7 @@ dialog#d-review video { width: min(94vw, 156vh); width: min(94vw, 156svh); heigh
   .videos { padding-top: 96px; }
   .videos-grade { grid-template-columns: 1fr; gap: 40px; margin-top: 44px; }
   .videos-grade--curtos { margin-top: 24px; }
+  .filme--destaque { grid-template-columns: 1fr; gap: 18px; margin-top: 44px; }
   .videos-sub { margin-top: 64px; }
   .video-play { width: 48px; height: 48px; right: 12px; bottom: 12px; }
   .video-play svg { width: 18px; height: 18px; }
