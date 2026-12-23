@@ -534,3 +534,7 @@ dialog#d-review video { width: min(94vw, 156vh); width: min(94vw, 156svh); heigh
   .dentro .faz-vem ul { grid-template-columns: 1fr; }
 }
 @media (max-width: 680px) { .dentro { margin-top: 64px; } .lado, .plano-studio { padding: 34px 30px; } .studio-botoes, .studio-botoes .botao { width: 100%; } }
+
+/* 23/12: o botão do WhatsApp, preso na direita, não cobre os números dos pacotes */
+.valor--creditos td { padding-right: 44px; }
+.valor--creditos td small { margin-left: 6px; opacity: .7; }
