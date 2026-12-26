@@ -47,10 +47,11 @@ $('[data-ligar-som]').addEventListener('click', () => {
 new IntersectionObserver(([e]) => { if (!e.isIntersecting && !demo.muted) ligarSom(false); }, { threshold: 0.15 }).observe(demo);
 
 // ---- os vídeos (23/12): os da seção Em vídeo e o do botão do palco tocam no mesmo diálogo
-const dlg = $('#d-review'), review = $('#review'), studio = $('#video-studio');
+const dlg = $('#d-review'), review = $('#review'), studio = $('#video-studio'), mao = $('#video-mao');
 function abrirVideo(src, capa, nome) {
   ligarSom(false);
   studio?.pause();
+  mao?.pause();
   voz?.pausar(true);
   lenis?.stop();
   if (review.getAttribute('src') !== src) { review.poster = capa || ''; review.src = src; }
@@ -66,6 +67,14 @@ $('#fechar-review').addEventListener('click', fecharReview);
 dlg.addEventListener('cancel', parouReview);
 dlg.addEventListener('close', () => { if (!dlg.open) parouReview(); });   // atrasado, ele calaria o vídeo aberto em seguida
 dlg.addEventListener('click', (e) => { if (e.target === dlg) fecharReview(); });
+
+// ---- o vídeo do Hand Control (26/12): só na página em português; cala os outros quando toca
+if (mao) {
+  mao.addEventListener('play', () => { ligarSom(false); studio?.pause(); voz?.pausar(true); });
+  for (const ev of ['pause', 'ended']) mao.addEventListener(ev, () => { if (!dlg.open && (!studio || studio.paused)) voz?.pausar(false); });
+  studio?.addEventListener('play', () => mao.pause());
+  som.addEventListener('click', () => mao.pause());
+}
 
 // ---- o vídeo do Timeline Studio (21/12): toca na própria página, na língua da página; só um som por vez
 if (studio) {

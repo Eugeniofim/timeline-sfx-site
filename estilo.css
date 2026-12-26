@@ -584,3 +584,12 @@ dialog.aceite :focus-visible { outline-color: var(--tinta); }
 .assinar-desistir { margin-top: 20px; }
 .doc-resumo { margin-top: 28px; padding: 24px 28px 28px; border-radius: 24px; background: var(--papel); border: 1px solid var(--linha); }
 .doc-resumo h2 { margin-top: 0; }
+
+/* Timeline Hand Control (26/12/2026) */
+.mao .mao-sub { margin-top: 88px; font-size: clamp(1.7rem, 2.7vw, 2.7rem); line-height: 1.06; }
+.mao-modos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 40px; margin: 32px 0 0; padding: 0; list-style: none; }
+.mao-modos li { padding: 26px 0 30px; border-top: 1px solid var(--linha); }
+.mao-modos h4 { margin: 0; font: 800 clamp(1.35rem, 1.7vw, 1.8rem)/1.1 var(--titulo); font-stretch: 118%; font-variation-settings: 'wdth' 118; letter-spacing: -.02em; }
+.mao-modos p { margin-top: 10px; max-width: 38ch; font-size: 18px; line-height: 1.4; color: var(--tinta-2); }
+@media (max-width: 1000px) { .mao-modos { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 640px) { .mao-modos { grid-template-columns: 1fr; } .mao .mao-sub { margin-top: 56px; } }
