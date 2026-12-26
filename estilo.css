@@ -566,3 +566,21 @@ dialog#d-review video { width: min(94vw, 156vh); width: min(94vw, 156svh); heigh
 .cl-nota { margin-top: 22px; font-size: 15px; color: var(--tinta-2); }
 @media (max-width: 900px) { .cl { grid-template-columns: repeat(2, minmax(0, 1fr)); } .cl > :first-child { grid-column: 1 / -1; } }
 @media (max-width: 480px) { .cl { grid-template-columns: 1fr; padding: 18px; } .cl-resumo { grid-template-columns: 1fr 1fr; } .cl-resumo b { font-size: 24px; } }
+
+/* 26/12: o resumo e o aceite antes de pagar, a desistência e o quadro do começo dos termos */
+dialog.aceite { border: 0; padding: 0; width: min(560px, calc(100vw - 32px)); max-height: calc(100vh - 32px); max-height: calc(100svh - 32px); overflow: auto; border-radius: 28px; background: var(--papel); color: var(--tinta); }
+dialog.aceite::backdrop { background: rgba(11, 11, 13, .62); }
+.aceite form { padding: 32px; }
+.aceite h2 { font-size: 28px; line-height: 1.08; }
+.aceite ul { margin: 18px 0 22px; border-top: 1px solid var(--linha); }
+.aceite li { padding: 11px 0; border-bottom: 1px solid var(--linha); font-size: 16px; line-height: 1.4; }
+.aceite-marca { display: flex; gap: 12px; align-items: flex-start; font-size: 16px; line-height: 1.4; cursor: pointer; }
+.aceite-marca[hidden] { display: none; }
+.aceite-marca input { flex: none; width: 22px; height: 22px; margin: 1px 0 0; accent-color: var(--tinta); }
+.aceite-marca a { text-underline-offset: 3px; }
+.aceite-botoes { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+.aceite-botoes .botao:disabled { opacity: .4; cursor: not-allowed; }
+dialog.aceite :focus-visible { outline-color: var(--tinta); }
+.assinar-desistir { margin-top: 20px; }
+.doc-resumo { margin-top: 28px; padding: 24px 28px 28px; border-radius: 24px; background: var(--papel); border: 1px solid var(--linha); }
+.doc-resumo h2 { margin-top: 0; }

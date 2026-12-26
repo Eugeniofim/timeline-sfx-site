@@ -9,6 +9,37 @@ const sb = window.supabase.createClient(cfg.supabaseUrl, cfg.supabaseChave, { au
 const FUNCAO = `${cfg.supabaseUrl}/functions/v1/sfx-ia`;
 const PENDENTE = 'tsfx-pagar';     // o que a pessoa clicou antes de entrar: depois do login o pagamento segue sozinho
 let sessao = null;
+// 26/12: antes de pagar, o resumo do que a pessoa está comprando e o aceite dos termos. A versão e o resumo vão junto e ficam guardados.
+const TERMOS_VERSAO = '2026-12-26';
+function perguntar(titulo, linhas, sim, comAceite) {
+  const d = $('#aceite'), li = $('#aceite-li'), ok = $('#aceite-sim');
+  $('#aceite-titulo').textContent = titulo;
+  $('#aceite-resumo').replaceChildren(...linhas.map((x) => { const e = document.createElement('li'); e.textContent = x; return e; }));
+  $('#aceite-linha').hidden = !comAceite;
+  li.checked = false; li.onchange = () => { ok.disabled = !li.checked; };
+  ok.textContent = sim; ok.disabled = comAceite;
+  d.returnValue = '';
+  d.showModal();
+  return new Promise((r) => { d.onclose = () => r(d.returnValue === 'sim' && (!comAceite || li.checked)); });
+}
+function resumoDaCompra(botao, { tipo, forma }) {
+  const caixa = botao.closest('.plano, .credito'), preco = caixa?.querySelector('.plano-preco, .credito-valor')?.textContent.trim() || 'R$ 1';
+  const nota = caixa?.querySelector('.plano-nota, .credito-nota')?.textContent.trim();
+  const nome = tipo === 'plano' ? caixa.querySelector('h3').textContent.trim() : tipo === 'creditos' ? tr('Créditos avulsos', 'Pay-as-you-go credits') : tr('Teste de pagamento', 'Payment test');
+  const l = [`${nome}: ${preco}${forma === 'pix' ? tr(', no Pix', ', by Pix') : tr(', no cartão', ', by card')}.`];
+  if (nota) l.push(nota.replace(/\.?$/, '.'));
+  if (tipo === 'plano') l.push(forma === 'pix' ? tr('Vale um mês e não renova sozinho.', 'Valid for one month. It does not renew by itself.')
+    : tr('Renova sozinho todo mês, pelo preço do plano, até você cancelar nesta página. Sem multa.', 'Renews by itself every month, at the plan price, until you cancel on this page. No fee.'));
+  if (tipo === 'plano') l.push(tr('Os créditos do mês não passam para o mês seguinte. Sem plano ativo, você não faz som novo nem exporta.', "The month's credits don't roll over. Without an active plan, you can't make new sound or export."));
+  if (tipo === 'creditos') l.push(tr('Não vencem, mas só podem ser usados com um plano ativo.', 'They never expire, but can only be used with an active plan.'));
+  l.push(tr('Você pode desistir em até 7 dias e receber todo o dinheiro de volta.', 'You can change your mind within 7 days and get the full amount back.'));
+  return l;
+}
+async function comprar(botao, p) {
+  const linhas = resumoDaCompra(botao, p);
+  if (!await perguntar(tr('Confira antes de pagar', 'Check before you pay'), linhas, tr('Aceitar e ir para o pagamento', 'Accept and go to payment'), true)) return;
+  irPara(botao, 'checkout', { ...p, aceite: { versao: TERMOS_VERSAO, resumo: linhas.join('\n') } });
+}
 
 function avisar(texto) {
   $('#aviso').textContent = texto;
@@ -34,7 +65,7 @@ function retomar() {
   try { p = JSON.parse(sessionStorage.getItem(PENDENTE)); sessionStorage.removeItem(PENDENTE); } catch { /* sem storage: a pessoa clica de novo */ }
   if (!p) return;
   const botao = [...document.querySelectorAll('[data-pagar]')].find((b) => b.dataset.tipo === p.tipo && b.dataset.forma === p.forma && (b.dataset.plano || '') === (p.plano || '') && (b.dataset.valor || '') === (p.valor || ''));
-  if (botao) irPara(botao, 'checkout', p);
+  if (botao) comprar(botao, p);
 }
 const parametros = new URLSearchParams(location.search);
 if (parametros.has('pago')) avisar(tr('Pagamento enviado. Assim que ele cair, o plano libera sozinho e você recebe os dados no seu e-mail. Para usar, baixe o app na página inicial e entre com esta mesma conta.',
@@ -120,9 +151,27 @@ for (const b of document.querySelectorAll('[data-pagar]')) {
       entrar();
       return;
     }
-    irPara(b, 'checkout', { tipo, plano, valor, forma });
+    comprar(b, { tipo, plano, valor, forma });
   });
 }
+// 26/12: desistir em até 7 dias, na mesma página em que comprou. O pedido fica registrado e a confirmação sai por e-mail na hora.
+$('#pedir-desistir').addEventListener('click', async (ev) => {
+  const b = ev.currentTarget;
+  if (!sessao) { avisar(tr('Entre primeiro com a conta que fez a compra.', 'Sign in first with the account that made the purchase.')); return; }
+  if (!await perguntar(tr('Desistir da compra', 'Cancel a purchase'), [
+    tr(`Conta: ${sessao.user.email}.`, `Account: ${sessao.user.email}.`),
+    tr('Vale para compras feitas nos últimos 7 dias.', 'For purchases made in the last 7 days.'),
+    tr('Devolvemos o valor inteiro e retiramos o plano ou os créditos dessa compra.', 'We return the full amount and remove the plan or credits from that purchase.'),
+  ], tr('Pedir a devolução', 'Ask for a refund'), false)) return;
+  b.disabled = true;
+  try {
+    const r = await fetch(`${FUNCAO}/desistir`, { method: 'POST', headers: { authorization: `Bearer ${sessao.access_token}`, 'content-type': 'application/json' }, body: JSON.stringify({ lingua: INGLES ? 'en' : 'pt' }) });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(j.erro);
+    avisar(tr('Pedido recebido. A confirmação foi para o seu e-mail, e nós cuidamos da devolução.', "Request received. We've emailed you a confirmation, and we'll take care of the refund."));
+  } catch (e) { avisar(e.message || tr('Não deu para registrar o pedido agora. Escreva para contato@eugeniofim.com.', "Couldn't record the request right now. Write to contato@eugeniofim.com.")); }
+  b.disabled = false;
+});
 // voltou do Stripe pela seta do navegador: a página não pode ficar presa em "Abrindo…"
 window.addEventListener('pageshow', (e) => { if (e.persisted) location.reload(); });
 sb.auth.onAuthStateChange((_ev, s) => mostrarConta(s));
