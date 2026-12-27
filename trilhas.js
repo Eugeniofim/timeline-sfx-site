@@ -25,10 +25,71 @@
   som.addEventListener('play', () => atual && botao(atual, true));
   som.addEventListener('pause', () => atual && botao(atual, false));
   som.addEventListener('ended', () => { if (atual) { pintar(atual, 0); partes(atual, null); } });
-  $$('.filtros button').forEach((b) => b.addEventListener('click', () => {
-    $$('.filtros button').forEach((o) => o.setAttribute('aria-pressed', String(o === b)));
-    $$('.trilha').forEach((t) => { t.hidden = !!b.dataset.uso && !t.dataset.usos.split(' ').includes(b.dataset.uso); });
-  }));
+  // ---- achar: a pessoa escreve a cena com as palavras dela; os botões somam (dentro da linha vale um OU outro, entre linhas valem todos)
+  const limpo = (x) => x.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  const IDEIAS = Object.entries({
+    'u:filme': 'filme cinema curta documentario cena drama historia personagem film movie documentary scene story',
+    'u:marca': 'marca anuncio publicidade comercial propaganda institucional empresa produto tecnologia tech startup app loja campanha brand advert commercial corporate product company campaign',
+    'u:viagem': 'viagem viajar estrada praia mar sol verao aventura hotel turismo natureza campo drone paisagem carro travel trip road beach sea summer sun nature landscape adventure car',
+    'u:familia': 'familia crianca bebe casa cozinha receita comida cafe manha mae pai avo domingo casamento natal family kid child baby home kitchen recipe food coffee morning mother father sunday wedding christmas',
+    'u:festa': 'festa danca dancar dancante balada carnaval bar amigos festival party dance dancing friends',
+    'c:calma': 'calma calmo tranquila tranquilo suave relaxante relaxar paz lenta lento quieta serena meditacao calm quiet soft slow peaceful relax relaxing chill',
+    'c:alegre': 'alegre alegria feliz felicidade divertida divertido engracada sorriso ensolarada happy fun funny cheerful joy smile sunny',
+    'c:animada': 'animada animado agitada energia energetica ritmo rapida rapido esporte corrida treino groove balanco energetic energy upbeat fast sport running workout',
+    'c:delicada': 'delicada delicado intima intimista minimalista sutil leve singela delicate intimate minimal subtle light gentle',
+    'c:emocionante': 'emocionante emocao inspiradora inspirador inspiracao esperanca superacao romantica romantico amor saudade triste melancolica crescendo emotional moving inspiring hope love romantic sad nostalgic building',
+    'c:moderna': 'moderna moderno atual jovem moda urbano urbana cidade contemporanea modern young fashion urban city contemporary',
+    'c:elegante': 'elegante sofisticada luxo restaurante vinho noite charme elegant luxury restaurant wine night lounge classy',
+    'c:quente': 'quente calor tropical calorosa warm hot tropical',
+    'i:violao': 'violao violoes acustico acustica nylon acoustic', 'i:guitarra': 'guitarra guitarras electric',
+    'i:piano': 'piano teclado teclas orgao keys keyboard organ', 'i:cordas': 'cordas violino violoncelo arco harpa strings violin cello harp',
+    'i:sopros': 'sopro sopros metais trompete sax saxofone flauta brass trumpet flute horn horns winds', 'i:percussao': 'percussao tambor tambores congas marimba kalimba djembe cajon percussion',
+    'i:bateria': 'bateria drums drum', 'e:latina': 'latina latino salsa merengue caribe cuba latin', 'e:jazz': 'jazz', 'e:reggae': 'reggae ska', 'e:funk': 'funk soul disco',
+    'e:bossa': 'bossa samba', 'e:brasil': 'brasil brasileira brasileiro brazil brazilian', 'e:afro': 'afro africa africana african afropop', 'e:folk': 'folk country rural sertao caipira',
+    'e:retro': 'retro vintage antiga sessenta anos sixties 60s oldies', 'e:indie': 'indie pop rock alternativa alternative', 'e:minimal': 'minimalismo ambiente ambient',
+  }).map(([k, v]) => [k, v.split(' ')]);
+  const VAZIAS = new Set('a o as os um uma uns umas de da do das dos com para pra pro por e em no na nos nas que algo alguma algum musica musicas trilha trilhas som sons tipo estilo quero preciso procuro meu minha mais bem muito video the an of with for and in on at to my some something music track tracks song songs sound i need want like style very bpm'.split(' '));
+  const perto = (a, b) => { if (Math.abs(a.length - b.length) > 1) return false; let i = 0; while (i < a.length && a[i] === b[i]) i++; return a.slice(i + 1) === b.slice(i + 1) || a.slice(i) === b.slice(i + 1) || a.slice(i + 1) === b.slice(i); };
+  const igual = (a, b) => a === b || a + 's' === b || a === b + 's';
+  const ideias = (p) => { let r = IDEIAS.filter(([, v]) => v.some((x) => igual(x, p))); if (!r.length && p.length > 4) r = IDEIAS.filter(([, v]) => v.some((x) => x.length > 4 && (perto(x, p) || x.startsWith(p)))); return r.map(([k]) => k); };
+  const lista = $('.trilhas-lista'), todas = $$('.trilha'), campo = $('#busca');
+  todas.forEach((t) => { t.palavras = limpo(t.dataset.w).split(/[^a-z0-9]+/).filter((p) => p && !VAZIAS.has(p)); t.marcas = new Set(['u', 'c', 'i', 'e'].flatMap((g) => t.dataset[g].split(' ').map((v) => `${g}:${v}`))); });
+  const ler = (q) => {                                      // "viagem sem bateria, 100 bpm" → o que quer, o que não quer e o andamento
+    const quer = [], nao = []; let nega = false, bpm = 0;
+    limpo(q).split(/[^a-z0-9]+/).filter(Boolean).forEach((p) => {
+      if (['sem', 'nao', 'without', 'not', 'no'].includes(p) && !(p === 'no' && !en)) { nega = true; return; }
+      if (/^\d{2,3}$/.test(p) && +p >= 60 && +p <= 200) { bpm = +p; return; }
+      if (VAZIAS.has(p)) return;
+      const k = ideias(p), direto = todas.some((t) => t.palavras.some((x) => igual(x, p) || (p.length > 3 && x.startsWith(p))));
+      if (en && igual(p, 'guitar')) k.push('i:violao', 'i:guitarra');
+      if (k.length || direto) (nega ? nao : quer).push({ p, k }); nega = false;
+    });
+    return { quer, nao, bpm };
+  };
+  const vale = (t, { p, k }) => { const d = t.palavras.some((x) => igual(x, p) || (p.length > 3 && x.startsWith(p))); const m = k.some((x) => t.marcas.has(x)), clima = k.some((x) => /^[uc]:/.test(x)); return clima ? (m || d ? 2 : 0) : (d ? 3 : 0) + (m ? 2 : 0); };
+  const marcados = () => $$('.filtros button[aria-pressed="true"]');
+  function achar() {
+    const q = campo.value.trim(), { quer, nao, bpm } = ler(q), g = {}; marcados().forEach((b) => (g[b.dataset.g] ||= []).push(`${b.dataset.g}:${b.dataset.v}`));
+    const passa = (t) => Object.values(g).every((l) => l.some((x) => t.marcas.has(x)));
+    const cabe = todas.filter((t) => passa(t) && !nao.some((n) => vale(t, n)));
+    const nota = new Map(cabe.map((t) => { const v = quer.map((x) => vale(t, x)); return [t, { n: v.filter(Boolean).length, s: v.reduce((a, b) => a + b, 0), d: bpm ? Math.abs(+t.dataset.bpm - bpm) : 0 }]; }));
+    const mais = Math.max(0, ...[...nota.values()].map((x) => x.n)), topo = Math.max(0, ...[...nota.values()].filter((x) => x.n === mais).map((x) => x.s));
+    let ficam = quer.length ? cabe.filter((t) => { const x = nota.get(t); return mais && x.n === mais && x.s >= topo * .6; }) : cabe; if (bpm) ficam = ficam.filter((t) => nota.get(t).d <= 14);
+    if (quer.length || bpm) ficam.sort((a, b) => nota.get(b).s - nota.get(a).s || nota.get(a).d - nota.get(b).d);
+    const entendi = quer.length || nao.length || bpm, perdida = q.length > 2 && !entendi, perto_ = quer.length > 1 && mais < quer.length;
+    todas.forEach((t) => { t.hidden = !ficam.includes(t); $$('.partes button', t).forEach((b) => b.classList.toggle('achada', quer.some(({ p }) => limpo(b.textContent).split(' ').some((x) => igual(x, p))))); });
+    [...ficam, ...todas.filter((t) => !ficam.includes(t))].forEach((t) => lista.append(t));
+    const n = ficam.length, conta = en ? `${n} ${n === 1 ? 'track' : 'tracks'}` : `${n} ${n === 1 ? 'trilha' : 'trilhas'}`;
+    $('#achou').textContent = !n ? (en ? 'Nothing with all of that. Remove one of the choices.' : 'Nada com tudo isso junto. Tire uma das escolhas.')
+      : perdida ? (en ? "I didn't get that. Try a place, a mood or an instrument." : 'Não entendi essa. Tente um lugar, um clima ou um instrumento.')
+        : perto_ ? (en ? `Nothing with all of that. The closest: ${conta}` : `Nada com tudo isso junto. As mais próximas: ${conta}`) : conta;
+    $('#limpar').hidden = !q && !marcados().length;
+  }
+  let espera; campo.addEventListener('input', () => { clearTimeout(espera); espera = setTimeout(achar, 160); });
+  campo.addEventListener('keydown', (e) => { if (e.key === 'Enter') { achar(); campo.blur(); } });
+  $$('.filtros button').forEach((b) => b.addEventListener('click', () => { b.setAttribute('aria-pressed', String(b.getAttribute('aria-pressed') !== 'true')); achar(); }));
+  $('#limpar').addEventListener('click', () => { campo.value = ''; marcados().forEach((b) => b.setAttribute('aria-pressed', 'false')); todasNaOrdem.forEach((t) => lista.append(t)); achar(); campo.focus(); });
+  const todasNaOrdem = [...todas]; achar();
   $$('[data-comprar]').forEach((b) => b.addEventListener('click', async () => {
     b.setAttribute('aria-busy', 'true'); avisar('');
     try {

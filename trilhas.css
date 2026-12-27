@@ -9,7 +9,19 @@
 .loja-topo mark { background: none; color: var(--amarelo); padding: 0; }
 .loja-topo p { margin-top: 18px; max-width: 54ch; font-size: 19px; line-height: 1.5; color: var(--tinta-2); }
 .loja-palco { margin-top: 40px; }
-.filtros { display: flex; flex-wrap: wrap; gap: 8px; padding-bottom: 28px; }
+.achar { padding-bottom: 28px; }
+.busca { display: flex; align-items: center; gap: 12px; min-height: 60px; padding: 0 22px; border-radius: 30px; background: var(--papel); border: 1px solid #46574f; cursor: text; transition: border-color .2s; }
+.busca:focus-within { border-color: var(--amarelo); outline: 2px solid var(--amarelo); }
+.busca svg { flex: none; width: 24px; height: 24px; fill: none; stroke: var(--amarelo); stroke-width: 2; stroke-linecap: round; }
+.busca input { flex: 1; min-width: 0; height: 56px; border: 0; outline: 0; background: none; color: var(--tinta); font: 500 18px/1.2 var(--corpo); text-overflow: ellipsis; -webkit-appearance: none; appearance: none; }
+.busca input::placeholder { color: var(--tinta-2); opacity: 1; } .busca input::-webkit-search-cancel-button { display: none; }
+.filtros { display: grid; grid-template-columns: 62px 1fr; gap: 12px; align-items: center; margin-top: 12px; }
+.achar > .busca + .filtros { margin-top: 22px; }
+.filtros > span { font-size: 15px; color: var(--tinta-2); }
+.filtros > div { display: flex; flex-wrap: wrap; gap: 8px; }
+.achou { display: flex; align-items: center; gap: 16px; min-height: 44px; margin-top: 18px; font-size: 16px; color: var(--tinta-2); }
+.achou button { min-height: 44px; padding: 0 4px; border: 0; background: none; color: var(--amarelo); font: 600 16px/1 var(--corpo); cursor: pointer; text-decoration: underline; text-underline-offset: 4px; }
+.partes button.achada:not(.on) { border-color: var(--amarelo); color: var(--amarelo); }
 .filtros button, .partes button { min-height: 44px; padding: 0 16px; border: 1px solid #46574f; border-radius: 22px; background: none; color: var(--tinta); font: 500 15px/1 var(--corpo); cursor: pointer; transition: background-color .2s, color .2s, border-color .2s; }
 .filtros button:hover, .partes button:hover { border-color: var(--tinta); }
 .filtros button[aria-pressed="true"], .partes button.on { background: var(--tinta); border-color: var(--tinta); color: var(--escuro); }
@@ -54,6 +66,8 @@
 .entrega .botao { margin-top: 22px; background: var(--escuro); color: var(--tinta); font-family: var(--corpo); } .entrega .botao:hover { background: #000; color: var(--tinta); }
 .entrega :focus-visible { outline-color: var(--escuro); }
 @media (max-width: 640px) {
+  .busca { padding: 0 16px; } .busca input { font-size: 17px; }
+  .filtros { grid-template-columns: 1fr; gap: 6px; } .filtros > div { flex-wrap: nowrap; overflow-x: auto; margin: 0 -20px; padding: 3px 20px; scrollbar-width: none; } .filtros > div::-webkit-scrollbar { display: none; } .filtros button { flex: none; }
   .biblioteca main { padding: 32px 20px 0; }
   .trilha { gap: 0 14px; } .trilha-nome { grid-column: 2 / -1; } .trilha .tempo { grid-column: 2 / -1; margin-top: 4px; }
   .trilha-pe { flex-direction: column; } .trilha-baixar { width: 100%; justify-content: center; min-height: 48px; border-radius: 24px; }
