@@ -105,10 +105,10 @@
     const entendi = quer.length || nao.length || bpm, perdida = q.length > 2 && !entendi, perto_ = quer.length > 1 && mais < quer.length;
     todas.forEach((t) => { t.hidden = !ficam.includes(t); $$('.partes button', t).forEach((b) => b.classList.toggle('achada', quer.some(({ p }) => limpo(b.textContent).split(' ').some((x) => igual(x, p))))); });
     [...ficam, ...todas.filter((t) => !ficam.includes(t))].forEach((t) => lista.append(t));
-    const n = ficam.length, conta = en ? `${n} ${n === 1 ? 'track' : 'tracks'}` : `${n} ${n === 1 ? 'trilha' : 'trilhas'}`;
+    const n = ficam.length, conta = !q && !marcados().length ? (en ? 'Tracks' : 'Trilhas') : en ? 'These fit' : 'Estas combinam';   // sem dizer quantas (pedido de 27/12)
     $('#achou').textContent = !n ? (en ? 'Nothing with all of that. Remove one of the choices.' : 'Nada com tudo isso junto. Tire uma das escolhas.')
       : perdida ? (en ? "I didn't get that. Try a place, a mood or an instrument." : 'Não entendi essa. Tente um lugar, um clima ou um instrumento.')
-        : perto_ ? (en ? `Nothing with all of that. The closest: ${conta}` : `Nada com tudo isso junto. As mais próximas: ${conta}`) : conta;
+        : perto_ ? (en ? 'Nothing with all of that. These come closest' : 'Nada com tudo isso junto. Estas chegam mais perto') : conta;
     $('#limpar').hidden = !q && !marcados().length; vista.filtra(ficam.map((t) => t.id));
     return { ids: ficam.map((t) => t.id), perto: perto_, entendi: !!entendi };
   }
