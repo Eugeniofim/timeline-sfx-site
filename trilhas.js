@@ -35,13 +35,12 @@
   // ---- a mesma música em 45, 30 ou 15 segundos: já vem cortada, então troca e toca na hora
   const inteiras = new Map(), barras = (p) => p.map((v, i) => `<rect x="${i * 5}" y="${(100 - v) / 2}" width="3" height="${v}" rx="1.5"/>`).join('');
   function versao(t, L, toca = true) {
-    if (!inteiras.has(t)) inteiras.set(t, { mp3: t.dataset.mp3, dur: t.dataset.dur, onda: $('.trilha-onda g', t).innerHTML, partes: $('.partes', t).innerHTML, compra: $('[data-comprar]', t)?.innerHTML, fala: $('[data-comprar]', t)?.getAttribute('aria-label') });
-    const o = inteiras.get(t), v = L && window.VERSOES?.[t.id][L], c = $('[data-comprar]', t); if (atual === t) som.pause();
+    if (!inteiras.has(t)) inteiras.set(t, { mp3: t.dataset.mp3, dur: t.dataset.dur, onda: $('.trilha-onda g', t).innerHTML, partes: $('.partes', t).innerHTML });
+    const o = inteiras.get(t), v = L && window.VERSOES?.[t.id][L]; if (atual === t) som.pause();
     t.dataset.versao = v ? L : ''; t.dataset.dur = v ? L : o.dur; t.dataset.mp3 = v ? o.mp3.replace('.mp3', `-${L}s.mp3`) : o.mp3; $('input', t).max = t.dataset.dur;
     $$('.trilha-onda g', t).forEach((g) => { g.innerHTML = v ? barras(v.pk) : o.onda; });
     if (v) { const p = $('.partes', t); p.textContent = ''; v.partes.forEach(([a, b, s]) => { const k = document.createElement('button'); k.type = 'button'; k.dataset.t = s; k.textContent = en ? b : a; p.append(k); }); } else $('.partes', t).innerHTML = o.partes;
-    if (c) { c.innerHTML = v ? `<b>${X.noplano}</b>` : o.compra; c.setAttribute('aria-label', v ? `${nome(t)}, ${L} s: ${X.noplano}` : o.fala); }
-    $$('.duracao button', t).forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.v === (v ? String(L) : '')))); $('.trilha-nota', t).hidden = true;
+    $$('.duracao button', t).forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.v === (v ? String(L) : ''))));
     if (atual === t) { som.src = t.dataset.mp3; mostrar(t); } pintar(t, 0); partes(t, null); if (toca) { escolher(t, 0.01); tocar(); }
   }
   $('.trilhas-lista').addEventListener('click', (e) => { const b = e.target.closest('.duracao button'); if (b) versao(b.closest('.trilha'), +b.dataset.v || 0); });
@@ -77,7 +76,6 @@
   const igual = (a, b) => a === b || a + 's' === b || a === b + 's';
   const ideias = (p) => { let r = IDEIAS.filter(([, v]) => v.some((x) => igual(x, p))); if (!r.length && p.length > 4) r = IDEIAS.filter(([, v]) => v.some((x) => x.length > 4 && (perto(x, p) || x.startsWith(p)))); return r.map(([k]) => k); };
   const lista = $('.trilhas-lista'), todas = $$('.trilha'), campo = $('#busca');
-  $$('.volta-inteira').forEach((b) => b.addEventListener('click', () => versao(b.closest('.trilha'), 0, false)));
   todas.forEach((t) => { t.palavras = limpo(t.dataset.w).split(/[^a-z0-9]+/).filter((p) => p && !VAZIAS.has(p)); t.marcas = new Set(['u', 'c', 'i', 'e'].flatMap((g) => t.dataset[g].split(' ').map((v) => `${g}:${v}`))); });
   const ler = (q) => {                                      // "viagem sem bateria, 100 bpm" → o que quer, o que não quer e o andamento
     const quer = [], nao = []; let nega = false, bpm = 0;
@@ -125,7 +123,6 @@
     tocar: (id, L) => { const t = document.getElementById(id); if (L != null && String(L || '') !== (t.dataset.versao || '')) return versao(t, L); if (atual === t && !som.paused) return som.pause(); escolher(t); tocar(); }, som, tocando: () => (atual && !som.paused ? atual.id : null) };
   document.dispatchEvent(new Event('library'));
   $$('[data-comprar]').forEach((b) => b.addEventListener('click', async () => {
-    const dona = document.getElementById(b.dataset.comprar); if (dona.dataset.versao) { const a = $('.trilha-nota', dona); a.hidden = false; $('span', a).textContent = X.nota.replace('{s}', dona.dataset.versao); a.scrollIntoView({ block: 'nearest' }); return; }
     b.setAttribute('aria-busy', 'true'); avisar('');
     try {
       const r = await fetch(`${LOJA}/comprar`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ id: b.dataset.comprar, en }) });
@@ -143,7 +140,8 @@
       if (r.status === 402) { h.textContent = en ? 'The payment has not cleared yet.' : 'O pagamento ainda não caiu.'; p.textContent = en ? 'Reload this page in a minute.' : 'Recarregue esta página em um minuto.'; return; }
       if (!r.ok) throw Object.assign(new Error(j.erro), { devolvida: r.status === 410 });
       h.textContent = X.pronta; p.textContent = `${j.titulo}. ${X.guarde}`;
-      j.arquivos.forEach((a) => { const l = document.createElement('a'); l.className = 'botao botao--g'; l.href = a.url; l.textContent = X.baixar; c.append(l); });
+      const g = document.createElement('div'); g.className = 'entrega-arquivos'; c.append(g);
+      j.arquivos.forEach((a) => { const l = document.createElement('a'), q = !a.dur ? X.inteira : a.dur === 60 ? X.min : X.seg.replace('{s}', a.dur); l.className = 'botao botao--g'; l.href = a.url; l.textContent = j.arquivos.length > 1 ? q : X.baixar; l.setAttribute('aria-label', `${X.baixar}: ${j.titulo}, ${q}`); g.append(l); });
     } catch (e) {
       h.textContent = e.devolvida ? (en ? 'This purchase was refunded.' : 'Esta compra foi devolvida.') : (en ? "We couldn't open this purchase." : 'Não consegui abrir esta compra.');
       p.textContent = en ? 'Write to contato@eugeniofim.com and we will send your track.' : 'Escreva para contato@eugeniofim.com que mandamos a sua trilha.';
