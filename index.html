@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=Instrument+Sans:wght@400..700&family=JetBrains+Mono:wght@400;600&family=Sora:wght@800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="estilo.css">
+<link rel="stylesheet" href="estilo.css?v=2">
 <script type="importmap">{ "imports": { "three": "./vendor/three.module.min.js" } }</script>
 </head>
 <body>
@@ -39,7 +39,7 @@
     <a href="#studio">Timeline Studio</a>
     <a href="#como">Como funciona</a>
     <a href="#videos">Vídeos</a>
-    <a href="trilhas.html">Trilhas</a>
+    <a href="trilhas.html">Timeline Library</a>
     <a href="#valores">Planos</a>
   </nav>
   <div class="lingua" role="group" aria-label="Idioma">
@@ -75,6 +75,12 @@
       </div>
       <p class="legenda">Comercial “That Parcel On Your Mind”, da GLS. Chegou sem áudio; todo o som é do Timeline SFX, sem música.</p>
     </div>
+  </section>
+
+  <section class="biblio" id="library">
+    <canvas aria-hidden="true"></canvas>
+    <div class="biblio-texto"><h2>E a música do vídeo?<br>Está na Timeline Library.</h2><p>15 trilhas prontas, de US$&nbsp;5 a US$&nbsp;9, com licença. Ouça todas inteiras.</p><a class="botao botao--amarelo botao--g" href="trilhas.html">Ouvir as trilhas</a></div>
+    <div class="arco" aria-hidden="true"></div>
   </section>
 
   <section class="studio" id="studio">
@@ -747,5 +753,7 @@
 <script src="vendor/supabase.js"></script>
 <script src="config.js"></script>
 <script type="module" src="app.js"></script>
+<script src="vitrine.js?v=1" defer></script>
+<script>/*library*/addEventListener('DOMContentLoaded',()=>{const b=document.getElementById('library');Vitrine({arco:b.querySelector('.arco'),tela:b.querySelector('canvas'),base:'',fixo:true,aoEscolher:(id)=>{location.href='trilhas.html#'+id}})})</script>
 </body>
 </html>

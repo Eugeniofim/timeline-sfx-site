@@ -1,0 +1,83 @@
+// O chat da Timeline Library (27/12/2026): pergunta a cena, filtra a lista da página e tira dúvida de preço, licença e duração.
+// Roda na página, sem IA e sem mandar nada para fora. O que não souber, diz que não sabe e dá o e-mail.
+(() => {
+  const L = window.Library, $ = (s, e = document) => e.querySelector(s), en = document.documentElement.lang === 'en', D = (pt, i) => (en ? i : pt);
+  const C = $('#chat'), fio = $('.chat-fio', C), atalhos = $('.chat-atalhos', C), campo = $('form input', C), MAIL = 'contato@eugeniofim.com';
+  const CURTAS = !!window.VERSOES;                             // as versões de 45, 30 e 15 s só entram depois que ele ouvir os cortes
+  let cena = [], puladas = new Set(), perguntou = '', ultimas = [], dur = 0, comecou = false;            // cena = [{p, k, nao}]: as palavras que valem até agora
+  const rola = () => { fio.scrollTop = fio.scrollHeight; };
+  const fala = (t, minha) => { const d = document.createElement('p'); d.className = `fala${minha ? ' minha' : ''}`; t.split(MAIL).forEach((x, i) => { if (i) { const a = document.createElement('a'); a.href = `mailto:${MAIL}`; a.textContent = MAIL; d.append(a); } d.append(x); }); fio.append(d); rola(); };
+  const opcoes = (l) => { atalhos.textContent = ''; l.forEach((x) => { const [t, v] = Array.isArray(x) ? x : [x, x], b = document.createElement('button'); b.type = 'button'; b.textContent = t; b.addEventListener('click', () => { responder(v, t); campo.focus({ preventScroll: true }); }); atalhos.append(b); }); rola(); };
+  const marca = () => fio.querySelectorAll('.achado').forEach((a) => { const on = L.tocando() === a.dataset.id; a.classList.toggle('toca', on); $('button', a).setAttribute('aria-label', `${on ? D('Pausar', 'Pause') : D('Tocar', 'Play')}: ${$('a', a).textContent}`); });
+  const cartao = (id) => { const t = L.dados(id), d = document.createElement('div'); d.className = 'achado'; d.dataset.id = id; d.innerHTML = '<button type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="ir" d="M7 4l13 8-13 8z"/><path class="pausa" d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button><span><a></a><small></small></span><b></b>'; $('a', d).textContent = t.nome; $('a', d).href = `#${id}`; $('small', d).textContent = t.texto.split('. ')[0]; $('button', d).style.backgroundImage = `url("${document.querySelector(`#${id} .trilha-tocar img`).src}")`; $('b', d).textContent = `${D('US$ ', 'US$')}${t.preco}`; $('button', d).addEventListener('click', () => L.tocar(id, dur)); fio.append(d); marca(); rola(); };
+  ['play', 'pause', 'ended'].forEach((e) => L.som.addEventListener(e, marca));
+  const tem = (g) => puladas.has(g) || cena.some((x) => !x.nao && x.k.some((k) => k[0] === g));
+  const INICIO = () => opcoes([[D('Vídeo de viagem', 'Travel video'), D('viagem', 'travel')], [D('Anúncio de marca', 'Brand ad'), D('marca', 'brand')], [D('Quanto custa?', 'How much is it?'), D('quanto custa', 'how much')], [D('Posso usar no YouTube?', 'Can I use it on YouTube?'), D('posso usar no youtube', 'can i use it on youtube')]]);
+  const PERGUNTA = {
+    u: [D('Para que tipo de vídeo é?', 'What kind of video is it for?'), D(['Filme', 'Marca', 'Viagem', 'Família', 'Festa'], ['Film', 'Brand', 'Travel', 'Family', 'Party'])],
+    c: [D('Que clima combina com a cena?', 'What mood fits the scene?'), D(['Calma', 'Alegre', 'Animada', 'Delicada', 'Emocionante', 'Moderna'], ['Calm', 'Happy', 'Upbeat', 'Delicate', 'Moving', 'Modern'])],
+    i: [D('Tem algum som que você quer ouvir, ou que não quer?', 'Is there a sound you want, or one you want to avoid?'), D(['Violão', 'Piano', 'Cordas', 'Sopros', 'Sem bateria', ['Tanto faz', 'tanto faz']], ['Acoustic guitar', 'Piano', 'Strings', 'Brass', 'Without drums', ['No preference', 'no preference']])],
+    d: [D('De quanto tempo você precisa?', 'How long does it need to be?'), D([['Inteira', 'inteira'], '45 segundos', '30 segundos', '15 segundos'], [['Full track', 'full track'], '45 seconds', '30 seconds', '15 seconds'])] };
+  function seguir() {                                        // uma pergunta por vez, só o que ainda falta
+    const f = ultimas.length === 1 && perguntou !== '' ? 'd' : !tem('u') ? 'u' : !tem('c') ? 'c' : !tem('i') && !cena.some((x) => x.nao) ? 'i' : 'd';
+    if (f === 'd' && (!CURTAS || perguntou === 'd')) { perguntou = 'd'; opcoes([[D('Outra ideia', 'Another idea'), D('recomeçar', 'start over')], [D('Quanto custa?', 'How much is it?'), D('quanto custa', 'how much')], [D('O que a licença permite?', 'What does the license cover?'), D('licença', 'license')]]); return; }
+    perguntou = f; fala(PERGUNTA[f][0]); opcoes(PERGUNTA[f][1]);
+  }
+  function filtrar(antes) {
+    const r = L.achar([...cena.filter((x) => !x.nao && x.p).map((x) => x.v || x.p), ...cena.filter((x) => x.nao).map((x) => `${D('sem', 'without')} ${x.v || x.p}`)].join(' '));
+    if (!r.ids.length) { cena = cena.slice(0, -1); L.achar(cena.map((x) => (x.nao ? `${D('sem', 'without')} ${x.p}` : x.p)).join(' ')); fala(D('Com isso junto não sobra nenhuma, então tirei a última escolha.', 'Nothing is left with all of that, so I removed the last choice.')); return seguir(); }
+    ultimas = r.ids; const n = ultimas.length;
+    fala(antes || (r.perto ? D('Nenhuma tem tudo isso. Estas são as que chegam mais perto:', 'None of them has all of that. These come closest:') : n === 1 ? D('Achei uma que combina:', 'I found one that fits:') : n > 3 ? D(`Separei ${n} na página. Comece por estas:`, `I picked ${n} on the page. Start with these:`) : D(`Achei ${n} que combinam:`, `I found ${n} that fit:`)));
+    ultimas.slice(0, 3).forEach(cartao); seguir();
+  }
+  // dúvidas: [palavras que chamam, resposta]. A ordem importa.
+  const DUVIDAS = [
+    [/open your track|separad|\bstems?\b|mutar|(tirar|desligar|remover) (o|a|os|as|um|uma) (?!musica|trilha)|(remove|turn off|mute) (the|an?) (?!music|track)|desligar|mixar|minha mix|remix|canais/, D('Isso é o Open Your Track, que chega em breve: você abre a música aqui na página, desliga um instrumento e baixa a sua mix. Mexer é grátis. Baixar a sua mix vai custar US$ 3 a mais que a música, ou nada para quem assina. Hoje a trilha sai pronta e mixada.', 'That is Open Your Track, coming soon: you open the music on this page, turn an instrument off and download your own mix. Playing with it is free. Downloading your mix will cost US$3 more than the track, or nothing for subscribers. Today the track comes finished and mixed.')],
+    [/reembols|devolu|devolv|desist|arrepend|refund|money back/, D(`Você pode desistir em até 7 dias. É só escrever para ${MAIL}.`, `You can ask for a refund within 7 days. Just write to ${MAIL}.`)],
+    [/assinatura|assinar|mensal|por mes|subscri|monthly|\bplano?s?\b/, D('A assinatura vai custar US$ 25 por mês e já vem com tudo: baixar as músicas, exportar a sua mix sem pagar de novo, as versões de 45, 30 e 15 segundos, pôr o seu vídeo e acertar a música com as cenas. Ela chega em breve. Hoje você compra uma trilha por vez.', 'The subscription will cost US$25 a month and includes everything: downloading tracks, exporting your own mix at no extra cost, the 45, 30 and 15-second versions, adding your video and lining the music up with the scenes. It is coming soon. Today you buy one track at a time.')],
+    [/\bpix\b|boleto|cartao|parcel|pagamento|\bpagar\b|payment|credit card|\bpay\b|paypal/, D('O pagamento é com cartão, em dólar, numa página segura do Stripe. Não precisa criar conta.', 'You pay by card, in US dollars, on a secure Stripe page. No account needed.')],
+    [/quanto (custa|e|sai|fica)|preco|valor|\bcusta|barat|\bcaro|how much|price|cost|cheap/, D('Uma trilha custa US$ 5 ou US$ 9. As mais elaboradas são as de US$ 9. Você paga uma vez e usa para sempre. Ouvir é grátis.', 'A track costs US$5 or US$9. The more elaborate ones are US$9. You pay once and use it forever. Listening is free.')],
+    [/resync|(por|colocar|subir|usar) (o )?meu video|no tempo das cenas|sincron|my (own )?video|\bsync/, D('Isso chega em breve, na assinatura: você põe o seu vídeo e o resync acerta a música com as cenas.', 'That is coming soon, in the subscription: you add your video and resync lines the music up with the scenes.')],
+    [/content id|copyright|direito|reivindic|strike|claim|registr/, D(`Com a licença você pode usar a trilha no YouTube e nas redes. Só não pode registrar a música como sua, nem no Content ID. Se aparecer algum aviso no seu vídeo, escreva para ${MAIL}.`, `The license lets you use the track on YouTube and social media. You just can't register the music as yours, including in Content ID. If your video ever gets a notice, write to ${MAIL}.`)],
+    [/exclusiv/, D('A licença não é exclusiva: outras pessoas podem usar a mesma trilha.', 'The license is non-exclusive: other people can use the same track.')],
+    [/revend|vender a musica|distribu|spotify|resell|sell the/, D('Não pode vender nem distribuir a música sozinha. Dentro do seu vídeo, pode.', "You can't sell or distribute the music on its own. Inside your video, you can.")],
+    [/licen[cs]|(posso|pode|da pra|da para|can i|may i|allowed).*(us|post|coloc|anunci|client|youtube|instagram|tiktok|\btv\b|cinema|podcast|jogo|game|ad\b|ads\b)|quantos videos|how many videos/, D('Pode usar em quantos vídeos quiser, seus ou de clientes: anúncio, cinema, TV, redes, podcast e jogo. Vale no mundo todo e sem prazo. Não pode vender a música sozinha, registrar como sua nem treinar IA com ela.', "Use it in as many videos as you like, yours or your clients': ads, film, TV, social, podcasts and games. Worldwide, with no time limit. You can't sell the music on its own, register it as yours or train AI with it.")],
+    [/inteligencia artificial|\bia\b|\bai\b|artificial|suno|feita por|quem (fez|faz|compos)|who made/, D('Uma direção musical conduz e o chat do Timeline Studio ajuda a montar o arranjo. Os instrumentos são gravações de verdade: nenhum som é gerado por inteligência artificial.', 'A music director leads and the Timeline Studio chat helps build the arrangement. The instruments are real recordings: no sound is generated by artificial intelligence.')],
+    [/\bwav\b|\bmp3\b|formato|qualidade|khz|\bbits?\b|format|quality/, D('O arquivo é WAV, 24 bits, 48 kHz, já mixado.', 'The file is a WAV, 24-bit, 48 kHz, already mixed.')],
+    [/baixar|receb|entrega|e-?mail|\blink\b|download|deliver/, D('Assim que o pagamento cai, o botão de baixar aparece aqui na página. O link também vai para o seu e-mail.', 'As soon as the payment clears, the download button shows up on this page. The link also goes to your email.')],
+    [/falar com|humano|pessoa|atend|contato|whats|contact|human|support|sob medida|encomend|custom/, D(`Escreva para ${MAIL} e uma pessoa responde.`, `Write to ${MAIL} and a person will answer.`)],
+  ];
+  function responder(v, mostra) {
+    const cru = (v || '').trim(); if (!cru) return; fala(mostra || cru, true); const q = L.limpo(cru);
+    if (/^(oi|ola|bom dia|boa tarde|boa noite|hi|hello|hey|opa|e ai)[!. ]*$/.test(q)) { fala(D('Oi! Me conte a cena do seu vídeo.', 'Hi! Tell me about the scene in your video.')); return INICIO(); }
+    if (/^(obrigad|valeu|brigad|thanks|thank you)/.test(q)) return fala(D('De nada. Se precisar de outra cena, é só escrever.', "You're welcome. If you have another scene, just write."));
+    if (/recomec|do zero|limpar|start over|reset|another idea|outra ideia/.test(q)) { cena = []; puladas.clear(); ultimas = []; perguntou = ''; dur = 0; L.achar(''); fala(D('Certo, do começo. Como é a cena?', "Right, from the top. What's the scene?")); return INICIO(); }
+    if (/^(todas|ver todas|mostr\w* todas|all|show all)/.test(q)) { cena = []; L.achar(''); return fala(D('Pronto, a página mostra todas.', 'Done, the page shows all of them.')); }
+    const id = L.todas.find((x) => { const n = L.limpo(L.dados(x).nome); return q === n || (/\b(toca|tocar|ouvir|play|hear)\b/.test(q) && q.includes(n)); });
+    if (id) { fala(D(`Tocando ${L.dados(id).nome}.`, `Playing ${L.dados(id).nome}.`)); cartao(id); if (L.tocando() !== id) L.tocar(id); return; }
+    const ordem = /\b(toca|tocar|ouvir|play|hear)\b/.test(q) && (ultimas[/segunda|second/.test(q) ? 1 : /terceira|third/.test(q) ? 2 : 0] || ultimas.at(-1)); if (ordem) { fala(D(`Tocando ${L.dados(ordem).nome}.`, `Playing ${L.dados(ordem).nome}.`)); if (L.tocando() !== ordem) L.tocar(ordem, dur); return; }
+    const pede = /\b(45|30|15)\s*(s|seg\w*|sec\w*)?\b/.exec(q), tempo = pede && (pede[2] || perguntou === 'd') && !/bpm/.test(q);
+    if (tempo || /^(a )?(musica )?(inteira|completa)$|^(the )?full( track)?$/.test(q) || /duracao|encurt|mais curta|menor|segundos|shorter|length|seconds/.test(q)) {
+      if (!CURTAS && !/inteira|completa|full/.test(q)) { fala(D('Hoje a trilha sai inteira, e você pode cortar no seu editor. As versões de 45, 30 e 15 segundos chegam em breve, na assinatura.', 'Today you get the full track, and you can trim it in your editor. The 45, 30 and 15-second versions are coming soon, in the subscription.')); return seguir(); }
+      if (tempo) { dur = +pede[1]; perguntou = 'd'; fala(D(`Dá, sim. Toque numa das músicas para ouvir em ${dur} segundos. Baixar essa versão vai fazer parte da assinatura, que chega em breve.`, `Yes. Play one of the tracks to hear it in ${dur} seconds. Downloading that version will be part of the subscription, coming soon.`)); (ultimas.length ? ultimas : L.todas).slice(0, 3).forEach(cartao); return seguir(); }
+      if (/inteira|completa|full/.test(q)) { dur = 0; perguntou = 'd'; fala(D('Boa. O botão de baixar da música já leva a inteira.', 'Good. The download button on the track gives you the full version.')); return seguir(); }
+      perguntou = 'd'; fala(D('Cada música tem a versão inteira e também em 45, 30 e 15 segundos. Qual você quer ouvir?', 'Every track comes in full and also in 45, 30 and 15 seconds. Which one do you want to hear?')); return opcoes(PERGUNTA.d[1]);
+    }
+    if (/tanto faz|qualquer|nenhum|no preference|any\b|doesn.?t matter/.test(q)) { if (perguntou === 'd') fala(D('Certo. O botão de baixar leva a música inteira.', 'Right. The download button gives you the full track.')); if (perguntou) puladas.add(perguntou); return seguir(); }
+    const d = DUVIDAS.find(([re]) => re.test(q)); if (d) { fala(d[1]); if (perguntou && perguntou !== 'd') { fala(PERGUNTA[perguntou][0]); opcoes(PERGUNTA[perguntou][1]); } return; }
+    const { quer, nao, bpm } = L.ler(cru), escrita = new Map(cru.split(/[^\p{L}\p{N}]+/u).map((w) => [L.limpo(w), w.toLowerCase()])); [...quer, ...nao].forEach((x) => { x.v = escrita.get(x.p) || x.p; });   // guarda a palavra com acento, para mostrar na busca
+    if (quer.length || nao.length || bpm) {
+      const muda = /\bmais\b|\bmenos\b|\bmore\b|\bless\b|troca|muda|em vez|instead/.test(q);   // "mais animada" troca o clima, não soma
+      if (muda && quer.some((x) => x.k.some((k) => k[0] === 'c'))) cena = cena.filter((x) => !x.k.some((k) => k[0] === 'c'));
+      nao.forEach((n) => { cena = cena.filter((x) => x.p !== n.p); }); [...quer, ...nao.map((x) => ({ ...x, nao: true })), ...(bpm ? [{ p: String(bpm), k: [] }] : [])].forEach((x) => { if (!cena.some((y) => y.p === x.p && !!y.nao === !!x.nao)) cena.push(x); });
+      return filtrar();
+    }
+    fala(D(`Essa eu não sei responder. Posso procurar por cena, clima ou instrumento. Para outra dúvida, escreva para ${MAIL}.`, `I don't have an answer for that. I can search by scene, mood or instrument. For anything else, write to ${MAIL}.`)); if (!cena.length) INICIO();
+  }
+  const abrir = (on) => { C.hidden = !on; document.body.classList.toggle('com-chat', on); $('.chat-abrir').setAttribute('aria-expanded', String(on)); if (on) { if (!comecou) { comecou = true; fala(D('Me conte a cena do seu vídeo e eu separo as músicas. Também respondo sobre preço, licença e duração.', "Tell me about the scene in your video and I'll pick the music. I can also answer about price, license and length.")); INICIO(); } campo.focus({ preventScroll: true }); rola(); } };
+  let deOnde; document.querySelectorAll('[data-chat]').forEach((b) => b.addEventListener('click', () => { deOnde = b; abrir(true); }));
+  const fechar = () => { abrir(false); (deOnde || $('.chat-abrir')).focus({ preventScroll: true }); };
+  $('.chat-fechar', C).addEventListener('click', fechar); C.addEventListener('keydown', (e) => { if (e.key === 'Escape') fechar(); });
+  $('form', C).addEventListener('submit', (e) => { e.preventDefault(); const v = campo.value; campo.value = ''; responder(v); });
+  new IntersectionObserver(([e]) => document.body.classList.toggle('passou', !e.isIntersecting), { rootMargin: '-45% 0px 0px' }).observe($('.abre'));   // o botão flutuante só aparece depois da abertura
+})();

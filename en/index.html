@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=Instrument+Sans:wght@400..700&family=JetBrains+Mono:wght@400;600&family=Sora:wght@800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../estilo.css">
+<link rel="stylesheet" href="../estilo.css?v=2">
 <script type="importmap">{ "imports": { "three": "../vendor/three.module.min.js" } }</script>
 </head>
 <body>
@@ -39,7 +39,7 @@
     <a href="#studio">Timeline Studio</a>
     <a href="#como">How it works</a>
     <a href="#videos">Videos</a>
-    <a href="tracks.html">Music</a>
+    <a href="tracks.html">Timeline Library</a>
     <a href="#valores">Plans</a>
   </nav>
   <div class="lingua" role="group" aria-label="Language">
@@ -75,6 +75,12 @@
       </div>
       <p class="legenda">GLS commercial “That Parcel On Your Mind”. It came in with no audio; every sound is by Timeline SFX, no music.</p>
     </div>
+  </section>
+
+  <section class="biblio" id="library">
+    <canvas aria-hidden="true"></canvas>
+    <div class="biblio-texto"><h2>And the music?<br>It’s in the Timeline Library.</h2><p>15 tracks ready to use, US$5 to US$9, license included. Hear them all in full.</p><a class="botao botao--amarelo botao--g" href="tracks.html">Hear the tracks</a></div>
+    <div class="arco" aria-hidden="true"></div>
   </section>
 
   <section class="studio" id="studio">
@@ -630,5 +636,7 @@
 <script src="../vendor/supabase.js"></script>
 <script src="../config.js"></script>
 <script type="module" src="../app.js"></script>
+<script src="../vitrine.js?v=1" defer></script>
+<script>/*library*/addEventListener('DOMContentLoaded',()=>{const b=document.getElementById('library');Vitrine({arco:b.querySelector('.arco'),tela:b.querySelector('canvas'),base:'../',fixo:true,aoEscolher:(id)=>{location.href='tracks.html#'+id}})})</script>
 </body>
 </html>
