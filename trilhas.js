@@ -63,11 +63,12 @@
     'c:emocionante': 'emocionante emocao inspiradora inspirador inspiracao esperanca superacao romantica romantico amor saudade triste melancolica crescendo emotional moving inspiring hope love romantic sad nostalgic building',
     'c:moderna': 'moderna moderno atual jovem moda urbano urbana cidade contemporanea modern young fashion urban city contemporary',
     'c:elegante': 'elegante sofisticada luxo restaurante vinho noite charme elegant luxury restaurant wine night lounge classy',
+    'c:misteriosa': 'misteriosa misterioso misterio suspense enigmatica mysterious mystery', 'c:hipnotica': 'hipnotica hipnotico transe hypnotic trance',
     'c:quente': 'quente calor tropical calorosa warm hot tropical',
-    'i:violao': 'violao violoes acustico acustica nylon acoustic', 'i:guitarra': 'guitarra guitarras electric',
+    'i:violao': 'violao violoes acustico acustica nylon bandolim banjo acoustic mandolin', 'i:guitarra': 'guitarra guitarras electric',
     'i:piano': 'piano teclado teclas orgao keys keyboard organ', 'i:cordas': 'cordas violino violoncelo arco harpa strings violin cello harp',
-    'i:sopros': 'sopro sopros metais trompete sax saxofone flauta brass trumpet flute horn horns winds', 'i:percussao': 'percussao tambor tambores congas marimba kalimba djembe cajon percussion',
-    'i:bateria': 'bateria drums drum', 'e:latina': 'latina latino salsa merengue caribe cuba latin', 'e:jazz': 'jazz', 'e:reggae': 'reggae ska', 'e:funk': 'funk soul disco',
+    'i:sopros': 'sopro sopros metais trompete trompetes sax saxofone flauta flautas brass trumpet flute horn horns winds', 'i:percussao': 'percussao tambor tambores congas marimba kalimba tabla djembe cajon percussion',
+    'i:bateria': 'bateria drums drum', 'e:latina': 'latina latino salsa merengue caribe cuba latin', 'e:jazz': 'jazz', 'e:reggae': 'reggae ska', 'e:funk': 'funk soul disco', 'e:soul': 'soul rnb neosoul', 'e:indiana': 'india indiana indiano indian', 'e:world': 'world etnica ethnic mundo', 'e:americana': 'americana bluegrass',
     'e:bossa': 'bossa samba', 'e:brasil': 'brasil brasileira brasileiro brazil brazilian', 'e:afro': 'afro africa africana african afropop', 'e:folk': 'folk country rural sertao caipira',
     'e:retro': 'retro vintage antiga sessenta anos sixties 60s oldies', 'e:indie': 'indie pop rock alternativa alternative', 'e:minimal': 'minimalismo ambiente ambient',
   }).map(([k, v]) => [k, v.split(' ')]);
@@ -79,7 +80,7 @@
   todas.forEach((t) => { t.palavras = limpo(t.dataset.w).split(/[^a-z0-9]+/).filter((p) => p && !VAZIAS.has(p)); t.marcas = new Set(['u', 'c', 'i', 'e'].flatMap((g) => t.dataset[g].split(' ').map((v) => `${g}:${v}`))); });
   const ler = (q) => {                                      // "viagem sem bateria, 100 bpm" → o que quer, o que não quer e o andamento
     const quer = [], nao = []; let nega = false, bpm = 0;
-    limpo(q).split(/[^a-z0-9]+/).filter(Boolean).forEach((p) => {
+    limpo(q).replace(/\br\s*(&|n|and|e)\s*b\b/g, 'rnb').split(/[^a-z0-9]+/).filter(Boolean).forEach((p) => {
       if (['sem', 'nao', 'without', 'not', 'no'].includes(p) && !(p === 'no' && !en)) { nega = true; return; }
       if (/^\d{2,3}$/.test(p) && +p >= 60 && +p <= 200) { bpm = +p; return; }
       if (VAZIAS.has(p)) return;
