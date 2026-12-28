@@ -6,13 +6,13 @@
 <script src="../lingua.js"></script>
 <title>Timeline SFX · AI sound design for Mac</title>
 <meta name="description" content="Timeline SFX watches your video shot by shot, maps everything that needs a sound and builds the sound design in layers, ready for Logic, Pro Tools, Premiere and Resolve.">
-<meta property="og:title" content="Timeline SFX · AI sound design for Mac">
-<meta property="og:description" content="Automatic SFX. Hand-made craft. For video makers, ad creatives and audio producers.">
+<meta property="og:title" content="Timeline · Sound and music for your video">
+<meta property="og:description" content="Timeline SFX makes the sound effects. Timeline Studio Music makes the score. In the Timeline Library, the music is ready.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="pt_BR">
 <meta property="og:url" content="https://www.timelinesfx.com/en/">
-<meta property="og:image" content="https://www.timelinesfx.com/midia/og-timeline-3d-en.jpg">
+<meta property="og:image" content="https://www.timelinesfx.com/midia/og-familia-en.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=Instrument+Sans:wght@400..700&family=JetBrains+Mono:wght@400;600&family=Sora:wght@800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../estilo.css?v=3">
+<link rel="stylesheet" href="../estilo.css?v=4">
 <script type="importmap">{ "imports": { "three": "../vendor/three.module.min.js" } }</script>
 </head>
 <body>
@@ -51,6 +51,7 @@
 
 <main id="conteudo">
   <section class="heroi" id="inicio">
+    <a class="heroi-novo" href="#library"><b>New</b><span>Timeline Library: ready-to-use music for your video</span></a>
     <h1>The sound of your video,<br>made <mark>in a conversation.</mark></h1>
     <div class="heroi-pe">
       <p>Timeline SFX watches your video, understands what happens and puts each sound at the right moment. Want a change? Just ask in the chat.</p>
@@ -77,10 +78,17 @@
     </div>
   </section>
 
-  <section class="biblio" id="library">
+  <section class="biblio" id="library" aria-labelledby="library-t">
     <canvas aria-hidden="true"></canvas>
-    <div class="biblio-texto"><h2>And the music?<br>It’s in the Timeline Library.</h2><a class="biblio-novo" href="tracks.html#open"><b>Coming soon</b><span>Open any track in a moment and remix it</span></a><p>Tracks ready to use, US$5 to US$9, license included. Hear them all in full.</p><a class="botao botao--amarelo botao--g" href="tracks.html">Hear the tracks</a></div>
+    <div class="biblio-texto">
+      <h2 id="library-t">Your video’s music <mark>is ready.</mark></h2>
+      <p>In the Timeline Library you hear the whole track, pick it and download it with a license. For film, brands and social.</p>
+      <div class="biblio-acoes"><a class="botao botao--amarelo botao--g" href="tracks.html">Find my track</a><button class="botao biblio-tocar" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="ir" d="M7 4l13 8-13 8z"/><path class="pausa" d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg><span>Listen now</span></button></div>
+    </div>
     <div class="arco" aria-hidden="true"></div>
+    <div class="biblio-pe"><p class="biblio-legenda"><b lang="en"></b><span></span></p><a class="biblio-ver" href="tracks.html">Get it for <b>US$ 9</b></a><p class="biblio-aviso" role="status"></p></div>
+    <ul class="biblio-fatos"><li><h3>US$ 5 or US$ 9</h3><p>Pay once and use it in as many videos as you want.</p></li><li><h3>60, 45, 30 and 15 s</h3><p>Every track comes in full and already cut to length.</p></li><li><h3>Open it, remix it<em>Coming soon</em></h3><p>Every track will open fast in your browser, instrument by instrument.</p></li></ul>
+    <script type="application/json" class="biblio-dados">{"base": "../", "loja": "tracks.html", "ouvir": "Listen now", "parar": "Pause", "erro": "The track didn’t load. Try again.", "primeira": "canoa", "precos": {"canoa": "9", "sapato-de-domingo": "9", "terraco": "9", "estrada-clara": "9", "feira-boa": "9", "volta-da-tabla": "9", "seis-cordas": "9", "primeira-luz": "9", "casa-de-campo": "9", "salto-de-verniz": "9", "pimenta-doce": "9", "folego": "9", "deixa-pra-la": "9", "meia-sombra": "9", "beira-de-estrada": "9", "cinco-no-chao": "9", "varanda-67": "5", "vagalume": "5", "bossa-de-tarde": "5", "mare-mansa": "5", "sapato-novo": "5"}}</script>
   </section>
 
   <section class="studio" id="studio">
@@ -637,6 +645,6 @@
 <script src="../config.js"></script>
 <script type="module" src="../app.js"></script>
 <script src="../vitrine.js?v=2" defer></script>
-<script>/*library*/addEventListener('DOMContentLoaded',()=>{const b=document.getElementById('library');Vitrine({arco:b.querySelector('.arco'),tela:b.querySelector('canvas'),base:'../',fixo:true,aoEscolher:(id)=>{location.href='tracks.html#'+id}})})</script>
+<script src="../biblio.js?v=1" defer></script>
 </body>
 </html>

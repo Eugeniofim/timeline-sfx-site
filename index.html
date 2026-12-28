@@ -6,13 +6,13 @@
 <script src="lingua.js"></script>
 <title>Timeline SFX · Desenho de som com IA para Mac</title>
 <meta name="description" content="O Timeline SFX assiste o seu vídeo plano a plano, mapeia tudo o que precisa soar e monta o desenho de som em camadas, pronto para o Logic, o Pro Tools, o Premiere e o Resolve.">
-<meta property="og:title" content="Timeline SFX · Desenho de som com IA para Mac">
-<meta property="og:description" content="SFX automático. Craft de quem faz à mão. Para video makers, publicitários e produtores de áudio.">
+<meta property="og:title" content="Timeline · Som e música para o seu vídeo">
+<meta property="og:description" content="Timeline SFX faz os efeitos. Timeline Studio Music faz a trilha. Na Timeline Library, a música já está pronta.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:locale:alternate" content="en_US">
 <meta property="og:url" content="https://www.timelinesfx.com/">
-<meta property="og:image" content="https://www.timelinesfx.com/midia/og-timeline-3d.jpg">
+<meta property="og:image" content="https://www.timelinesfx.com/midia/og-familia.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=Instrument+Sans:wght@400..700&family=JetBrains+Mono:wght@400;600&family=Sora:wght@800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="estilo.css?v=3">
+<link rel="stylesheet" href="estilo.css?v=4">
 <script type="importmap">{ "imports": { "three": "./vendor/three.module.min.js" } }</script>
 </head>
 <body>
@@ -51,6 +51,7 @@
 
 <main id="conteudo">
   <section class="heroi" id="inicio">
+    <a class="heroi-novo" href="#library"><b>Novo</b><span>Timeline Library: trilhas prontas para o seu vídeo</span></a>
     <h1>O som do seu vídeo,<br>feito <mark>numa conversa.</mark></h1>
     <div class="heroi-pe">
       <p>O Timeline SFX assiste o seu vídeo, entende o que acontece e põe cada som no momento certo. Quer mudar? É só pedir no chat.</p>
@@ -77,10 +78,17 @@
     </div>
   </section>
 
-  <section class="biblio" id="library">
+  <section class="biblio" id="library" aria-labelledby="library-t">
     <canvas aria-hidden="true"></canvas>
-    <div class="biblio-texto"><h2>E a música do vídeo?<br>Está na Timeline Library.</h2><a class="biblio-novo" href="trilhas.html#open"><b>Em breve</b><span>Abra rápido qualquer trilha e remixe</span></a><p>Trilhas prontas, de US$&nbsp;5 a US$&nbsp;9, com licença. Ouça todas inteiras.</p><a class="botao botao--amarelo botao--g" href="trilhas.html">Ouvir as trilhas</a></div>
+    <div class="biblio-texto">
+      <h2 id="library-t">A música do seu vídeo <mark>está pronta.</mark></h2>
+      <p>Na Timeline Library você ouve a trilha inteira, escolhe e baixa com licença. Para filme, marca e redes.</p>
+      <div class="biblio-acoes"><a class="botao botao--amarelo botao--g" href="trilhas.html">Escolher a trilha</a><button class="botao biblio-tocar" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="ir" d="M7 4l13 8-13 8z"/><path class="pausa" d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg><span>Ouvir agora</span></button></div>
+    </div>
     <div class="arco" aria-hidden="true"></div>
+    <div class="biblio-pe"><p class="biblio-legenda"><b lang="en"></b><span></span></p><a class="biblio-ver" href="trilhas.html">Baixar por <b>US$ 9</b></a><p class="biblio-aviso" role="status"></p></div>
+    <ul class="biblio-fatos"><li><h3>US$ 5 ou US$ 9</h3><p>Paga uma vez e usa em quantos vídeos quiser.</p></li><li><h3>60, 45, 30 e 15 s</h3><p>Além da inteira, cada trilha já vem cortada.</p></li><li><h3>Abra e remixe<em>Em breve</em></h3><p>Cada trilha vai abrir rápido no navegador, instrumento por instrumento.</p></li></ul>
+    <script type="application/json" class="biblio-dados">{"base": "", "loja": "trilhas.html", "ouvir": "Ouvir agora", "parar": "Pausar", "erro": "A trilha não carregou. Tente de novo.", "primeira": "canoa", "precos": {"canoa": "9", "sapato-de-domingo": "9", "terraco": "9", "estrada-clara": "9", "feira-boa": "9", "volta-da-tabla": "9", "seis-cordas": "9", "primeira-luz": "9", "casa-de-campo": "9", "salto-de-verniz": "9", "pimenta-doce": "9", "folego": "9", "deixa-pra-la": "9", "meia-sombra": "9", "beira-de-estrada": "9", "cinco-no-chao": "9", "varanda-67": "5", "vagalume": "5", "bossa-de-tarde": "5", "mare-mansa": "5", "sapato-novo": "5"}}</script>
   </section>
 
   <section class="studio" id="studio">
@@ -754,6 +762,6 @@
 <script src="config.js"></script>
 <script type="module" src="app.js"></script>
 <script src="vitrine.js?v=2" defer></script>
-<script>/*library*/addEventListener('DOMContentLoaded',()=>{const b=document.getElementById('library');Vitrine({arco:b.querySelector('.arco'),tela:b.querySelector('canvas'),base:'',fixo:true,aoEscolher:(id)=>{location.href='trilhas.html#'+id}})})</script>
+<script src="biblio.js?v=1" defer></script>
 </body>
 </html>

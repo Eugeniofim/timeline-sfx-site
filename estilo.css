@@ -608,3 +608,26 @@ dialog.aceite :focus-visible { outline-color: var(--tinta); }
 .topo nav a { white-space: nowrap; }
 @media (max-width: 1180px) { .topo { gap: 20px; } .topo nav { gap: 18px; } } @media (max-width: 1040px) { .topo nav a[href="#como"], .topo nav a[href="#videos"] { display: none; } }
 @media (max-width: 680px) { .biblio { margin-top: 64px; height: 640px; } .biblio-texto { padding: 44px 20px 0; } .biblio .arco { perspective: 700px; } .biblio .carta { width: 56vw; height: 56vw; max-width: 270px; max-height: 270px; border-radius: 20px; } .biblio p { font-size: 18px; margin: 16px 0 22px; } .biblio-novo { font-size: 15px; gap: 9px; margin-top: 18px; padding-right: 14px; min-height: 44px; } }
+
+/* Library, chamada forte (28/12/2026) */
+.heroi-novo { display: inline-flex; align-items: center; gap: 12px; margin-bottom: 26px; padding: 6px 18px 6px 6px; border-radius: 24px; background: var(--tinta); color: var(--creme); font-size: 17px; font-weight: 500; line-height: 1.25; text-decoration: none; transition: background-color .2s, color .2s; }
+.heroi-novo b { padding: 7px 13px; border-radius: 18px; background: var(--amarelo); color: var(--tinta); font-size: 15px; font-weight: 700; line-height: 1.2; } .heroi-novo:hover { background: var(--amarelo); color: var(--tinta); } .heroi-novo:hover b { background: var(--tinta); color: var(--creme); }
+.biblio { height: auto; scroll-margin-top: 92px; overflow: hidden; overflow: clip; }
+.biblio-texto { padding: 84px 40px 0; }
+.biblio h2 { max-width: 15ch; margin: 0 auto; font: 800 clamp(2.3rem, 6.6vw, 6.6rem)/.98 var(--titulo); font-stretch: 125%; font-variation-settings: 'wdth' 125; letter-spacing: -.035em; }
+.biblio-texto p { margin: 28px auto 32px; max-width: 46ch; font-size: 23px; color: #fff; }
+.biblio-acoes { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.biblio .botao--amarelo { background: var(--amarelo); color: var(--tinta); } .biblio .botao--amarelo:hover { background: #fff; color: var(--tinta); }
+.biblio .biblio-tocar { gap: 10px; background: #fff; } .biblio-tocar svg { width: 20px; height: 20px; fill: currentColor; } .biblio-tocar .pausa, .biblio-tocar.toca .ir { display: none; } .biblio-tocar.toca .pausa { display: block; }
+.biblio .arco { flex: none; height: min(27vw, 390px); margin-top: 34px; }
+.biblio .carta { cursor: pointer; }
+.biblio-pe { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 22px; min-height: 60px; padding: 14px 24px 0; }
+.biblio .biblio-legenda { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 12px; margin: 0; max-width: none; font-size: 19px; color: #ffffffd0; } .biblio-legenda b { color: #fff; font-weight: 700; }
+.biblio-ver { display: inline-flex; align-items: center; gap: .35em; min-height: 44px; color: #fff; font-size: 17px; text-underline-offset: 5px; text-decoration-thickness: 1px; } .biblio-ver:hover { color: var(--amarelo); }
+.biblio .biblio-aviso { flex-basis: 100%; margin: 0; max-width: none; font-size: 16px; } .biblio-aviso:empty { display: none; }
+.biblio-fatos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 34px 0 0; padding: 0 24px 24px; list-style: none; text-align: left; }
+.biblio-fatos li { padding: 28px 30px 30px; border-radius: 24px; background: #17151bd9; }
+.biblio-fatos h3 { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin: 0; font: 700 clamp(1.45rem, 2.1vw, 2rem)/1.1 var(--texto); letter-spacing: -.035em; } .biblio-fatos em { padding: 5px 11px; border-radius: 14px; background: #fff; color: #0b0a0d; font-size: 14px; font-style: normal; font-weight: 600; letter-spacing: 0; line-height: 1.2; }
+.biblio .biblio-fatos p { margin: 10px 0 0; max-width: 34ch; font-size: 18px; color: #ffffffd0; text-wrap: pretty; }
+@media (max-width: 900px) { .biblio-fatos { grid-template-columns: 1fr; gap: 10px; padding: 0 14px 14px; } .biblio-fatos li { padding: 22px 24px 24px; } }
+@media (max-width: 680px) { .heroi-novo { font-size: 15px; gap: 10px; margin-bottom: 20px; min-height: 44px; } .heroi-novo b { font-size: 14px; } .biblio-texto { padding: 52px 18px 0; } .biblio h2 { font-size: clamp(2rem, 10.4vw, 3rem); } .biblio-texto p { font-size: 19px; margin: 20px auto 24px; } .biblio .arco { height: min(62vw, 300px); margin-top: 24px; } .biblio .biblio-legenda { flex-direction: column; align-items: center; font-size: 18px; } }
