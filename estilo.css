@@ -631,3 +631,4 @@ dialog.aceite :focus-visible { outline-color: var(--tinta); }
 .biblio .biblio-fatos p { margin: 10px 0 0; max-width: 34ch; font-size: 18px; color: #ffffffd0; text-wrap: pretty; }
 @media (max-width: 900px) { .biblio-fatos { grid-template-columns: 1fr; gap: 10px; padding: 0 14px 14px; } .biblio-fatos li { padding: 22px 24px 24px; } }
 @media (max-width: 680px) { .heroi-novo { font-size: 15px; gap: 10px; margin-bottom: 20px; min-height: 44px; } .heroi-novo b { font-size: 14px; } .biblio-texto { padding: 52px 18px 0; } .biblio h2 { font-size: clamp(2rem, 10.4vw, 3rem); } .biblio-texto p { font-size: 19px; margin: 20px auto 24px; } .biblio .arco { height: min(62vw, 300px); margin-top: 24px; } .biblio .biblio-legenda { flex-direction: column; align-items: center; font-size: 18px; } }
+.biblio .biblio-fatos p a { color: #fff; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; white-space: nowrap; }
