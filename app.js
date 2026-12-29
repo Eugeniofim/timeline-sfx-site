@@ -1,5 +1,5 @@
 // Rolagem, vídeo com som, cena 3D e o login para baixar o app.
-import { criarVoz } from './voz.js';
+import { criarVoz } from './voz.js?v=2';
 
 const $ = (s) => document.querySelector(s);
 const FAIXAS = [[0, 0.24], [0.24, 0.54], [0.56, 0.82], [0.85, 1.01]];   // em que parte da cena 3D cada passo aparece

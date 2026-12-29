@@ -4,7 +4,7 @@
 // - Robôs de busca e de prévia de link não são levados: o Google acha as duas versões pelo hreflang.
 (() => {
   const CHAVE = 'tsfx-lingua';
-  const EM_INGLES = { '': 'en/', 'index.html': 'en/', 'assinar.html': 'en/subscribe.html', 'privacidade.html': 'en/privacy.html', 'termos.html': 'en/terms.html', 'trilhas.html': 'en/tracks.html' };
+  const EM_INGLES = { '': 'en/', 'index.html': 'en/', 'assinar.html': 'en/subscribe.html', 'privacidade.html': 'en/privacy.html', 'termos.html': 'en/terms.html', 'trilhas.html': 'en/tracks.html', 'chat-music.html': 'en/chat-music.html' };
   let salva = null;
   try { salva = localStorage.getItem(CHAVE); } catch { /* sem storage: segue a língua do navegador */ }
 

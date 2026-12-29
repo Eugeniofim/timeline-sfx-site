@@ -156,7 +156,7 @@ h1, h2 { font-family: var(--titulo); font-weight: 800; font-stretch: 125%; font-
 .nota { margin-top: 22px; font-size: 15px; color: var(--tinta-2); }
 
 /* cena 3D */
-.cena { height: 520vh; }
+.cena { height: 260vh; }   /* 29/12, pedido dele: era 520vh; as pistas passam na metade da rolagem */
 .cena-fixa { position: sticky; top: 0; height: 100vh; height: 100svh; padding: var(--inset, 20px); transition: none; }
 .cena-palco { position: relative; width: 100%; height: 100%; overflow: hidden; background: var(--palco); color: var(--marfim); border-radius: var(--raio-cena, 40px); }
 #cena3d { position: absolute; inset: 0; width: 100%; height: 100%; }
@@ -632,3 +632,65 @@ dialog.aceite :focus-visible { outline-color: var(--tinta); }
 @media (max-width: 900px) { .biblio-fatos { grid-template-columns: 1fr; gap: 10px; padding: 0 14px 14px; } .biblio-fatos li { padding: 22px 24px 24px; } }
 @media (max-width: 680px) { .heroi-novo { font-size: 15px; gap: 10px; margin-bottom: 20px; min-height: 44px; } .heroi-novo b { font-size: 14px; } .biblio-texto { padding: 52px 18px 0; } .biblio h2 { font-size: clamp(2rem, 10.4vw, 3rem); } .biblio-texto p { font-size: 19px; margin: 20px auto 24px; } .biblio .arco { height: min(62vw, 300px); margin-top: 24px; } .biblio .biblio-legenda { flex-direction: column; align-items: center; font-size: 18px; } }
 .biblio .biblio-fatos p a { color: #fff; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; white-space: nowrap; }
+
+/* Timeline Chat Music (29/12): três pedidos e os canais que eles viram; amarelo = nota, branco = gravação */
+.chatm-cena { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.1fr); gap: 20px 56px; align-items: center; margin: 56px 0 0; padding: 48px; border-radius: var(--raio); background: var(--palco); color: var(--marfim); }
+.chatm-pedidos { display: grid; gap: 14px; justify-items: end; }
+.chatm-pedidos li { max-width: 30ch; padding: 16px 20px; border-radius: 22px 22px 6px 22px; background: var(--palco-2); font-size: 19px; line-height: 1.35; }
+.chatm-pistas { position: relative; display: grid; gap: 8px; }
+.pista { display: grid; grid-template-columns: 112px minmax(0, 1fr) 122px; align-items: center; gap: 18px; }
+.pista b { font: 600 17px/1.2 var(--texto); }
+.pista em { font: 400 14px/1.2 var(--mono); color: var(--marfim-2); }
+.pista--n em { color: var(--amarelo); }
+.pista-som { display: block; padding: 8px 12px; border-radius: 12px; background: var(--palco-2); }
+.pista-som svg { display: block; width: 100%; height: 40px; fill: rgba(244, 244, 246, .74); }
+.pista--n svg { fill: var(--amarelo); }
+.chatm-tres { display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px 20px; margin-top: 64px; }
+.chatm-tres li { padding-top: 20px; border-top: 3px solid var(--tinta); }
+.chatm-tres h3 { font-size: clamp(1.35rem, 1.7vw, 1.8rem); line-height: 1.1; }
+.chatm-tres p { margin-top: 10px; max-width: 38ch; font-size: 18px; line-height: 1.4; color: var(--tinta-2); }
+.conectores a { color: inherit; text-underline-offset: 3px; }
+@media (max-width: 1100px) { .chatm-cena { grid-template-columns: 1fr; gap: 36px; } .chatm-pedidos { justify-items: start; } .chatm-pedidos li { border-radius: 22px 22px 22px 6px; } }
+@media (max-width: 680px) {
+  .chatm-cena { margin-top: 36px; padding: 28px 20px; border-radius: 28px; }
+  .pista { grid-template-columns: 1fr auto; gap: 6px 12px; }
+  .pista-som { grid-column: 1 / -1; grid-row: 2; }
+  .chatm-tres { grid-template-columns: 1fr; margin-top: 44px; }
+}
+/* a página do Chat Music */
+.pagina { padding: 56px var(--margem) 120px; }
+@media (min-width: 1101px) { .folha .topo > .lingua:last-child { margin-left: 0; } }
+.pagina h1 { max-width: 17em; font-size: clamp(2.1rem, 5.6vw, 6.2rem); line-height: 1.12; text-wrap: balance; }
+.pagina h2 { font-size: clamp(1.9rem, 3.4vw, 3.6rem); }
+.pagina > section { margin-top: 120px; }
+.pagina-abre { display: flex; justify-content: space-between; align-items: flex-end; gap: 28px 48px; margin-top: 30px; }
+.pagina-abre p { max-width: 56ch; font-size: 20px; line-height: 1.4; }
+.pagina-abre div { display: flex; flex-wrap: wrap; gap: 12px; flex: none; }
+.pagina .studio-video { margin-top: 36px; }
+.contra { width: 100%; margin-top: 36px; border-collapse: collapse; }
+.contra th, .contra td { width: 34%; padding: 22px 24px 22px 0; border-bottom: 1px solid var(--linha); text-align: left; vertical-align: top; font-size: 19px; line-height: 1.4; }
+.contra th:first-child { width: 22%; }
+.contra thead th { border-bottom: 3px solid var(--tinta); font-weight: 600; }
+.contra tbody th { font-weight: 600; }
+.contra td:last-child { font-weight: 500; }
+.contra td:nth-child(2) { color: var(--tinta-2); }
+.duvidas { display: grid; margin-top: 36px; border-top: 3px solid var(--tinta); }
+.duvidas details { border-bottom: 1px solid var(--linha); }
+.duvidas summary { display: flex; justify-content: space-between; gap: 24px; padding: 24px 0; cursor: pointer; list-style: none; }
+.duvidas summary::-webkit-details-marker { display: none; }
+.duvidas summary::after { content: '+'; flex: none; font: 400 28px/1 var(--mono); }
+.duvidas details[open] summary::after { content: '−'; }
+.duvidas h3 { font: 600 clamp(1.2rem, 1.7vw, 1.6rem)/1.25 var(--texto); }
+.duvidas p { max-width: 68ch; padding-bottom: 18px; font-size: 19px; line-height: 1.5; }
+.duvidas a, .pagina .nota a { text-underline-offset: 3px; }
+@media (max-width: 1100px) { .pagina-abre { flex-direction: column; align-items: flex-start; } }
+@media (max-width: 680px) {
+  .pagina { padding-top: 32px; } .pagina > section { margin-top: 84px; }
+  .pagina-abre div, .pagina-abre .botao { width: 100%; }
+  .contra, .contra tbody, .contra tr, .contra th, .contra td { display: block; width: auto; }
+  .contra thead { display: none; } .contra tr { padding: 20px 0; border-bottom: 1px solid var(--linha); }
+  .contra tbody th:first-child, .contra td { width: auto; padding: 0 0 8px; border: 0; }
+  .contra td::before { content: attr(data-de) ': '; font-weight: 600; color: var(--tinta); }
+}
+.zap h1 { font-size: clamp(2.5rem, 5.5vw, 6.2rem); }
+main > .zap:first-child { padding: 56px var(--margem) 120px; }

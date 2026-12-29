@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=Instrument+Sans:wght@400..700&family=JetBrains+Mono:wght@400;600&family=Sora:wght@800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../estilo.css?v=5">
+<link rel="stylesheet" href="../estilo.css?v=6">
 <script type="importmap">{ "imports": { "three": "../vendor/three.module.min.js" } }</script>
 </head>
 <body>
@@ -36,10 +36,11 @@
     <span class="nome">Timeline <b>SFX</b></span>
   </a>
   <nav aria-label="Main">
-    <a href="#studio">Timeline Studio</a>
     <a href="#como">How it works</a>
-    <a href="#videos">Videos</a>
     <a href="tracks.html">Timeline Library</a>
+    <a href="#chat-music">Chat Music</a>
+    <a href="#studio">Timeline Studio</a>
+    <a href="#videos">Videos</a>
     <a href="#valores">Plans</a>
   </nav>
   <div class="lingua" role="group" aria-label="Language">
@@ -75,132 +76,6 @@
         </div>
       </div>
       <p class="legenda">GLS commercial “That Parcel On Your Mind”. It came in with no audio; every sound is by Timeline SFX, no music.</p>
-    </div>
-  </section>
-
-  <section class="biblio" id="library" aria-labelledby="library-t">
-    <canvas aria-hidden="true"></canvas>
-    <div class="biblio-texto">
-      <h2 id="library-t">Your video’s music <mark>is ready.</mark></h2>
-      <p>In the Timeline Library you hear the whole track, pick it and download it with a license. For film, brands and social.</p>
-      <div class="biblio-acoes"><a class="botao botao--amarelo botao--g" href="tracks.html">Find my track</a><button class="botao biblio-tocar" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="ir" d="M7 4l13 8-13 8z"/><path class="pausa" d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg><span>Listen now</span></button></div>
-    </div>
-    <div class="arco" aria-hidden="true"></div>
-    <div class="biblio-pe"><p class="biblio-legenda"><b lang="en"></b><span></span></p><a class="biblio-ver" href="tracks.html">Get it for <b>US$ 9</b></a><p class="biblio-aviso" role="status"></p></div>
-    <ul class="biblio-fatos"><li><h3>US$ 5 or US$ 9</h3><p>Pay once and use it in as many videos as you want.</p></li><li><h3>60, 45, 30 and 15 s</h3><p>Every track comes in full and already cut to length.</p></li><li><h3>Open it, remix it<em>New</em></h3><p>Turn instruments off, cut pieces out and add your video. Playing with it is free. <a href="../open-your-track/en/">Open a track</a></p></li></ul>
-    <script type="application/json" class="biblio-dados">{"base": "../", "loja": "tracks.html", "ouvir": "Listen now", "parar": "Pause", "erro": "The track didn’t load. Try again.", "primeira": "canoa", "precos": {"canoa": "9", "sapato-de-domingo": "9", "terraco": "9", "estrada-clara": "9", "pe-na-terra": "9", "feira-boa": "9", "meio-dia-na-praca": "9", "volta-da-tabla": "9", "janela-do-trem": "9", "seis-cordas": "9", "poeira-boa": "9", "primeira-luz": "9", "sol-na-laje": "9", "casa-de-campo": "9", "varal-no-sol": "9", "salto-de-verniz": "9", "bicicleta-emprestada": "9", "pimenta-doce": "9", "roda-de-sabado": "9", "folego": "9", "fogueira-baixa": "9", "deixa-pra-la": "9", "correndo-na-chuva": "9", "meia-sombra": "9", "quintal-da-frente": "9", "beira-de-estrada": "9", "cafe-no-mato": "9", "cinco-no-chao": "9", "domingo-na-serra": "9", "varanda-67": "5", "vagalume": "5", "bossa-de-tarde": "5", "mare-mansa": "5", "sapato-novo": "5"}}</script>
-  </section>
-
-  <section class="studio" id="studio">
-    <div class="aberto-topo">
-      <h2>Timeline Studio.<br>Sound and music together.</h2>
-      <div>
-        <span class="selo">Coming soon</span>
-        <p>Timeline Music and Timeline SFX in a single app. Make the music, the effects and the mix for your video, by chatting.</p>
-      </div>
-    </div>
-    <div class="studio-video">
-      <video id="video-studio" controls playsinline preload="none" poster="../midia/capa-timeline-en.jpg" width="1920" height="1080" aria-label="Timeline Studio video, 51 seconds">
-        <source src="../midia/timeline-en.mp4" type="video/mp4">
-      </video>
-    </div>
-    <p class="legenda">51 seconds. The film’s sounds were made in Timeline. App screens in Portuguese for now, with the time shortened.</p>
-
-    <div class="dentro">
-      <div class="faz-topo">
-        <h3>Two apps in one.</h3>
-        <p>Music and effects live in the same project, on the same video.</p>
-      </div>
-      <div class="dentro-grade">
-        <article class="lado lado--musica">
-          <span class="trilhas" aria-hidden="true"><i></i><i></i><i></i></span>
-          <h4>Timeline Music</h4>
-          <p class="lado-frase">The music for your video.</p>
-          <dl>
-            <div><dt>Melody</dt><dd>Sing or whistle. It becomes notes for any instrument you like.</dd></div>
-            <div><dt>Groove</dt><dd>Tap the rhythm or drop in a recording. It becomes drums, in time.</dd></div>
-            <div><dt>Chorus</dt><dd>One voice becomes a choir, in the key you choose.</dd></div>
-            <div><dt>Recreate and Add</dt><dd>Redo a track with other instruments, or add new ones to a finished song.</dd></div>
-            <div><dt>Stems</dt><dd>Removes the vocals from a song and separates the instruments. Needs macOS 14.</dd></div>
-            <div><dt>Suno, Splice and Arcade</dt><dd>Without leaving the project, using your own accounts.</dd></div>
-          </dl>
-        </article>
-        <p class="tecla"><kbd>Tab</kbd><span>switches sides</span></p>
-        <article class="lado lado--sfx">
-          <span class="trilhas" aria-hidden="true"><i></i><i></i><i></i></span>
-          <h4>Timeline SFX</h4>
-          <p class="lado-frase">The effects for your video.</p>
-          <dl>
-            <div><dt>Watches</dt><dd>The AI reads the whole video: who appears, where they step, what they touch.</dd></div>
-            <div><dt>Maps</dt><dd>Every action gets a line, on the frame where it happens.</dd></div>
-            <div><dt>Designs in layers</dt><dd>Ambience, footsteps, clothing, objects, people and camera.</dd></div>
-            <div><dt>Uses your library</dt><dd>Your sound folders, Splice and the 2,258 sounds that come with the app.</dd></div>
-            <div><dt>Changes in the chat</dt><dd>Ask for louder, softer or a different sound.</dd></div>
-            <div><dt>Exports</dt><dd>AAF, XML and WAV per track, for Logic, Pro Tools, Premiere or Resolve.</dd></div>
-          </dl>
-        </article>
-      </div>
-      <p class="mesa"><b>And the mixer brings it all together.</b> Use the plug-ins you already have on your Mac and group your channels. The file sounds the same as what you hear.</p>
-      <div class="faz faz-vem">
-        <span class="selo">Coming next</span>
-        <ul>
-          <li><h4>WhatsApp</h4><p>Ask, hear the preview and approve from your phone.</p></li>
-          <li><h4>Kontakt</h4><p>Plays the Kontakt instruments you already have on your Mac.</p></li>
-        </ul>
-      </div>
-    </div>
-
-    <ol class="conversa">
-      <li>
-        <h3>Drop it all in the chat</h3>
-        <p>Video, voice-over, brief and references, all at once. Before you even create a project.</p>
-      </li>
-      <li>
-        <h3>Say yes</h3>
-        <p>It shows what it will do and what it costs. It only starts with your OK.</p>
-      </li>
-      <li>
-        <h3>It builds it for you</h3>
-        <p>It puts the video and the voice in place, then makes the sound effects and the music. You get a first version.</p>
-      </li>
-      <li>
-        <h3>Ask for changes</h3>
-        <p>Type or talk, like in any conversation. Didn’t like it? One click undoes it.</p>
-      </li>
-    </ol>
-
-    <div class="studio-grade">
-      <article class="card-studio card-studio--escuro">
-        <h3>The more you use it, <mark>the closer it gets.</mark></h3>
-        <p>The chat learns your taste. It notes what you approved and what you turned down, and uses it on your next project. You can see the list, fix it or erase it at any time.</p>
-        <ul class="aprendi" aria-label="Example of what it notes">
-          <li>Realistic sound, nothing over the top</li>
-          <li>Few effects between scenes</li>
-          <li>Music that starts soft</li>
-        </ul>
-      </article>
-      <article class="card-studio card-studio--papel">
-        <h3>Ask for music. It composes with what you already have.</h3>
-        <ul class="ferramentas">
-          <li><b>Splice</b><span>Finds sounds and beats in the catalog and plays the instruments.</span></li>
-          <li><b>Suno</b><span>Requests the song on your account and adds it to the project.</span></li>
-          <li><b>Arcade</b><span>Opens the instruments and plays them in your music.</span></li>
-          <li><b>Kontakt</b><span>Up next: the instruments you already have on your Mac.</span></li>
-        </ul>
-        <p class="miudo">Each tool uses your own account. Trademarks belong to their owners.</p>
-      </article>
-      <article class="card-studio card-studio--papel">
-        <h3>One click saves the project to your Google Drive.</h3>
-        <p>The whole project goes, in two verified copies. Need to work on it again? Another click brings it back.</p>
-      </article>
-      <article class="card-studio card-studio--amarelo">
-        <h3>The client link comes ready.</h3>
-        <p>Ask in the chat. It uploads the video to your Drive and writes the message with the link. You copy and send.</p>
-      </article>
-    </div>
-    <div class="studio-fim">
-      <p>Timeline Studio isn’t available to download yet. Message us on WhatsApp and we’ll tell you when it opens.</p>
-      <a class="botao botao--tinta botao--g" href="https://wa.me/5541991566444?text=Hi!%20I%20want%20to%20try%20Timeline%20Studio." target="_blank" rel="noopener">I want to try Studio</a>
     </div>
   </section>
 
@@ -286,8 +161,172 @@
         <li><b>Your library</b><span>The sound folders you already have</span></li>
         <li><b>Timeline library</b><span>2,258 sounds, with real recordings, that come with the app</span></li>
         <li><b>Splice</b><span>Sounds from the catalog, on your account</span></li>
-        <li class="fim"><b>And other connectors</b><span>The list grows with the app</span></li>
+        <li><b>And other connectors</b><span>The list grows with the app</span></li>
+        <li class="fim" id="whatsapp"><b>WhatsApp</b><span>Coming soon, and only if you want it</span></li>
       </ul>
+    </div>
+  </section>
+
+  <section class="biblio" id="library" aria-labelledby="library-t">
+    <canvas aria-hidden="true"></canvas>
+    <div class="biblio-texto">
+      <h2 id="library-t">Your video’s music <mark>is ready.</mark></h2>
+      <p>In the Timeline Library you hear the whole track, pick it and download it with a license. For film, brands and social.</p>
+      <div class="biblio-acoes"><a class="botao botao--amarelo botao--g" href="tracks.html">Find my track</a><button class="botao biblio-tocar" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="ir" d="M7 4l13 8-13 8z"/><path class="pausa" d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg><span>Listen now</span></button></div>
+    </div>
+    <div class="arco" aria-hidden="true"></div>
+    <div class="biblio-pe"><p class="biblio-legenda"><b lang="en"></b><span></span></p><a class="biblio-ver" href="tracks.html">Get it for <b>US$ 9</b></a><p class="biblio-aviso" role="status"></p></div>
+    <ul class="biblio-fatos"><li><h3>US$ 5 or US$ 9</h3><p>Pay once and use it in as many videos as you want.</p></li><li><h3>60, 45, 30 and 15 s</h3><p>Every track comes in full and already cut to length.</p></li><li><h3>Open it, remix it<em>New</em></h3><p>Turn instruments off, cut pieces out and add your video. Playing with it is free. <a href="../open-your-track/en/">Open a track</a></p></li></ul>
+    <script type="application/json" class="biblio-dados">{"base": "../", "loja": "tracks.html", "ouvir": "Listen now", "parar": "Pause", "erro": "The track didn’t load. Try again.", "primeira": "canoa", "precos": {"canoa": "9", "sapato-de-domingo": "9", "terraco": "9", "estrada-clara": "9", "pe-na-terra": "9", "feira-boa": "9", "meio-dia-na-praca": "9", "volta-da-tabla": "9", "janela-do-trem": "9", "seis-cordas": "9", "poeira-boa": "9", "primeira-luz": "9", "sol-na-laje": "9", "casa-de-campo": "9", "varal-no-sol": "9", "salto-de-verniz": "9", "bicicleta-emprestada": "9", "pimenta-doce": "9", "roda-de-sabado": "9", "folego": "9", "fogueira-baixa": "9", "deixa-pra-la": "9", "correndo-na-chuva": "9", "meia-sombra": "9", "quintal-da-frente": "9", "beira-de-estrada": "9", "cafe-no-mato": "9", "cinco-no-chao": "9", "domingo-na-serra": "9", "varanda-67": "5", "vagalume": "5", "bossa-de-tarde": "5", "mare-mansa": "5", "sapato-novo": "5"}}</script>
+  </section>
+
+  <section class="studio chatm" id="chat-music">
+    <div class="aberto-topo">
+      <h2>Timeline<br>Chat Music.</h2>
+      <div>
+        <span class="selo">Coming soon, inside Timeline Studio</span>
+        <p>Make music by chatting. You ask and choose; the chat writes the notes and arranges the loops, channel by channel. The sound comes from instruments and recordings, not from a music generator.</p>
+      </div>
+    </div>
+    <figure class="chatm-cena" aria-label="Example: three requests in the chat and the five channels they become">
+      <ol class="chatm-pedidos">
+        <li>A calm piano with bass and a pad. 84 BPM, 30 seconds.</li>
+        <li>Now a cello underneath.</li>
+        <li>Light percussion, only at the end.</li>
+      </ol>
+      <ul class="chatm-pistas">
+        <li class="pista pista--n"><b>Piano</b><span class="pista-som" aria-hidden="true"><svg viewBox="0 0 720 44" preserveAspectRatio="none"><rect x="0" y="8" width="34" height="5" rx="2"/><rect x="45" y="17" width="34" height="5" rx="2"/><rect x="90" y="26" width="34" height="5" rx="2"/><rect x="135" y="14" width="34" height="5" rx="2"/><rect x="180" y="30" width="34" height="5" rx="2"/><rect x="225" y="20" width="34" height="5" rx="2"/><rect x="270" y="11" width="34" height="5" rx="2"/><rect x="315" y="24" width="34" height="5" rx="2"/><rect x="360" y="8" width="34" height="5" rx="2"/><rect x="405" y="17" width="34" height="5" rx="2"/><rect x="450" y="26" width="34" height="5" rx="2"/><rect x="495" y="14" width="34" height="5" rx="2"/><rect x="540" y="30" width="34" height="5" rx="2"/><rect x="585" y="20" width="34" height="5" rx="2"/><rect x="630" y="11" width="34" height="5" rx="2"/><rect x="675" y="24" width="34" height="5" rx="2"/></svg></span><em>Notes</em></li>
+        <li class="pista pista--g"><b>Cello</b><span class="pista-som" aria-hidden="true"><svg viewBox="0 0 720 44" preserveAspectRatio="none"><rect x="0.0" y="18.5" width="3.4" height="7" rx="1.7"/><rect x="7.0" y="18.0" width="3.4" height="8" rx="1.7"/><rect x="14.0" y="16.0" width="3.4" height="12" rx="1.7"/><rect x="21.0" y="18.5" width="3.4" height="7" rx="1.7"/><rect x="28.0" y="18.0" width="3.4" height="8" rx="1.7"/><rect x="35.0" y="17.5" width="3.4" height="9" rx="1.7"/><rect x="42.0" y="20.0" width="3.4" height="4" rx="1.7"/><rect x="49.0" y="18.0" width="3.4" height="8" rx="1.7"/><rect x="56.0" y="17.0" width="3.4" height="10" rx="1.7"/><rect x="63.0" y="16.0" width="3.4" height="12" rx="1.7"/><rect x="70.0" y="20.0" width="3.4" height="4" rx="1.7"/><rect x="77.0" y="19.0" width="3.4" height="6" rx="1.7"/><rect x="84.0" y="20.0" width="3.4" height="4" rx="1.7"/><rect x="91.0" y="15.5" width="3.4" height="13" rx="1.7"/><rect x="98.0" y="16.0" width="3.4" height="12" rx="1.7"/><rect x="105.0" y="20.5" width="3.4" height="3" rx="1.7"/><rect x="112.0" y="14.0" width="3.4" height="16" rx="1.7"/><rect x="119.0" y="14.0" width="3.4" height="16" rx="1.7"/><rect x="126.0" y="16.0" width="3.4" height="12" rx="1.7"/><rect x="133.0" y="16.0" width="3.4" height="12" rx="1.7"/><rect x="140.0" y="19.5" width="3.4" height="5" rx="1.7"/><rect x="147.0" y="20.5" width="3.4" height="3" rx="1.7"/><rect x="154.0" y="16.5" width="3.4" height="11" rx="1.7"/><rect x="161.0" y="20.0" width="3.4" height="4" rx="1.7"/><rect x="168.0" y="19.0" width="3.4" height="6" rx="1.7"/><rect x="175.0" y="18.5" width="3.4" height="7" rx="1.7"/><rect x="182.0" y="20.0" width="3.4" height="4" rx="1.7"/><rect x="189.0" y="17.0" width="3.4" height="10" rx="1.7"/><rect x="196.0" y="17.0" width="3.4" height="10" rx="1.7"/><rect x="203.0" y="13.5" width="3.4" height="17" rx="1.7"/><rect x="210.0" y="16.0" width="3.4" height="12" rx="1.7"/><rect x="217.0" y="15.0" width="3.4" height="14" rx="1.7"/><rect x="224.0" y="16.0" width="3.4" height="12" rx="1.7"/><rect x="231.0" y="15.0" width="3.4" height="14" rx="1.7"/><rect x="238.0" y="16.5" width="3.4" height="11" rx="1.7"/><rect x="245.0" y="18.0" width="3.4" height="8" rx="1.7"/><rect x="252.0" y="11.5" width="3.4" height="21" rx="1.7"/><rect x="259.0" y="11.5" width="3.4" height="21" rx="1.7"/><rect x="266.0" y="13.0" width="3.4" height="18" rx="1.7"/><rect x="273.0" y="14.0" width="3.4" height="16" rx="1.7"/><rect x="280.0" y="17.5" width="3.4" height="9" rx="1.7"/><rect x="287.0" y="18.0" width="3.4" height="8" rx="1.7"/><rect x="294.0" y="17.5" width="3.4" height="9" rx="1.7"/><rect x="301.0" y="19.5" width="3.4" height="5" rx="1.7"/><rect x="308.0" y="13.0" width="3.4" height="18" rx="1.7"/><rect x="315.0" y="16.5" width="3.4" height="11" rx="1.7"/><rect x="322.0" y="12.0" width="3.4" height="20" rx="1.7"/><rect x="329.0" y="16.5" width="3.4" height="11" rx="1.7"/><rect x="336.0" y="10.5" width="3.4" height="23" rx="1.7"/><rect x="343.0" y="11.5" width="3.4" height="21" rx="1.7"/><rect x="350.0" y="20.0" width="3.4" height="4" rx="1.7"/><rect x="357.0" y="18.0" width="3.4" height="8" rx="1.7"/><rect x="364.0" y="10.5" width="3.4" height="23" rx="1.7"/><rect x="371.0" y="15.0" width="3.4" height="14" rx="1.7"/><rect x="378.0" y="9.5" width="3.4" height="25" rx="1.7"/><rect x="385.0" y="15.5" width="3.4" height="13" rx="1.7"/><rect x="392.0" y="19.0" width="3.4" height="6" rx="1.7"/><rect x="399.0" y="13.0" width="3.4" height="18" rx="1.7"/><rect x="406.0" y="11.5" width="3.4" height="21" rx="1.7"/><rect x="413.0" y="17.0" width="3.4" height="10" rx="1.7"/><rect x="420.0" y="19.0" width="3.4" height="6" rx="1.7"/><rect x="427.0" y="16.0" width="3.4" height="12" rx="1.7"/><rect x="434.0" y="9.0" width="3.4" height="26" rx="1.7"/><rect x="441.0" y="11.0" width="3.4" height="22" rx="1.7"/><rect x="448.0" y="18.5" width="3.4" height="7" rx="1.7"/><rect x="455.0" y="17.0" width="3.4" height="10" rx="1.7"/><rect x="462.0" y="18.5" width="3.4" height="7" rx="1.7"/><rect x="469.0" y="19.0" width="3.4" height="6" rx="1.7"/><rect x="476.0" y="10.5" width="3.4" height="23" rx="1.7"/><rect x="483.0" y="17.5" width="3.4" height="9" rx="1.7"/><rect x="490.0" y="13.0" width="3.4" height="18" rx="1.7"/><rect x="497.0" y="14.0" width="3.4" height="16" rx="1.7"/><rect x="504.0" y="17.5" width="3.4" height="9" rx="1.7"/><rect x="511.0" y="10.5" width="3.4" height="23" rx="1.7"/><rect x="518.0" y="18.0" width="3.4" height="8" rx="1.7"/><rect x="525.0" y="11.5" width="3.4" height="21" rx="1.7"/><rect x="532.0" y="18.0" width="3.4" height="8" rx="1.7"/><rect x="539.0" y="14.0" width="3.4" height="16" rx="1.7"/><rect x="546.0" y="17.0" width="3.4" height="10" rx="1.7"/><rect x="553.0" y="16.0" width="3.4" height="12" rx="1.7"/><rect x="560.0" y="7.0" width="3.4" height="30" rx="1.7"/><rect x="567.0" y="9.0" width="3.4" height="26" rx="1.7"/><rect x="574.0" y="15.5" width="3.4" height="13" rx="1.7"/><rect x="581.0" y="7.5" width="3.4" height="29" rx="1.7"/><rect x="588.0" y="16.5" width="3.4" height="11" rx="1.7"/><rect x="595.0" y="14.0" width="3.4" height="16" rx="1.7"/><rect x="602.0" y="8.0" width="3.4" height="28" rx="1.7"/><rect x="609.0" y="10.5" width="3.4" height="23" rx="1.7"/><rect x="616.0" y="18.0" width="3.4" height="8" rx="1.7"/><rect x="623.0" y="5.5" width="3.4" height="33" rx="1.7"/><rect x="630.0" y="16.5" width="3.4" height="11" rx="1.7"/><rect x="637.0" y="15.5" width="3.4" height="13" rx="1.7"/><rect x="644.0" y="8.5" width="3.4" height="27" rx="1.7"/><rect x="651.0" y="14.5" width="3.4" height="15" rx="1.7"/><rect x="658.0" y="15.0" width="3.4" height="14" rx="1.7"/><rect x="665.0" y="18.0" width="3.4" height="8" rx="1.7"/><rect x="672.0" y="20.5" width="3.4" height="3" rx="1.7"/><rect x="679.0" y="17.5" width="3.4" height="9" rx="1.7"/><rect x="686.0" y="19.5" width="3.4" height="5" rx="1.7"/><rect x="693.0" y="17.5" width="3.4" height="9" rx="1.7"/><rect x="700.0" y="18.5" width="3.4" height="7" rx="1.7"/><rect x="707.0" y="18.0" width="3.4" height="8" rx="1.7"/></svg></span><em>Recording</em></li>
+        <li class="pista pista--n"><b>Bass</b><span class="pista-som" aria-hidden="true"><svg viewBox="0 0 720 44" preserveAspectRatio="none"><rect x="0" y="30" width="78" height="5" rx="2"/><rect x="90" y="30" width="78" height="5" rx="2"/><rect x="180" y="30" width="78" height="5" rx="2"/><rect x="270" y="30" width="78" height="5" rx="2"/><rect x="360" y="24" width="78" height="5" rx="2"/><rect x="450" y="24" width="78" height="5" rx="2"/><rect x="540" y="34" width="78" height="5" rx="2"/><rect x="630" y="34" width="78" height="5" rx="2"/></svg></span><em>Notes</em></li>
+        <li class="pista pista--g"><b>Percussion</b><span class="pista-som" aria-hidden="true"><svg viewBox="0 0 720 44" preserveAspectRatio="none"><rect x="450.0" y="15.5" width="3.4" height="13" rx="1.7"/><rect x="457.0" y="12.0" width="3.4" height="20" rx="1.7"/><rect x="464.0" y="15.5" width="3.4" height="13" rx="1.7"/><rect x="471.0" y="14.0" width="3.4" height="16" rx="1.7"/><rect x="478.0" y="15.0" width="3.4" height="14" rx="1.7"/><rect x="485.0" y="20.0" width="3.4" height="4" rx="1.7"/><rect x="492.0" y="20.5" width="3.4" height="3" rx="1.7"/><rect x="499.0" y="18.5" width="3.4" height="7" rx="1.7"/><rect x="506.0" y="15.0" width="3.4" height="14" rx="1.7"/><rect x="513.0" y="16.0" width="3.4" height="12" rx="1.7"/><rect x="520.0" y="8.0" width="3.4" height="28" rx="1.7"/><rect x="527.0" y="15.5" width="3.4" height="13" rx="1.7"/><rect x="540.0" y="15.5" width="3.4" height="13" rx="1.7"/><rect x="547.0" y="12.0" width="3.4" height="20" rx="1.7"/><rect x="554.0" y="15.5" width="3.4" height="13" rx="1.7"/><rect x="561.0" y="14.0" width="3.4" height="16" rx="1.7"/><rect x="568.0" y="15.0" width="3.4" height="14" rx="1.7"/><rect x="575.0" y="20.0" width="3.4" height="4" rx="1.7"/><rect x="582.0" y="20.5" width="3.4" height="3" rx="1.7"/><rect x="589.0" y="18.5" width="3.4" height="7" rx="1.7"/><rect x="596.0" y="15.0" width="3.4" height="14" rx="1.7"/><rect x="603.0" y="16.0" width="3.4" height="12" rx="1.7"/><rect x="610.0" y="8.0" width="3.4" height="28" rx="1.7"/><rect x="617.0" y="15.5" width="3.4" height="13" rx="1.7"/><rect x="630.0" y="15.5" width="3.4" height="13" rx="1.7"/><rect x="637.0" y="12.0" width="3.4" height="20" rx="1.7"/><rect x="644.0" y="15.5" width="3.4" height="13" rx="1.7"/><rect x="651.0" y="14.0" width="3.4" height="16" rx="1.7"/><rect x="658.0" y="15.0" width="3.4" height="14" rx="1.7"/><rect x="665.0" y="20.0" width="3.4" height="4" rx="1.7"/><rect x="672.0" y="20.5" width="3.4" height="3" rx="1.7"/><rect x="679.0" y="18.5" width="3.4" height="7" rx="1.7"/><rect x="686.0" y="15.0" width="3.4" height="14" rx="1.7"/><rect x="693.0" y="16.0" width="3.4" height="12" rx="1.7"/><rect x="700.0" y="8.0" width="3.4" height="28" rx="1.7"/><rect x="707.0" y="15.5" width="3.4" height="13" rx="1.7"/></svg></span><em>Recorded loop</em></li>
+        <li class="pista pista--n"><b>Pad</b><span class="pista-som" aria-hidden="true"><svg viewBox="0 0 720 44" preserveAspectRatio="none"><rect x="0" y="8" width="172" height="5" rx="2"/><rect x="0" y="20" width="172" height="5" rx="2"/><rect x="0" y="33" width="172" height="5" rx="2"/><rect x="180" y="11" width="172" height="5" rx="2"/><rect x="180" y="23" width="172" height="5" rx="2"/><rect x="180" y="33" width="172" height="5" rx="2"/><rect x="360" y="8" width="172" height="5" rx="2"/><rect x="360" y="20" width="172" height="5" rx="2"/><rect x="360" y="33" width="172" height="5" rx="2"/><rect x="540" y="11" width="172" height="5" rx="2"/><rect x="540" y="23" width="172" height="5" rx="2"/><rect x="540" y="33" width="172" height="5" rx="2"/></svg></span><em>Notes</em></li>
+      </ul>
+    </figure>
+    <p class="legenda">Example project. In yellow, notes you can change. In white, recorded sound.</p>
+    <ul class="chatm-tres">
+      <li><h3>You can open it up</h3><p>Every instrument sits on its own channel. Change a note, swap the sound or redo a single section.</p></li>
+      <li><h3>You know where it came from</h3><p>Loops and instruments from Splice, Arcade, your own library and your Mac.</p></li>
+      <li><h3>You direct</h3><p>The chat suggests and does the work. What stays in the music is your call.</p></li>
+    </ul>
+    <div class="studio-fim">
+      <p><b>Releasing on streaming?</b> See what the platforms say about music and AI.</p>
+      <div class="studio-botoes">
+        <a class="botao botao--tinta botao--g" href="chat-music.html">Meet Chat Music</a>
+        <button class="botao botao--fio botao--g" type="button" data-video="../midia/videos/chat-en.mp4" data-capa="../midia/videos/chat-en.jpg" data-nome="The Timeline Studio chat">Watch the video · 1:46</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="studio" id="studio">
+    <div class="aberto-topo">
+      <h2>Timeline Studio.<br>Sound and music together.</h2>
+      <div>
+        <span class="selo">Coming soon</span>
+        <p>Timeline Music and Timeline SFX in a single app. Make the music, the effects and the mix for your video, by chatting.</p>
+      </div>
+    </div>
+    <div class="studio-video">
+      <video id="video-studio" controls playsinline preload="none" poster="../midia/capa-timeline-en.jpg" width="1920" height="1080" aria-label="Timeline Studio video, 51 seconds">
+        <source src="../midia/timeline-en.mp4" type="video/mp4">
+      </video>
+    </div>
+    <p class="legenda">51 seconds. The film’s sounds were made in Timeline. App screens in Portuguese for now, with the time shortened.</p>
+
+    <div class="dentro">
+      <div class="faz-topo">
+        <h3>Two apps in one.</h3>
+        <p>Music and effects live in the same project, on the same video.</p>
+      </div>
+      <div class="dentro-grade">
+        <article class="lado lado--musica">
+          <span class="trilhas" aria-hidden="true"><i></i><i></i><i></i></span>
+          <h4>Timeline Music</h4>
+          <p class="lado-frase">The music for your video.</p>
+          <dl>
+            <div><dt>Melody</dt><dd>Sing or whistle. It becomes notes for any instrument you like.</dd></div>
+            <div><dt>Groove</dt><dd>Tap the rhythm or drop in a recording. It becomes drums, in time.</dd></div>
+            <div><dt>Chorus</dt><dd>One voice becomes a choir, in the key you choose.</dd></div>
+            <div><dt>Recreate and Add</dt><dd>Redo a track with other instruments, or add new ones to a finished song.</dd></div>
+            <div><dt>Stems</dt><dd>Removes the vocals from a song and separates the instruments. Needs macOS 14.</dd></div>
+            <div><dt>Suno, Splice and Arcade</dt><dd>Without leaving the project, using your own accounts.</dd></div>
+          </dl>
+        </article>
+        <p class="tecla"><kbd>Tab</kbd><span>switches sides</span></p>
+        <article class="lado lado--sfx">
+          <span class="trilhas" aria-hidden="true"><i></i><i></i><i></i></span>
+          <h4>Timeline SFX</h4>
+          <p class="lado-frase">The effects for your video.</p>
+          <dl>
+            <div><dt>Watches</dt><dd>The AI reads the whole video: who appears, where they step, what they touch.</dd></div>
+            <div><dt>Maps</dt><dd>Every action gets a line, on the frame where it happens.</dd></div>
+            <div><dt>Designs in layers</dt><dd>Ambience, footsteps, clothing, objects, people and camera.</dd></div>
+            <div><dt>Uses your library</dt><dd>Your sound folders, Splice and the 2,258 sounds that come with the app.</dd></div>
+            <div><dt>Changes in the chat</dt><dd>Ask for louder, softer or a different sound.</dd></div>
+            <div><dt>Exports</dt><dd>AAF, XML and WAV per track, for Logic, Pro Tools, Premiere or Resolve.</dd></div>
+          </dl>
+        </article>
+      </div>
+      <p class="mesa"><b>And the mixer brings it all together.</b> Use the plug-ins you already have on your Mac and group your channels. The file sounds the same as what you hear.</p>
+      <div class="faz faz-vem">
+        <span class="selo">Coming next</span>
+        <ul>
+          <li><h4>Kontakt</h4><p>Plays the Kontakt instruments you already have on your Mac.</p></li>
+          <li><h4>WhatsApp</h4><p>Ask, hear the preview and approve from your phone.</p></li>
+        </ul>
+      </div>
+    </div>
+
+    <ol class="conversa">
+      <li>
+        <h3>Drop it all in the chat</h3>
+        <p>Video, voice-over, brief and references, all at once. Before you even create a project.</p>
+      </li>
+      <li>
+        <h3>Say yes</h3>
+        <p>It shows what it will do and what it costs. It only starts with your OK.</p>
+      </li>
+      <li>
+        <h3>It builds it for you</h3>
+        <p>It puts the video and the voice in place, then makes the sound effects and the music. You get a first version.</p>
+      </li>
+      <li>
+        <h3>Ask for changes</h3>
+        <p>Type or talk, like in any conversation. Didn’t like it? One click undoes it.</p>
+      </li>
+    </ol>
+
+    <div class="studio-grade">
+      <article class="card-studio card-studio--escuro">
+        <h3>The more you use it, <mark>the closer it gets.</mark></h3>
+        <p>The chat learns your taste. It notes what you approved and what you turned down, and uses it on your next project. You can see the list, fix it or erase it at any time.</p>
+        <ul class="aprendi" aria-label="Example of what it notes">
+          <li>Realistic sound, nothing over the top</li>
+          <li>Few effects between scenes</li>
+          <li>Music that starts soft</li>
+        </ul>
+      </article>
+      <article class="card-studio card-studio--papel">
+        <h3>Ask for music. It composes with what you already have.</h3>
+        <ul class="ferramentas">
+          <li><b>Splice</b><span>Finds sounds and beats in the catalog and plays the instruments.</span></li>
+          <li><b>Suno</b><span>Requests the song on your account and adds it to the project.</span></li>
+          <li><b>Arcade</b><span>Opens the instruments and plays them in your music.</span></li>
+          <li><b>Kontakt</b><span>Up next: the instruments you already have on your Mac.</span></li>
+        </ul>
+        <p class="miudo">Each tool uses your own account. Trademarks belong to their owners.</p>
+      </article>
+      <article class="card-studio card-studio--papel">
+        <h3>One click saves the project to your Google Drive.</h3>
+        <p>The whole project goes, in two verified copies. Need to work on it again? Another click brings it back.</p>
+      </article>
+      <article class="card-studio card-studio--amarelo">
+        <h3>The client link comes ready.</h3>
+        <p>Ask in the chat. It uploads the video to your Drive and writes the message with the link. You copy and send.</p>
+      </article>
+    </div>
+    <div class="studio-fim">
+      <p>Timeline Studio isn’t available to download yet. Message us on WhatsApp and we’ll tell you when it opens.</p>
+      <a class="botao botao--tinta botao--g" href="https://wa.me/5541991566444?text=Hi!%20I%20want%20to%20try%20Timeline%20Studio." target="_blank" rel="noopener">I want to try Studio</a>
     </div>
   </section>
 
@@ -643,7 +682,7 @@
 <script src="../vendor/lenis.min.js"></script>
 <script src="../vendor/supabase.js"></script>
 <script src="../config.js"></script>
-<script type="module" src="../app.js"></script>
+<script type="module" src="../app.js?v=2"></script>
 <script src="../vitrine.js?v=3" defer></script>
 <script src="../biblio.js?v=1" defer></script>
 </body>
