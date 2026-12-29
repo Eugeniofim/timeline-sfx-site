@@ -171,7 +171,7 @@
   $('#arquivos .chat-fechar').addEventListener('click', () => $('#arquivos').close()); $('#arquivos').addEventListener('click', (e) => { if (e.target === e.currentTarget) e.currentTarget.close(); });
   $('[data-assinar]')?.addEventListener('click', async (e) => {
     const b = e.currentTarget; b.setAttribute('aria-busy', 'true'); diz('');
-    try { const j = await pede('assinar', { en }); if (!/^https:\/\/checkout\.stripe\.com\//.test(j.url || '')) throw new Error(j.erro || j.status); location.href = j.url; } catch (x) { console.error(x); diz(naoFoi()); b.removeAttribute('aria-busy'); }
+    try { const j = await pede('assinar', { en }); if (!/^https:\/\/checkout\.stripe\.com\//.test(j.url || '')) throw new Error(j.erro || j.status); window.TLMedir?.marcar('library-pagar'); location.href = j.url; } catch (x) { console.error(x); diz(naoFoi()); b.removeAttribute('aria-busy'); }
   });
   $('.assino-abre', A).addEventListener('click', (e) => { const f = $('form', A); f.hidden = !f.hidden; e.currentTarget.setAttribute('aria-expanded', String(!f.hidden)); if (!f.hidden) $('input', f).focus(); });
   $('form', A).addEventListener('submit', async (e) => { e.preventDefault(); const b = $('[type=submit]', A); b.setAttribute('aria-busy', 'true'); try { const j = await pede('entrar', { email: $('input', A).value, en }); diz(j.ok ? (en ? 'If this email has a subscription, the link is on its way. It works for 30 minutes.' : 'Se este e-mail tem assinatura, o link já foi. Ele vale por 30 minutos.') : j.erro === 'email' ? (en ? 'Check the email address.' : 'Confira o e-mail.') : naoFoi()); } catch { diz(naoFoi()); } b.removeAttribute('aria-busy'); });
@@ -187,7 +187,7 @@
     try {
       const r = await fetch(`${LOJA}/comprar`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ id: b.dataset.comprar, en }) });
       const j = await r.json(); if (!r.ok || !/^https:\/\/checkout\.stripe\.com\//.test(j.url || '')) throw new Error(j.erro || r.status);
-      location.href = j.url;
+      window.TLMedir?.marcar('library-pagar'); location.href = j.url;
     } catch (e) { console.error(e); avisar(en ? "The payment page didn't open. Try again, or write to contato@eugeniofim.com." : 'A página de pagamento não abriu. Tente de novo ou escreva para contato@eugeniofim.com.'); b.removeAttribute('aria-busy'); }
   }));
   addEventListener('pageshow', () => $$('[aria-busy]').forEach((b) => b.removeAttribute('aria-busy')));
@@ -196,7 +196,7 @@
   if (voltou || carta) (async () => {
     history.replaceState(null, '', location.pathname); const c = $('#entrega'), h = document.createElement('h2'), p = document.createElement('p'); c.append(h, p); c.hidden = false; document.body.classList.add('entregando'); h.textContent = en ? 'Opening your subscription…' : 'Abrindo a sua assinatura…';
     try {
-      let vale = false; if (carta) vale = await conferir({ k: decodeURIComponent(carta) }); else { const r = await fetch(`${LOJA}/assinante?s=${encodeURIComponent(voltou)}`), j = await r.json(); if (r.ok && j.chave) { guardar(j.chave); assinante(j); vale = true; } }
+      let vale = false; if (carta) vale = await conferir({ k: decodeURIComponent(carta) }); else { const r = await fetch(`${LOJA}/assinante?s=${encodeURIComponent(voltou)}`), j = await r.json(); if (r.ok && j.chave) { guardar(j.chave); assinante(j); vale = true; window.TLMedir?.marcar('library-assinou', { ref: voltou }); } }
       if (vale) { h.textContent = en ? 'Your subscription is active.' : 'A sua assinatura está valendo.'; p.textContent = en ? 'Pick any track below and tap Download. No extra charge.' : 'Escolha qualquer música aqui embaixo e toque em Baixar. Não paga mais nada.'; }
       else { h.textContent = carta ? (en ? 'This link has expired.' : 'Este link já venceu.') : (en ? 'The payment has not cleared yet.' : 'O pagamento ainda não caiu.'); p.textContent = en ? 'Use "I already subscribe", under the prices, to get a new link by email.' : 'Use "Já assino", embaixo dos preços, para receber um link novo por e-mail.'; }
     } catch (e) { console.error(e); h.textContent = en ? "We couldn't open your subscription." : 'Não consegui abrir a sua assinatura.'; p.textContent = en ? 'Reload the page, or write to contato@eugeniofim.com.' : 'Recarregue a página ou escreva para contato@eugeniofim.com.'; }
@@ -208,6 +208,7 @@
       const r = await fetch(`${LOJA}/entrega?s=${encodeURIComponent(s)}`), j = await r.json();
       if (r.status === 402) { h.textContent = en ? 'The payment has not cleared yet.' : 'O pagamento ainda não caiu.'; p.textContent = en ? 'Reload this page in a minute.' : 'Recarregue esta página em um minuto.'; return; }
       if (!r.ok) throw Object.assign(new Error(j.erro), { devolvida: r.status === 410 });
+      window.TLMedir?.marcar('library-pago', { ref: s });
       h.textContent = X.pronta; p.textContent = `${j.titulo}. ${X.guarde}`;
       const g = document.createElement('div'); g.className = 'entrega-arquivos'; c.append(g);
       botoesDe(g, j.titulo, j.arquivos);

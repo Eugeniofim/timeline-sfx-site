@@ -16,6 +16,7 @@
     try {
       let r, j; for (let n = 0; ; n++) { r = await fetch(`${Y.loja}/entrega?s=${encodeURIComponent(s)}`); j = await r.json(); if (r.status !== 402 || n > 5) break; await new Promise((ok) => setTimeout(ok, 1500)); }
       if (r.ok) {
+        window.TLMedir?.marcar('library-pago', { ref: s });
         const mix = j.arquivos.find((a) => a.mix), nome = (a) => (a.mix ? (en ? 'Download your mix' : 'Baixar a sua mix') : !a.dur ? (en ? 'Original, full' : 'Original inteira') : a.dur === 60 ? (en ? '1 minute' : '1 minuto') : `${a.dur} s`);
         h.textContent = mix ? (en ? `Your mix of ${j.titulo} is ready` : `A sua mix de ${j.titulo} está pronta`) : (en ? `${j.titulo} is yours` : `${j.titulo} é sua`); p.textContent = en ? `All files are 24-bit WAV. This page's link is also in your email. Order ${j.pedido}.` : `Todos os arquivos são WAV 24 bits. O link desta página também foi para o seu e-mail. Pedido ${j.pedido}.`;
         j.arquivos.forEach((a) => { const b = document.createElement('a'); b.href = a.url; b.className = a.mix || (!mix && !a.dur) ? 'abrir' : 'leve'; b.textContent = nome(a); b.download = a.nome; g.append(b); });

@@ -48,6 +48,7 @@ function avisar(texto) {
 }
 function mostrarConta(s) {
   sessao = s;
+  window.TLMedir?.conta(s);
   const email = s?.user?.email;
   $('#conta-texto').textContent = email ? tr(`Conta: ${email}. É esta conta que será liberada.`, `Account: ${email}. This is the account that will be unlocked.`)
                                        : tr('Entre com a mesma conta que você usa no app.', 'Sign in with the same account you use in the app.');
@@ -102,7 +103,9 @@ async function irPara(botao, rota, corpo) {
   botao.disabled = true;
   botao.textContent = tr('Abrindo…', 'Opening…');
   try {
-    location.href = await pedir(rota, corpo);
+    const url = await pedir(rota, corpo);
+    if (rota === 'checkout' && corpo.tipo === 'plano') window.TLMedir?.marcar('pagar', { produto: corpo.plano === 'Estudio' ? 'studio' : 'sfx' });
+    location.href = url;
   } catch (e) {
     avisar(e.message);
     botao.disabled = false;

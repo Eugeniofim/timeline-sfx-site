@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="../medir.js?v=1"></script>
 <script src="../lingua.js"></script>
 <title>Timeline SFX · AI sound design for Mac</title>
 <meta name="description" content="Timeline SFX watches your video shot by shot, maps everything that needs a sound and builds the sound design in layers, ready for Logic, Pro Tools, Premiere and Resolve.">
@@ -24,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=Instrument+Sans:wght@400..700&family=JetBrains+Mono:wght@400;600&family=Sora:wght@800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../estilo.css?v=6">
+<link rel="stylesheet" href="../estilo.css?v=7">
 <script type="importmap">{ "imports": { "three": "../vendor/three.module.min.js" } }</script>
 </head>
 <body>
@@ -610,6 +611,19 @@
       </div>
       <h2 class="oculto">Download Timeline SFX</h2>
 
+      <form class="baixar-caixa mandar-link" id="mandar-link" hidden>
+        <p class="baixar-frase">Timeline runs on a Mac. Send the link there and test it for free with 15 seconds of your video.</p>
+        <div class="mandar-linha">
+          <label class="oculto" for="mandar-email">Your email</label>
+          <input id="mandar-email" type="email" name="email" autocomplete="email" inputmode="email" placeholder="you@email.com" maxlength="200" required>
+          <button class="botao botao--amarelo botao--g" type="submit">Send the link</button>
+        </div>
+        <p class="baixar-aviso" id="aviso-link" role="status"></p>
+        <button class="botao botao--fio botao--g mandar-outro" type="button" id="mandar-partilha" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3m0 0L8 7m4-4l4 4M5 12v8h14v-8"/></svg><span>AirDrop or WhatsApp</span></button>
+        <p class="baixar-miudo">We use your email only to send this link. <a href="privacy.html">Privacy</a></p>
+        <button class="link-sair" type="button" id="entrar-aqui">Sign in with Google on this phone</button>
+      </form>
+
       <div class="baixar-caixa" id="caixa-entrar">
         <p class="baixar-frase">Sign in with Google, download it to your Mac and hear 15 seconds of your video with sound, for free.</p>
         <button class="botao botao--branco botao--g" type="button" id="entrar-google">
@@ -682,7 +696,7 @@
 <script src="../vendor/lenis.min.js"></script>
 <script src="../vendor/supabase.js"></script>
 <script src="../config.js"></script>
-<script type="module" src="../app.js?v=2"></script>
+<script type="module" src="../app.js?v=3"></script>
 <script src="../vitrine.js?v=3" defer></script>
 <script src="../biblio.js?v=1" defer></script>
 </body>

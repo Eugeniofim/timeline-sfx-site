@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="medir.js?v=1"></script>
 <script src="lingua.js"></script>
 <title>Política de privacidade · Timeline SFX</title>
 <meta name="description" content="O que o Timeline SFX faz com os seus dados, no site e no app.">
@@ -28,7 +29,7 @@
 </header>
 <main class="doc">
   <h1>Política de privacidade</h1>
-  <p class="doc-data">Versão de 26 de dezembro de 2026.</p>
+  <p class="doc-data">Versão de 29 de dezembro de 2026.</p>
 
   <p>Aqui você vê quais dados o Timeline SFX e o Timeline Studio usam, para quê e com quem. Quem cuida deles é a TI ARTES E PROJETOS LTDA, CNPJ 17.927.729/0001-00, Travessa Oliveira Bello, 80, Centro, Curitiba, PR, CEP 80020-030. Para qualquer assunto sobre os seus dados, escreva para <a href="mailto:contato@eugeniofim.com">contato@eugeniofim.com</a>.</p>
 
@@ -67,8 +68,11 @@
   <h2>Dados fora do Brasil</h2>
   <p>Algumas dessas empresas ficam ou guardam dados em outros países, principalmente nos Estados Unidos. Por isso, parte dos seus dados sai do Brasil. Isso é necessário para prestar o serviço que você contratou.</p>
 
-  <h2>Cookies e anúncios</h2>
-  <p>O site guarda no seu navegador apenas o necessário para manter você conectado. Hoje não usamos rastreadores de publicidade. Se isso mudar, avisamos aqui e no site, e você poderá recusar.</p>
+  <h2>Cookies e contagem de visitas</h2>
+  <p>O site guarda no seu navegador só o necessário para manter você conectado e um número sorteado para contar visitas. Com ele, sabemos quantas pessoas chegaram por cada anúncio, quantas baixaram, testaram e assinaram. A contagem é nossa, não passa por empresa de publicidade e não guarda o seu endereço de internet. Quando você cria a conta, anotamos por qual anúncio ela veio. Usamos isso por interesse legítimo, para saber onde vale anunciar.</p>
+  <p>O e-mail que você digita em “Mandar o link” serve só para esse envio e não entra na nossa base.</p>
+  <p>Hoje não usamos rastreadores de publicidade. Se isso mudar, avisamos aqui e no site, e você poderá recusar.</p>
+  <p><button class="botao botao--fio botao--p" type="button" id="nao-contar" data-sim="Não contar as minhas visitas" data-nao="Voltar a contar">Não contar as minhas visitas</button> <span id="nao-contar-aviso" role="status"></span></p>
 
   <h2>Por quanto tempo</h2>
   <p>Os dados da conta ficam guardados enquanto ela existir. Se você pedir a exclusão, apagamos a conta. Guardamos depois disso só o que a lei exige ou permite para nos defender, como os registros de compra e de aceite, por até 5 anos.</p>
@@ -93,5 +97,12 @@
     <a href="mailto:contato@eugeniofim.com">contato@eugeniofim.com</a>
   </nav>
 </footer>
+<script>
+(() => {
+  const b = document.querySelector('#nao-contar'), a = document.querySelector('#nao-contar-aviso'), M = window.TLMedir, en = document.documentElement.lang === 'en';
+  const mostra = () => { const r = M.recusou(); b.textContent = r ? b.dataset.nao : b.dataset.sim; a.textContent = r ? (en ? 'Your visits are not being counted.' : 'As suas visitas não estão sendo contadas.') : ''; };
+  b.addEventListener('click', () => { M.recusar(!M.recusou()); mostra(); }); mostra();
+})();
+</script>
 </body>
 </html>

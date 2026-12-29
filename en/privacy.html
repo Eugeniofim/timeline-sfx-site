@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="../medir.js?v=1"></script>
 <script src="../lingua.js"></script>
 <title>Privacy Policy · Timeline SFX</title>
 <meta name="description" content="What Timeline SFX does with your data, on the website and in the app.">
@@ -28,7 +29,7 @@
 </header>
 <main class="doc">
   <h1>Privacy Policy</h1>
-  <p class="doc-data">Version of December 26, 2026.</p>
+  <p class="doc-data">Version of December 29, 2026.</p>
 
   <p>This page shows which data Timeline SFX and Timeline Studio use, what for, and who else sees it. The company responsible for it is TI ARTES E PROJETOS LTDA, Brazilian company number (CNPJ) 17.927.729/0001-00, Travessa Oliveira Bello, 80, Centro, Curitiba, PR, 80020-030, Brazil. For anything about your data, write to <a href="mailto:contato@eugeniofim.com">contato@eugeniofim.com</a>.</p>
 
@@ -67,8 +68,11 @@
   <h2>Data in other countries</h2>
   <p>We are in Brazil, and some of these companies are based or keep data in other countries, mainly the United States. This is needed to provide the service you signed up for.</p>
 
-  <h2>Cookies and ads</h2>
-  <p>The website stores in your browser only what it needs to keep you signed in. Today we don’t use advertising trackers. If that changes, we will say so here and on the website, and you will be able to refuse.</p>
+  <h2>Cookies and visit counting</h2>
+  <p>The website stores in your browser only what it needs to keep you signed in, plus a random number to count visits. It tells us how many people came from each ad, and how many downloaded, tested and subscribed. The counting is our own: it doesn’t go through any advertising company and it doesn’t store your internet address. When you create an account, we note which ad it came from. We do this under legitimate interest, to know where advertising is worth it.</p>
+  <p>The email you type in “Send the link” is used only for that message and is not added to our database.</p>
+  <p>Today we don’t use advertising trackers. If that changes, we will say so here and on the website, and you will be able to refuse.</p>
+  <p><button class="botao botao--fio botao--p" type="button" id="nao-contar" data-sim="Don’t count my visits" data-nao="Count my visits again">Don’t count my visits</button> <span id="nao-contar-aviso" role="status"></span></p>
 
   <h2>How long we keep it</h2>
   <p>We keep your account data for as long as the account exists. If you ask us to delete it, we delete the account. After that we keep only what the law requires or allows for our defense, such as purchase and acceptance records, for up to 5 years.</p>
@@ -93,5 +97,12 @@
     <a href="mailto:contato@eugeniofim.com">contato@eugeniofim.com</a>
   </nav>
 </footer>
+<script>
+(() => {
+  const b = document.querySelector('#nao-contar'), a = document.querySelector('#nao-contar-aviso'), M = window.TLMedir, en = document.documentElement.lang === 'en';
+  const mostra = () => { const r = M.recusou(); b.textContent = r ? b.dataset.nao : b.dataset.sim; a.textContent = r ? (en ? 'Your visits are not being counted.' : 'As suas visitas não estão sendo contadas.') : ''; };
+  b.addEventListener('click', () => { M.recusar(!M.recusou()); mostra(); }); mostra();
+})();
+</script>
 </body>
 </html>

@@ -160,6 +160,8 @@ const VOLTOU = 'tsfx-volta-baixar';
 const WINDOWS = Boolean(cfg.windows?.aberto && cfg.windows?.exe);      // 23/12: por enquanto só Mac (config.js, aberto: false)
 const SISTEMA = /Windows/i.test(navigator.userAgent) ? 'windows' : 'mac';
 let EMAIL = '';
+// 29/12: no celular, o programa não instala e o login do Google não abre dentro do Instagram. Em vez dele, o link vai para o Mac da pessoa.
+let LINK_ANTES = Boolean(window.TLMedir?.celular);
 if (WINDOWS && SISTEMA === 'windows') $('.baixar-botoes').prepend($('#link-exe'));
 function escolherSistema(sistema) {
   for (const a of document.querySelectorAll('.baixar-botoes .botao')) {
@@ -178,7 +180,9 @@ for (const a of document.querySelectorAll('.baixar-botoes .botao')) a.addEventLi
 
 function mostrarConta(sessao) {
   const u = sessao?.user;
-  $('#caixa-entrar').hidden = !!u;
+  window.TLMedir?.conta(sessao);
+  $('#caixa-entrar').hidden = !!u || LINK_ANTES;
+  $('#mandar-link').hidden = !!u || !LINK_ANTES;
   $('#caixa-baixar').hidden = !u;
   if (!u) return;
   const nome = u.user_metadata?.full_name || u.user_metadata?.name || u.email;
@@ -209,6 +213,23 @@ $('#entrar-google').addEventListener('click', async () => {
   if (error) $('#aviso-entrar').textContent = tr('Não deu para abrir o login do Google. Tente de novo.', "Couldn't open the Google sign-in. Please try again.");
 });
 $('#sair').addEventListener('click', () => sb.auth.signOut());
+
+// ---- mande o link para o meu Mac (só no celular)
+$('#mandar-link').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const b = $('#mandar-link [type=submit]'), aviso = $('#aviso-link'), campo = $('#mandar-email');
+  const falhou = tr('Não deu para mandar agora. No seu Mac, abra timelinesfx.com', "We couldn't send it now. On your Mac, open timelinesfx.com");
+  b.disabled = true; aviso.textContent = tr('Mandando…', 'Sending…');
+  try {
+    const r = await window.TLMedir.link(campo.value.trim());
+    aviso.textContent = r.ok ? tr('Pronto. Abra o seu e-mail no Mac. Se não chegar, olhe no spam.', "Done. Open your email on your Mac. If it isn't there, check spam.") : r.erro || falhou;
+    if (r.ok) campo.value = '';
+  } catch { aviso.textContent = falhou; }
+  b.disabled = false;
+});
+$('#mandar-partilha').hidden = !navigator.share;
+$('#mandar-partilha').addEventListener('click', () => navigator.share({ title: 'Timeline SFX', url: `${location.origin}${location.pathname}#baixar` }).catch(() => {}));
+$('#entrar-aqui').addEventListener('click', () => { LINK_ANTES = false; $('#mandar-link').hidden = true; $('#caixa-entrar').hidden = false; });
 
 // só na máquina de teste: ver o estado "logado" sem passar pelo Google
 if (['127.0.0.1', 'localhost'].includes(location.hostname)) window.__tsfxConta = mostrarConta;
