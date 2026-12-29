@@ -731,5 +731,11 @@ main > .zap:first-child { padding: 56px var(--margem) 120px; }
 }
 
 /* Chat Music: gerador x compositor */
-#dif .frase { display: block; }
+h2 .frase { display: block; }
 .apoio-dif { margin-top: 18px; font-size: 19px; line-height: 1.45; color: var(--tinta-2); }
+.lei { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 40px; margin-top: 36px; border-top: 3px solid var(--tinta); }
+.lei > div { padding: 22px 0 8px; }
+.lei h3 { font-size: 21px; font-weight: 600; }
+.lei p { margin-top: 10px; font-size: 17px; line-height: 1.5; }
+.lei a { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 860px) { .lei { grid-template-columns: 1fr; } .lei > div { padding: 20px 0; } .lei > div + div { border-top: 1px solid var(--linha); } }
