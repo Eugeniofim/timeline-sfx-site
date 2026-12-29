@@ -729,3 +729,7 @@ main > .zap:first-child { padding: 56px var(--margem) 120px; }
   .md-tabela th, .md-tabela td { padding: 5px 0; border: 0; }
   .md-tabela td { display: flex; justify-content: space-between; } .md-tabela td::before { content: attr(data-nome); color: var(--tinta-2); }
 }
+
+/* Chat Music: gerador x compositor */
+#dif .frase { display: block; }
+.apoio-dif { margin-top: 18px; font-size: 19px; line-height: 1.45; color: var(--tinta-2); }
