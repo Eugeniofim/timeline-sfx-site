@@ -170,3 +170,12 @@ html:has(.biblioteca) { scroll-behavior: smooth; background: #0b0a0d; }
 /* A linha do BPM em cada música (28/12) */
 .trilha-dados { display: flex; flex-wrap: wrap; gap: 2px 14px; margin-top: 7px; font-size: 15px; line-height: 1.35; color: var(--tinta-2); font-variant-numeric: tabular-nums; } .trilha-dados b { color: var(--c); font-weight: 600; } .trilha-dados + p { margin-top: 5px; }
 @media (max-width: 700px) { .trilha-dados { font-size: 14px; } .trilha-dados span:nth-child(4) { display: none; } }
+
+/* a busca nova (29/12): o que ela entendeu, a explicação e a energia de cada música */
+.entendi { flex: 1 0 100%; display: grid; gap: 12px; margin-top: -4px; } .entendi[hidden], .entendi p[hidden] { display: none; } .entendi p { max-width: 62ch; font-size: 17px; line-height: 1.45; color: var(--tinta-2); text-wrap: pretty; }
+.entendi ul { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; } .entendi ul:empty { display: none; }
+.entendi button { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 12px 0 18px; border: 1.5px solid var(--borda); border-radius: 22px; background: none; color: var(--tinta); font: 550 16px/1 var(--corpo); cursor: pointer; transition: background-color .2s; } .entendi button:hover { background: var(--alto); } .entendi button svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; opacity: .7; }
+.forca { display: inline-flex; align-items: flex-end; gap: 2.5px; height: 1.35em; padding-bottom: .28em; } .forca i { width: 3.5px; height: 5px; border-radius: 2px; background: #4b4657; } .forca i:nth-child(2) { height: 7px; } .forca i:nth-child(3) { height: 9px; } .forca i:nth-child(4) { height: 11px; } .forca i:nth-child(5) { height: 13px; } .forca .on { background: var(--c); }
+.trilha-dados .bate { color: var(--tinta); font-weight: 600; }
+@media (max-width: 700px) { .trilha-dados span:nth-child(4) { display: inline; } .trilha-dados span:nth-child(5) { display: none; } .entendi p { font-size: 16px; } }
+.abre-busca { position: relative; z-index: 3; } .dica { position: absolute; left: 0; right: 0; top: calc(100% + 10px); margin: 0; padding: 14px 24px; border-radius: 26px; background: var(--alto); color: var(--tinta); font: 500 16px/1.4 var(--corpo); text-align: center; text-wrap: balance; box-shadow: 0 16px 40px #0007; } .dica[hidden] { display: none; }
