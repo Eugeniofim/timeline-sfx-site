@@ -7,7 +7,7 @@
     pt: { fechar: 'Fechar', tocar: 'Tocar', parar: 'Pausar', dica: 'Passe o dedo na onda para escolher um trecho. Depois toque em Apagar.', dicaMouse: 'Arraste na onda para escolher um trecho. Depois clique em Apagar.',
       apagar: 'Apagar trecho', devolver: 'Devolver trecho', largar: 'Cancelar', vai: (a, b) => `${a} a ${b}`, escolheu: (f) => `${f}: trecho escolhido. Arraste as pontas para ajustar.`, eraCorte: (f) => `${f}: este trecho está apagado.`,
       salvar: 'Salvar', salvando: 'Salvando…', salvo: 'Salvo', sPronto: 'Guardada em Minhas músicas. Daqui para a frente, salva sozinha.', sErro: 'Não salvou. Toque em Salvar para tentar de novo.', sSemVideo: (n) => `O vídeo não fica guardado. Para continuar com ele, escolha “${n}” de novo.`,
-      desfazer: 'Desfazer', original: 'Original', perto: 'Aproximar', exportar: 'Exportar', ligada: 'ligado', volume: 'Volume', partes: 'Partes da música', sons: 'Sons da música',
+      desfazer: 'Desfazer', original: 'Original', perto: 'Aproximar', exportar: 'Exportar', ligada: 'ligado', volume: 'Volume', partes: 'Partes da música', sons: 'Sons da música', solo: (f) => `Solo: ouvir ${f}`, soloOn: (f, n) => n > 1 ? `Solo: ${f}. É só para ouvir, o WAV não muda.` : `Solo: ${f} na frente, o resto bem baixo. É só para ouvir, o WAV não muda.`, soloOff: 'Solo desligado.', cSolo: 'O solo é só para ouvir. O WAV leva a mix inteira.',
       abrindo: 'Abrindo os sons', falhou: 'Os sons não abriram. Confira a internet e tente de novo.', denovo: 'Tentar de novo', tirou: (f, a, b) => `${f}: apagado de ${a} a ${b}. Toque no trecho para devolver.`, devolveu: (f) => `${f}: trecho de volta.`,
       sozinho: (f) => `Aqui não dá: sobraria só ${f}. A mix leva sempre dois sons juntos.`,
 sobrou: (f, a, b) => `Apaguei só uma parte. De ${a} a ${b}, sobraria só ${f}.`, desligou: (f) => `${f}: desligado.`, meio: (f, l) => `${f}: desligado onde dá. Continua ${l.length > 2 ? `em ${l.length} trechos` : l.map(([a, b]) => `de ${a} a ${b}`).join(' e ')}, para a mix ter sempre dois sons.`, ligou: (f) => `${f} de volta.`,
@@ -16,12 +16,12 @@ sobrou: (f, a, b) => `Apaguei só uma parte. De ${a} a ${b}, sobraria só ${f}.`
       cTitulo: 'Levar a sua mix', cOrig: 'Levar a música', cIgual: 'Você ainda não mexeu em nada: esta é a música original.', cSem: (x) => `Sem ${x}`, cCortes: (n) => `${n} ${n === 1 ? 'trecho apagado' : 'trechos apagados'}`, cComeca: (t) => `Começa em ${t}, onde entra o primeiro som.`,
       cVem: 'Em WAV 24 bits. A música original vem junto: inteira, 1 minuto, 45, 30 e 15 segundos.', cVemO: 'Em WAV 24 bits: inteira, 1 minuto, 45, 30 e 15 segundos.', cVemV: 'Em WAV 24 bits. Ele começa junto com o seu vídeo: é só pôr embaixo da imagem.', cPaga: (v) => `Comprar por US$ ${v}`, cAssina: 'Assinar por US$ 19,90 por mês', cIndo: 'Abrindo o pagamento…', cNota: 'O pagamento é pelo Stripe. A sua mix fica guardada neste aparelho.', cNotaV: 'Baixar no tempo do vídeo faz parte da assinatura, com todas as músicas. A página abre em outra aba e a sua mix continua aqui.', cVolta: 'Voltar para a mix', cErro: 'O pagamento não abriu. Nada foi cobrado. Tente de novo.',
       cBaixa: 'Baixar o WAV', cFaz: 'Fazendo o WAV', cArq: 'no tempo do vídeo', cErroB: 'O WAV não saiu. Tente de novo.', cLimite: 'Você já baixou 5 trilhas nas últimas 24 horas, o limite do dia. A sua mix fica como está: volte amanhã.', cSemAss: 'Não achei a sua assinatura. Entre de novo pela página de preços.', trava: 'A internet demorou. Toque em Tocar para continuar.',
-      video: 'Pôr no meu vídeo', videoCurto: 'Meu vídeo', vTirar: 'Tirar o vídeo', vCenas: 'Cenas', vProcura: 'Procurando os cortes', vFica: 'O vídeo não sai do seu aparelho.', vAchou: (n) => `${n} ${n === 1 ? 'corte' : 'cortes'} no vídeo`, vBate: (a, n) => a ? `${a} de ${n} ${a === 1 ? 'cai' : 'caem'} na batida.` : 'Nenhum cai na batida.', vAntes: (a) => a ? `Antes ${a === 1 ? 'era 1' : `eram ${a}`}.` : 'Antes, nenhum.', vPor: 'Resync com as cenas', vPorQ: 'O Resync acerta a música com os cortes.', vMonta: 'Montando a música',
+      video: 'Sincronizar com o meu vídeo', videoCurto: 'Sincronizar no vídeo', videoSobe: 'Suba o seu vídeo', vTirar: 'Tirar o vídeo', vCenas: 'Cenas', vProcura: 'Procurando os cortes', vFica: 'O vídeo não sai do seu aparelho.', vAchou: (n) => `${n} ${n === 1 ? 'corte' : 'cortes'} no vídeo`, vBate: (a, n) => a ? `${a} de ${n} ${a === 1 ? 'cai' : 'caem'} na batida.` : 'Nenhum cai na batida.', vAntes: (a) => a ? `Antes ${a === 1 ? 'era 1' : `eram ${a}`}.` : 'Antes, nenhum.', vPor: 'Resync com as cenas', vPorQ: 'O Resync acerta a música com os cortes.', vMonta: 'Montando a música',
       vSem: 'Este vídeo não tem cortes', vSemQ: 'Posso deixar a música do tamanho dele.', vTam: 'Pôr no tamanho do vídeo', vTamOk: 'A música termina junto com o vídeo.', vEra: 'Como era', vNovo: 'No tempo das cenas', vNovoTam: 'Do tamanho do vídeo', vPronto: 'A música segue os cortes', vBpm: (a, b) => a === b ? `Andamento original, ${a} BPM.` : `De ${a} para ${b} BPM na música toda.`, vRuim: 'Não consegui abrir este vídeo. Tente em MP4 ou MOV.', vDur: 'O vídeo precisa ter entre 6 segundos e 3 minutos.', vErro: 'A música não saiu. Tente de novo.', vVer: 'Cenas do vídeo. Setas pulam de corte em corte.', eCenas: 'No tempo das cenas do seu vídeo', eTam: 'Do tamanho do seu vídeo', e: ' e ' },
     en: { fechar: 'Close', tocar: 'Play', parar: 'Pause', dica: 'Swipe across a wave to select a section. Then tap Delete.', dicaMouse: 'Drag across a wave to select a section. Then click Delete.',
       apagar: 'Delete section', devolver: 'Bring it back', largar: 'Cancel', vai: (a, b) => `${a} to ${b}`, escolheu: (f) => `${f}: section selected. Drag its ends to adjust.`, eraCorte: (f) => `${f}: this section is deleted.`,
       salvar: 'Save', salvando: 'Saving…', salvo: 'Saved', sPronto: 'Kept in My tracks. From now on it saves by itself.', sErro: "It didn't save. Tap Save to try again.", sSemVideo: (n) => `We don't keep your video. To go on with it, choose “${n}” again.`,
-      desfazer: 'Undo', original: 'Original', perto: 'Zoom in', exportar: 'Export', ligada: 'on', volume: 'Volume', partes: 'Parts of the track', sons: 'Sounds in the track',
+      desfazer: 'Undo', original: 'Original', perto: 'Zoom in', exportar: 'Export', ligada: 'on', volume: 'Volume', partes: 'Parts of the track', sons: 'Sounds in the track', solo: (f) => `Solo: hear ${f}`, soloOn: (f, n) => n > 1 ? `Solo: ${f}. Just for listening, the WAV stays the same.` : `Solo: ${f} up front, the rest very low. Just for listening, the WAV stays the same.`, soloOff: 'Solo is off.', cSolo: 'Solo is just for listening. The WAV has your whole mix.',
       abrindo: 'Opening the sounds', falhou: "The sounds didn't open. Check your connection and try again.", denovo: 'Try again', tirou: (f, a, b) => `${f}: deleted from ${a} to ${b}. Tap the section to bring it back.`, devolveu: (f) => `${f}: section restored.`,
       sozinho: (f) => `Not here: ${f} would be left alone. A mix always keeps two sounds together.`,
 sobrou: (f, a, b) => `Deleted only part of it. From ${a} to ${b}, ${f} would be left alone.`, desligou: (f) => `${f} is off.`, meio: (f, l) => `${f} is off where it can be. It stays ${l.length > 2 ? `in ${l.length} sections` : l.map(([a, b]) => `from ${a} to ${b}`).join(' and ')}, so the mix always has two sounds.`, ligou: (f) => `${f} is back.`,
@@ -30,7 +30,7 @@ sobrou: (f, a, b) => `Deleted only part of it. From ${a} to ${b}, ${f} would be 
       cTitulo: 'Get your mix', cOrig: 'Get the track', cIgual: "You haven't changed anything yet: this is the original track.", cSem: (x) => `Without ${x}`, cCortes: (n) => `${n} ${n === 1 ? 'section deleted' : 'sections deleted'}`, cComeca: (t) => `Starts at ${t}, where the first sound comes in.`,
       cVem: 'As a 24-bit WAV. The original comes with it: full, 1 minute, 45, 30 and 15 seconds.', cVemO: 'As 24-bit WAV: full, 1 minute, 45, 30 and 15 seconds.', cVemV: 'As a 24-bit WAV that starts together with your video: just place it under the picture.', cPaga: (v) => `Buy for US$ ${v}`, cAssina: 'Subscribe for US$ 19.90 a month', cIndo: 'Opening the payment…', cNota: 'Payment is handled by Stripe. Your mix stays on this device.', cNotaV: 'Downloads fitted to your video are part of the subscription, along with every track. The page opens in another tab and your mix stays here.', cVolta: 'Back to the mix', cErro: "The payment page didn't open. You haven't been charged. Try again.",
       cBaixa: 'Download the WAV', cFaz: 'Making the WAV', cArq: 'fit to video', cErroB: "The WAV didn't come out. Try again.", cLimite: 'You have downloaded 5 tracks in the last 24 hours, the daily limit. Your mix stays as it is: come back tomorrow.', cSemAss: "We couldn't find your subscription. Sign in again on the pricing page.", trava: 'The connection is slow. Tap Play to go on.',
-      video: 'Fit to my video', videoCurto: 'My video', vTirar: 'Remove the video', vCenas: 'Scenes', vProcura: 'Looking for the cuts', vFica: 'Your video never leaves this device.', vAchou: (n) => `${n} ${n === 1 ? 'cut' : 'cuts'} in the video`, vBate: (a, n) => a ? `${a} of ${n} ${a === 1 ? 'lands' : 'land'} on the beat.` : 'None land on the beat.', vAntes: (a) => a ? `Before, ${a} did.` : 'Before, none did.', vPor: 'Resync to the scenes', vPorQ: 'Resync lines the music up with the cuts.', vMonta: 'Building the music',
+      video: 'Sync to my video', videoCurto: 'Sync to video', videoSobe: 'Upload your video', vTirar: 'Remove the video', vCenas: 'Scenes', vProcura: 'Looking for the cuts', vFica: 'Your video never leaves this device.', vAchou: (n) => `${n} ${n === 1 ? 'cut' : 'cuts'} in the video`, vBate: (a, n) => a ? `${a} of ${n} ${a === 1 ? 'lands' : 'land'} on the beat.` : 'None land on the beat.', vAntes: (a) => a ? `Before, ${a} did.` : 'Before, none did.', vPor: 'Resync to the scenes', vPorQ: 'Resync lines the music up with the cuts.', vMonta: 'Building the music',
       vSem: 'This video has no cuts', vSemQ: 'I can make the music as long as the video.', vTam: 'Fit to the video length', vTamOk: 'The music ends with the video.', vEra: 'As it was', vNovo: 'On the scenes', vNovoTam: 'Fit to length', vPronto: 'The music follows the cuts', vBpm: (a, b) => a === b ? `Original tempo, ${a} BPM.` : `From ${a} to ${b} BPM throughout.`, vRuim: "This video didn't open. Try an MP4 or MOV.", vDur: 'The video needs to be between 6 seconds and 3 minutes long.', vErro: "The music didn't come out. Try again.", vVer: 'Video scenes. Arrows jump from cut to cut.', eCenas: 'Fit to the scenes of your video', eTam: 'Fit to the length of your video', e: ' and ' },
   };
   const IC = {
@@ -80,6 +80,19 @@ sobrou: (f, a, b) => `Deleted only part of it. From ${a} to ${b}, ${f} would be 
     return l;
   }
 
+  // ---------- solo: só para ouvir, nunca vai para a compra. Dois sons ou mais tocam puros; um só vem na frente do resto, bem baixo (mistura pronta `<parte>-s<som>`): nenhum chega sozinho
+  function trechosSolo(M, E, so, resto) {
+    const O = M.raiz || M, veio = (n) => M.veio ? M.veio[n] : n, l = [], comp = M.faixas.reduce((s, f, i) => s | (f.companhia ? 1 << i : 0), 0), tem = new Set(O.prontas), S = M.faixas.reduce((s, f, i) => s | (so.has(f.id) ? 1 << i : 0), 0), fundo = Math.min(...M.faixas.map((f, i) => S >> i & 1 ? resto[i] : 1));
+    const v = mascaras(M, Object.fromEntries(M.faixas.map((f) => [f.id, { on: so.has(f.id), cortes: E[f.id].cortes }])));      // o corte vale no solo; a chave desligada, não
+    v.forEach((m, n) => {
+      const o = veio(n), p = O.de.findLastIndex((x) => x <= o), T = O.tem[p], soa = m & bits(M, n), e = m & T; let k = T ? `${p}-${T}` : null, g = fundo;
+      if (soa) { const junto = so.size > 1 && (um(bits(M, n) & comp) < 2 || um(soa & comp) >= 2); if (junto && tem.has(`${p}-${e}`)) { k = `${p}-${e}`; g = 1; } else { const i = [...M.faixas.keys()].filter((i) => soa >> i & 1).sort((a, b) => (comp >> b & 1) - (comp >> a & 1))[0]; k = T === 1 << i ? `${p}-${T}` : `${p}-s${i}`; g = 1; } }
+      if (k && !k.includes('s') && !tem.has(k)) k = null;
+      const u = l.at(-1); if (u && u.k === k && u.g === g && (!k || (u.p === p && veio(n - 1) === o - 1))) u.ate = bs(M)[n + 1]; else l.push({ k, g, p, de: bs(M)[n], ate: bs(M)[n + 1], m: bs(O)[o] });
+    });
+    return l;
+  }
+
   // ---------- Resync: a mesma música com os compassos na ordem do vídeo e UM andamento só. Aqui muda só o desenho; quem muda o som é o motor
   function arranjar(O, V, P) {
     const q = 60 / O.bpm, [a, b] = [P.voltas[0][0], P.voltas[0].at(-1)], r = (b[1] - a[1]) / (b[0] - a[0]), ordem = P.voltas.map((v) => [Math.round(v[0][0] / q), Math.round(v.at(-1)[0] / q)]), veio = ordem.flatMap(([x, y]) => Array.from({ length: y - x }, (_, i) => x + i)), entra = a[1], fim = entra + veio.length * q * r;
@@ -97,7 +110,7 @@ sobrou: (f, a, b) => `Deleted only part of it. From ${a} to ${b}, ${f} would be 
     const Ctx = window.AudioContext || window.webkitAudioContext; try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch { /* iPhone antigo */ }
     const ac = new Ctx({ latencyHint: 'interactive' }); ac.resume?.();                                             // nasce no toque de quem abriu
     const MO = await (await fetch(`${base}${op.musica}.json`)).json(); let M = MO;
-    let E = novo(M), H = [], pos = 0, tocando = false, vista = [0, M.dur], perto = false, pronto = false, t0 = 0, quadro = 0, vivo = true, escolhido = null;
+    let E = novo(M), H = [], pos = 0, tocando = false, vista = [0, M.dur], perto = false, pronto = false, so = new Set(), t0 = 0, quadro = 0, vivo = true, escolhido = null;
     let proj = op.projeto || null; if (proj && M.faixas.every((f) => proj.mix[f.id]?.cortes) && !sozinhos(M, proj.mix).length) E = JSON.parse(JSON.stringify(proj.mix)); else try { const g = JSON.parse(localStorage.getItem(guarda)); if (g && M.faixas.every((f) => g[f.id]?.cortes) && !sozinhos(M, g).length) E = g; } catch { /* sem gaveta */ }
     const nome = (f) => f[lg], parteEm = (t) => M.partes.findLastIndex((p) => p.t <= t + .03);
     const limites = (i) => [M.partes[i].t, M.partes[i + 1]?.t ?? ate()];
@@ -107,26 +120,26 @@ sobrou: (f, a, b) => `Deleted only part of it. From ${a} to ${b}, ${f} would be 
     // ---------- a janela
     const D = document.createElement('dialog'); D.className = 'tm'; D.lang = lg === 'en' ? 'en' : 'pt-BR'; D.setAttribute('aria-label', `Open your track: ${M[lg]}`);
     const mouse = matchMedia('(hover: hover) and (pointer: fine)').matches, dica = mouse ? T.dicaMouse : T.dica;
-    D.innerHTML = `<div class="tm-corpo"><div class="tm-topo"><canvas class="tm-fios" aria-hidden="true"></canvas><header class="tm-alto"><div>${op.capa ? `<img class="tm-capa" src="${op.capa}" alt="" width="76" height="76">` : ''}<h2>${M[lg]}</h2><p class="tm-tempo"><em><span class="tl-barras" aria-hidden="true"><i></i><i></i><i></i></span>Open your track</em><span>0:00</span> / <span>${rel(M.dur)}</span></p></div><span>${op.salvar ? `<button class="tm-meu tm-salvar" type="button" data-a="salvar">${svg(IC.guarda)}<span>${T.salvar}</span></button>` : ''}${!op.estica ? '' : `<button class="tm-meu" type="button" data-a="video">${svg(IC.filme)}<span>${T.video}</span><span class="curto">${T.videoCurto}</span></button><input class="tm-arq" type="file" accept="video/*" tabindex="-1" aria-label="${T.video}">`}<button class="tm-x" type="button" data-a="fechar" aria-label="${T.fechar}">${svg(IC.x)}</button></span></header></div>
+    D.innerHTML = `<div class="tm-corpo"><div class="tm-topo"><canvas class="tm-fios" aria-hidden="true"></canvas><header class="tm-alto"><div>${op.capa ? `<img class="tm-capa" src="${op.capa}" alt="" width="76" height="76">` : ''}<h2>${M[lg]}</h2><p class="tm-tempo"><em><span class="tl-barras" aria-hidden="true"><i></i><i></i><i></i></span>Open your track</em><span>0:00</span> / <span>${rel(M.dur)}</span></p></div><span>${op.salvar ? `<button class="tm-meu tm-salvar" type="button" data-a="salvar">${svg(IC.guarda)}<span>${T.salvar}</span></button>` : ''}${!op.estica ? '' : `<button class="tm-meu tm-sinc" type="button" data-a="video" title="${T.vFica}">${svg(IC.filme)}<b><span>${T.video}</span><span class="curto">${T.videoCurto}</span><small>${T.videoSobe}</small></b></button><input class="tm-arq" type="file" accept="video/*" tabindex="-1" aria-label="${T.video}">`}<button class="tm-x" type="button" data-a="fechar" aria-label="${T.fechar}">${svg(IC.x)}</button></span></header></div>
       <div class="tm-partes" role="group" aria-label="${T.partes}">${M.partes.map((p, i) => `<button type="button" data-i="${i}">${p[lg]}</button>`).join('')}</div>
       <section class="tm-filme" hidden><div class="tm-tela"><video muted playsinline preload="auto"></video><button class="tm-x" type="button" data-a="semVideo" aria-label="${T.vTirar}">${svg(IC.x)}</button></div><div class="tm-painel" aria-live="polite"></div></section>
       <div class="tm-linha"><p class="tm-recado" role="status">${dica}</p></div>
       <div class="tm-faixa tm-fila" hidden><p>${T.vCenas}</p><div class="tm-cenas" tabindex="0" role="slider" aria-label="${T.vVer}" aria-valuemin="0"><div></div><b class="tm-agora"></b></div></div>
       <div class="tm-faixas" role="group" aria-label="${T.sons}">${M.faixas.map((f, i) => `<div class="tm-faixa" data-id="${f.id}" style="--cor:${CORES_T[i % 6]}">
-        <button class="tm-liga" type="button" role="switch" aria-checked="true"><i></i><span>${nome(f)}</span></button>
+        <button class="tm-liga" type="button" role="switch" aria-checked="true"><i></i><span>${nome(f)}</span></button>${op.solo ? `<button class="tm-so" type="button" aria-pressed="false" aria-label="${T.solo(nome(f))}" title="${T.solo(nome(f))}">S</button>` : ''}
         <div class="tm-onda" tabindex="0" role="slider" aria-valuemin="0" aria-valuemax="${Math.floor(M.dur)}" title=""><canvas></canvas><canvas class="cheia"></canvas><b class="tm-agora"></b><span class="tm-buracos"></span><b class="tm-escolha" hidden></b></div></div>`).join('')}</div>
       <footer class="tm-pe"><div class="tm-ferramentas"><button type="button" data-a="desfazer" disabled>${svg(IC.volta)}<span>${T.desfazer}</span></button><button type="button" data-a="original" disabled>${svg(IC.orig)}<span>${T.original}</span></button><button type="button" data-a="perto" aria-pressed="false">${svg(IC.lupa)}<span>${T.perto}</span></button></div>
       <div class="tm-toca"><button class="tm-play" type="button" aria-label="${T.tocar}" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path class="ir" d="M7 4l13 8-13 8z"/><path class="pausa" d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg><svg class="anel" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="26" pathLength="100"/></svg></button><button class="tm-exportar" type="button">${svg(IC.sai)}<span>${T.exportar}</span></button></div></footer>
       <div class="tm-acoes" role="toolbar" hidden><span></span><button type="button" data-a="apagar"></button><button type="button" data-a="largar" aria-label="${T.largar}">${svg(IC.x)}</button></div></div>`;
     document.body.append(D);
     const $ = (s) => D.querySelector(s), $$ = (s) => [...D.querySelectorAll(s)], acao = (a) => $(`[data-a="${a}"]`);
-    const linhas = M.faixas.map((f, i) => { const cor = CORES_T[i % 6], el = $(`.tm-faixa[data-id="${f.id}"]`); return { f, el, cor, fraca: misturar(cor), onda: el.querySelector('.tm-onda'), c: [...el.querySelectorAll('canvas')], esc: el.querySelector('.tm-escolha'), buracos: el.querySelector('.tm-buracos'), liga: el.querySelector('.tm-liga') }; });
+    const linhas = M.faixas.map((f, i) => { const cor = CORES_T[i % 6], el = $(`.tm-faixa[data-id="${f.id}"]`); return { f, el, cor, fraca: misturar(cor), onda: el.querySelector('.tm-onda'), c: [...el.querySelectorAll('canvas')], esc: el.querySelector('.tm-escolha'), buracos: el.querySelector('.tm-buracos'), liga: el.querySelector('.tm-liga'), so: el.querySelector('.tm-so') }; });
     let volta; const recado = (m, fica) => { const r = $('.tm-recado'); clearTimeout(volta); r.textContent = m; r.classList.toggle('forte', m !== dica); if (m !== dica && !fica) volta = setTimeout(() => recado(dica), 6500); };
 
     // ---------- os fios: um por instrumento, com a largura do som dele. Desligou, apaga; cortou, afina; tocando, vibra onde a música está
     const quieto = matchMedia('(prefers-reduced-motion: reduce)'), ceu = $('.tm-fios'), fios = window.TimelineFios?.criar(ceu, { origem: [-.02, .78], abre: .16, ganho: .062, faixa: [.5, .99], balanco: .7, nasce: true, liso: 2 });
     function pedir() { if (filme || !fios) return; fios.onde(cl(pos / ate(), 0, 1), pos > entrada() + .05 || tocando ? 1 : 0); fios.tocando(D.classList.contains('toca')); }
-    function tecer() { if (!fios || filme) return; fios.dados(M, { ...Object.fromEntries(M.faixas.map((f) => [f.id, { vol: 0, ...E[f.id] }])) }); }
+    function tecer() { if (!fios || filme) return; fios.dados(M, { ...Object.fromEntries(M.faixas.map((f) => [f.id, { vol: 0, ...E[f.id], ...(so.size && { on: so.has(f.id) }) }])) }); }
     ceu.onclick = (e) => { const r = ceu.getBoundingClientRect(); ir((e.clientX - r.left) / r.width * ate()); };
 
     // ---------- desenho
@@ -138,7 +151,7 @@ sobrou: (f, a, b) => `Deleted only part of it. From ${a} to ${b}, ${f} would be 
         c.width = w * k; c.height = h * k; const z = c.getContext('2d'); z.scale(k, k);
         if (!i) { z.fillStyle = '#34313f'; if (perto) M.batidas.forEach((t, s) => { if (t < a - .001 || t >= b) return; z.globalAlpha = s % M.compasso ? .45 : 1; z.fillRect((t - a) / (b - a) * w, 0, 1, h); }); else if (!filme) M.partes.forEach((p) => p.t && z.fillRect(Math.round(p.t / M.dur * w), 0, 1, h));
           z.globalAlpha = 1; filme?.cortes.forEach((c) => { if (c.t <= a || c.t >= b) return; z.fillStyle = c.bate ? '#8a7440' : '#474356'; z.fillRect(Math.round((c.t - a) / (b - a) * w), 0, 1, h); }); }
-        z.fillStyle = l.cor; const mudo = !e.on; if (mudo) z.fillStyle = i ? '#66617a' : '#474356'; else if (!i) z.fillStyle = l.fraca;
+        z.fillStyle = l.cor; const mudo = so.size ? !so.has(l.f.id) : !e.on; if (mudo) z.fillStyle = i ? '#66617a' : '#474356'; else if (!i) z.fillStyle = l.fraca;
         for (let j = 0; j < n; j++) {
           const s = a + j * por; if (s >= M.dur) break; const d = s + por, o0 = Math.floor(s * M.ops), o1 = Math.max(o0 + 1, Math.floor(d * M.ops)); let v = 0; for (let o = o0; o < o1; o++) v = Math.max(v, l.f.onda[o] || 0);
           const cortado = cortadoEm(e.cortes, s + por / 2), y = Math.max(3, Math.min(1, v / 99 * alto) * h);
@@ -160,7 +173,7 @@ sobrou: (f, a, b) => `Deleted only part of it. From ${a} to ${b}, ${f} would be 
     }
     function mostrar() {                                              // estado → tela
       largar();
-      linhas.forEach((l) => { const e = E[l.f.id]; l.el.classList.toggle('muda', !e.on); l.liga.setAttribute('aria-checked', e.on); });
+      linhas.forEach((l) => { const e = E[l.f.id]; l.el.classList.toggle('muda', !e.on); l.liga.setAttribute('aria-checked', e.on); l.el.classList.toggle('longe', so.size > 0 && !so.has(l.f.id)); l.so?.setAttribute('aria-pressed', so.has(l.f.id)); });
       acao('desfazer').disabled = !H.length; acao('original').disabled = JSON.stringify(E) === JSON.stringify(novo(M)); tecer(); pintar(); agora(); trocar();
       marcar();
       if (modo === 'solta' && !proj) try { localStorage.setItem(guarda, JSON.stringify(E)); } catch { /* sem gaveta */ }
@@ -180,9 +193,10 @@ sobrou: (f, a, b) => `Deleted only part of it. From ${a} to ${b}, ${f} would be 
     }
     const faltam = (l, i, t) => [l[i], l[i + 1]?.de < t + .5 ? l[i + 1] : null].filter((x) => x?.k && !abertos.get(x.k)?.som).map((x) => x.k), tentar = async (l) => { for (let n = 0; ; n++) try { return await Promise.all(l.map(abrirSom)); } catch (e) { if (n > 1 || !vivo) throw e; await new Promise((ok) => setTimeout(ok, 400 * (n + 1))); } };
     const solta = (s, sai) => { const v = { s, sai }; vozes.push(v); s.onended = () => { vozes = vozes.filter((y) => y !== v); }; };
+    const ouvindo = () => so.size ? trechosSolo(M, E, so, op.solo) : trechos(M, E);      // o que toca agora. A compra e o Salvar usam sempre a mix inteira
     function voz(l, i, de, fade) {
-      const x = l[i], o = x.k && abertos.get(x.k); if (!o?.som || de >= x.ate) return; const s = ac.createBufferSource(), g = ac.createGain(), sai = ac.createGain(), u = t0 + de; s.buffer = o.som; s.connect(g).connect(sai).connect(mestre);
-      g.gain.setValueAtTime(0, u); g.gain.linearRampToValueAtTime(1, u + fade); if (x.ate < M.dur - .01) { g.gain.setValueAtTime(1, t0 + x.ate - PASSA); g.gain.linearRampToValueAtTime(0, t0 + x.ate); }
+      const x = l[i], o = x.k && abertos.get(x.k); if (!o?.som || de >= x.ate) return; const s = ac.createBufferSource(), g = ac.createGain(), sai = ac.createGain(), u = t0 + de, V = x.g ?? 1; s.buffer = o.som; s.connect(g).connect(sai).connect(mestre);
+      g.gain.setValueAtTime(0, u); g.gain.linearRampToValueAtTime(V, u + fade); if (x.ate < M.dur - .01) { g.gain.setValueAtTime(V, t0 + x.ate - PASSA); g.gain.linearRampToValueAtTime(0, t0 + x.ate); }
       s.start(u, Math.max(0, de - M.partes[x.p].t + M.antes) + o.pulo); s.stop(t0 + x.ate + .01); solta(s, sai);
     }
     const calar = (u = ac.currentTime, d = .012) => { vozes.forEach(({ s, sai }) => { sai.gain.setValueAtTime(1, u); sai.gain.linearRampToValueAtTime(0, u + d); try { s.stop(u + d + .01); } catch { /* já parou */ } }); vozes = []; };
@@ -194,8 +208,8 @@ sobrou: (f, a, b) => `Deleted only part of it. From ${a} to ${b}, ${f} would be 
       const X = f.X, L = new Float32Array(n), R = new Float32Array(n), falta = [];
       f.l.forEach((x, j) => {
         if (!x.k) return; const i0 = naMusica(X, x.de), i1 = naMusica(X, x.ate); if (i1 <= a || i0 - FIO >= a + n) return; prox = Math.max(prox, j); const o = abertos.get(x.k); if (!o?.som) { falta.push(x.k); return; }
-        const s = o.som, c = s.getChannelData(0), d = s.getChannelData(s.numberOfChannels - 1), b = Math.round((x.m - MO.partes[x.p].t + MO.antes + o.pulo) * HZ) - i0, ult = x.ate >= X.dur - .01;
-        for (let i = Math.max(a, i0 - FIO), z = Math.min(a + n, i1); i < z; i++) { const g = (i < i0 ? (i - i0 + FIO) / FIO : 1) * (!ult && i >= i1 - FIO ? (i1 - i) / FIO : 1), y = i + b; if (y >= 0 && y < c.length) { L[i - a] += c[y] * g; R[i - a] += d[y] * g; } }
+        const V = x.g ?? 1, s = o.som, c = s.getChannelData(0), d = s.getChannelData(s.numberOfChannels - 1), b = Math.round((x.m - MO.partes[x.p].t + MO.antes + o.pulo) * HZ) - i0, ult = x.ate >= X.dur - .01;
+        for (let i = Math.max(a, i0 - FIO), z = Math.min(a + n, i1); i < z; i++) { const g = V * (i < i0 ? (i - i0 + FIO) / FIO : 1) * (!ult && i >= i1 - FIO ? (i1 - i) / FIO : 1), y = i + b; if (y >= 0 && y < c.length) { L[i - a] += c[y] * g; R[i - a] += d[y] * g; } }
       });
       return { L, R, falta };
     }
@@ -227,7 +241,7 @@ sobrou: (f, a, b) => `Deleted only part of it. From ${a} to ${b}, ${f} would be 
     }
     const roda = (on) => { esperando = on; D.classList.toggle('abrindo', on); if (on) D.style.setProperty('--c', 25); };
     async function tocar(de = pos) {
-      if (!pronto) { pos = de; agora(); return; } const eu = ++vez, l = trechos(M, E), ini = entrada(), fim = fimT(l); if (de < ini - .05 || de >= fim - .1) de = ini; const i = iEm(l, de), quer = faltam(l, i, de);
+      if (!pronto) { pos = de; agora(); return; } const eu = ++vez, l = ouvindo(), ini = entrada(), fim = fimT(l); if (de < ini - .05 || de >= fim - .1) de = ini; const i = iEm(l, de), quer = faltam(l, i, de);
       if (ac.state !== 'running') await ac.resume(); if (!vivo || eu !== vez) return;
       if (quer.length) { if (tocando) { calar(); tocando = false; clearInterval(relogio); cancelAnimationFrame(quadro); } pos = de; trs = l; prox = i; D.classList.add('toca'); roda(true); agora(); try { await tentar(quer); } catch { if (vivo && eu === vez) { pausar(); recado(T.trava); } return; } if (!vivo || eu !== vez) return; }
       let f = null; if (M.r) { prox = i; f = abrirFluxo(l, de); try { await f.veio; } catch { if (vivo && eu === vez) { pausar(); recado(T.trava); } return; } if (!vivo || eu !== vez) return; } else fluxo = null;
@@ -235,7 +249,7 @@ sobrou: (f, a, b) => `Deleted only part of it. From ${a} to ${b}, ${f} would be 
       D.classList.add('toca'); $('.tm-play').setAttribute('aria-label', T.parar); cancelAnimationFrame(quadro); andar(); vizinhas();
     }
     async function trocar() {                                        // mexeu na mix: a mistura nova entra no mesmo ponto, sem parar
-      if (!pronto) return; if (esperando) return tocar(pos); const l = trechos(M, E); if (!tocando) { trs = l; vizinhas(); return; } const eu = ++vez;
+      if (!pronto) return; if (esperando) return tocar(pos); const l = ouvindo(); if (!tocando) { trs = l; vizinhas(); return; } const eu = ++vez;
       for (;;) { const p = onde() + .04, i = iEm(l, p), quer = faltam(l, i, p); if (quer.length) { try { await tentar(quer); } catch { if (vivo && eu === vez) { pausar(); recado(T.trava); } return; } if (!vivo || eu !== vez || !tocando) return; continue; }
         if (M.r) { prox = i; const f = abrirFluxo(l, p + .1); try { await f.veio; } catch { if (vivo && eu === vez) pausar(); return; } if (!vivo || eu !== vez || !tocando) return; trs = l; entrar(f, f.t, PASSA); break; }
         trs = l; ultima = p; calar(t0 + p, PASSA); if (l[i].k) voz(l, i, Math.max(p, l[i].de - PASSA), PASSA); prox = i + 1; agendar(); break; }
@@ -250,7 +264,7 @@ sobrou: (f, a, b) => `Deleted only part of it. From ${a} to ${b}, ${f} would be 
     async function carregar() {                                      // abre só o começo: o resto vem enquanto toca
       const play = $('.tm-play'); play.disabled = true; D.classList.add('abrindo'); D.style.setProperty('--c', 10); recado(`${T.abrindo}…`, true);
       try {
-        trs = trechos(M, E); const i = iEm(trs, comeco(M, E) + .01); prox = i; await abrirSom(trs[i].k); if (!vivo) return; pronto = true; play.disabled = false; D.classList.remove('abrindo'); recado(dica); filme?.painel(); ensinar(); vizinhas(); if (document.activeElement === D || document.activeElement === document.body) play.focus({ preventScroll: true });
+        trs = ouvindo(); const i = iEm(trs, comeco(M, E) + .01); prox = i; await abrirSom(trs[i].k); if (!vivo) return; pronto = true; play.disabled = false; D.classList.remove('abrindo'); recado(dica); filme?.painel(); ensinar(); vizinhas(); if (document.activeElement === D || document.activeElement === document.body) play.focus({ preventScroll: true });
         const seg = trs[i + 1]; if (seg?.k) abrirSom(seg.k).catch(() => {}); reabrir();
       } catch (e) { if (!vivo) return; console.error(e); D.classList.remove('abrindo'); recado(`${T.falhou} `, true); const b = document.createElement('button'); b.type = 'button'; b.textContent = T.denovo; b.onclick = carregar; $('.tm-recado').append(b); }
     }
@@ -359,6 +373,7 @@ sobrou: (f, a, b) => `Deleted only part of it. From ${a} to ${b}, ${f} would be 
         }
         mudar(N, E[id].on ? T.meio(nome(l.f), fica.map(([a, b]) => [rel(a), rel(Math.max(b, a + 1))])) : T.ligou(nome(l.f)));
       });
+      l.so?.addEventListener('click', () => { const id = l.f.id; if (!so.delete(id)) so.add(id); mostrar(); const n = M.faixas.filter((f) => so.has(f.id)).map(nome); recado(n.length ? T.soloOn(new Intl.ListFormat(lg === 'pt' ? 'pt-BR' : 'en').format(n), n.length) : T.soloOff, n.length > 0); });
     });
 
     // ---------- botões
@@ -376,7 +391,7 @@ sobrou: (f, a, b) => `Deleted only part of it. From ${a} to ${b}, ${f} would be 
     // ---------- levar a mix: aqui aparece o preço. Avulsa abre o pagamento do Stripe; quem assina baixa direto; o tempo do vídeo é da assinatura
     $('.tm-exportar').onclick = () => {
       pausar(); const F = document.createElement('dialog'); F.className = 'tm-folha'; const cenas = modo === 'cenas', sem = M.faixas.filter((f) => !E[f.id].on).map((f) => nome(f).toLowerCase()), nc = M.faixas.filter((f) => E[f.id].on).reduce((s, f) => s + E[f.id].cortes.length, 0), ini = comeco(M, E), tr = trechos(M, E), fim = cenas ? ate() : fimDe(tr), l = [];
-      const mexeu = cenas || !tr.every((x) => x.k === `${x.p}-${M.tem[x.p]}`), v = op.preco(mexeu), dele = () => !!op.assinante?.(); if (cenas) l.push(filme.cortes.length ? T.eCenas : T.eTam); if (sem.length) l.push(T.cSem(new Intl.ListFormat(lg === 'pt' ? 'pt-BR' : 'en').format(sem))); if (nc) l.push(T.cCortes(nc)); if (!mexeu) l.push(T.cIgual); if (ini > .01 && !cenas) l.push(T.cComeca(rel(ini)));
+      const mexeu = cenas || !tr.every((x) => x.k === `${x.p}-${M.tem[x.p]}`), v = op.preco(mexeu), dele = () => !!op.assinante?.(); if (cenas) l.push(filme.cortes.length ? T.eCenas : T.eTam); if (sem.length) l.push(T.cSem(new Intl.ListFormat(lg === 'pt' ? 'pt-BR' : 'en').format(sem))); if (nc) l.push(T.cCortes(nc)); if (!mexeu) l.push(T.cIgual); if (ini > .01 && !cenas) l.push(T.cComeca(rel(ini))); if (so.size) l.push(T.cSolo);
       F.setAttribute('aria-label', mexeu ? T.cTitulo : T.cOrig); F.innerHTML = `<h3>${mexeu ? T.cTitulo : T.cOrig}</h3><p class="tm-qual">${M[lg]}, ${rel(cenas ? fim : fim - ini)}</p><ul>${l.map((x) => `<li>${x}</li>`).join('')}</ul><p>${cenas ? T.cVemV : mexeu ? T.cVem : T.cVemO}</p><p class="tm-erro" role="alert" hidden></p><div><button class="tm-fazer" type="button"></button><button class="tm-outra" type="button">${T.cVolta}</button></div><p class="tm-nota"></p>`;
       D.append(F); F.showModal(); const f = F.querySelector('.tm-fazer'), nota = F.querySelector('.tm-nota'), erro = (m) => { const e = F.querySelector('.tm-erro'); e.textContent = m || ''; e.hidden = !m; }, rotulo = () => { f.textContent = dele() ? T.cBaixa : cenas ? T.cAssina : T.cPaga(v); nota.textContent = dele() ? '' : cenas ? T.cNotaV : T.cNota; }, livre = () => { f.removeAttribute('aria-busy'); rotulo(); }; rotulo();
       const chegou = () => { if (!f.isConnected) return removeEventListener('storage', chegou); if (f.getAttribute('aria-busy') !== 'true' && f.tagName === 'BUTTON') { erro(); rotulo(); } }; addEventListener('storage', chegou);      // assinou na outra aba: o botão daqui já muda
@@ -446,7 +461,7 @@ sobrou: (f, a, b) => `Deleted only part of it. From ${a} to ${b}, ${f} would be 
     function fechar() { if (!vivo) return; const falta = espera ? guardar() : salvando; vivo = false; calar(); clearInterval(relogio); vez++; fluxo = null; obreiro?.terminate(); cancelAnimationFrame(quadro); fios?.fim(); clearTimeout(volta); clearTimeout(ocio); ro.disconnect(); if (filme) { filme.vale = false; tela.pause(); tela.removeAttribute('src'); URL.revokeObjectURL(filme.url); } setTimeout(() => ac.close(), 60); crus.clear(); abertos.clear(); D.close(); D.remove(); document.documentElement.classList.remove('tm-aberta'); aberta = null; tinha?.focus?.(); Promise.resolve(falta).then(() => document.dispatchEvent(new CustomEvent('timeline-mix:fechar', { detail: { musica: op.musica } }))); }
     D.addEventListener('cancel', (e) => { if (e.target !== D) return; e.preventDefault(); if (escolhido) largar(); else fechar(); }); acao('fechar').onclick = fechar; D.addEventListener('click', (e) => { if (e.target === D) fechar(); });
     aberta = { fechar, teste: { tocarDe: tocar, pausar, get M() { return M; }, estado: () => E, sozinhos: () => sozinhos(M, E), tocando: () => tocando, pos: () => onde(), ac, mestre, abertos, crus, mix: () => letras(M, E), plano: () => trs, ultima: () => ultima, filme: () => filme, tela, usar, comVideo, noTempo, retrato, modo: () => modo } };
-    document.documentElement.classList.add('tm-aberta'); D.showModal(); mostrar(); carregar(); return aberta;
+    document.documentElement.classList.add('tm-aberta'); D.showModal(); mostrar(); carregar(); if (op.video) comVideo(op.video); return aberta;
   }
   window.TimelineMix = { abrir, regras: { juntar, menos, sozinhos, comeco, novo, letras, trechos, arranjar } };
 })();

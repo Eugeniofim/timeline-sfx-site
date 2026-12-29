@@ -51,6 +51,7 @@ h1, h2 { font-family: var(--titulo); font-weight: 800; font-stretch: 125%; font-
 .topo--fora:not(:focus-within) { transform: translateY(-110%); }
 .topo nav { display: flex; gap: 28px; margin-left: auto; }
 .topo nav a { text-decoration: none; font-weight: 500; font-size: 16px; padding: 8px 0; }
+.topo-conta { padding: 12px 0; font-size: 16px; font-weight: 500; text-decoration: none; white-space: nowrap; } .topo-conta:hover { text-decoration: underline; text-underline-offset: 4px; }
 .topo nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
 .marca { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: inherit; --a: 24px; }
 .barras { display: inline-flex; align-items: flex-end; gap: calc(var(--a) * .14); height: var(--a); }
@@ -580,6 +581,13 @@ dialog.aceite::backdrop { background: rgba(11, 11, 13, .62); }
 .aceite-marca a { text-underline-offset: 3px; }
 .aceite-botoes { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
 .aceite-botoes .botao:disabled { opacity: .4; cursor: not-allowed; }
+.levar { margin: 0 0 22px; padding: 0; border: 0; } .levar[hidden] { display: none; } .levar legend { padding: 0; margin-bottom: 10px; font-size: 18px; font-weight: 700; }
+#levar-lista { display: grid; gap: 8px; } .levar label { display: flex; align-items: center; gap: 12px; padding: 13px 16px; border: 1.5px solid var(--linha); border-radius: 16px; font-size: 16px; line-height: 1.35; cursor: pointer; }
+.levar label:hover { border-color: var(--tinta); } .levar label:has(input:checked) { border-color: var(--tinta); background: #fff; } .levar label span { flex: 1; } .levar label b { white-space: nowrap; font-variant-numeric: tabular-nums; }
+/* o X da pessoa */
+.levar input { appearance: none; -webkit-appearance: none; flex: none; width: 24px; height: 24px; margin: 0; border: 1.5px solid var(--tinta); border-radius: 7px; background: #fff; display: grid; place-items: center; cursor: pointer; }
+.levar input:checked { background: var(--tinta); } .levar input:checked::before { content: ""; width: 12px; height: 12px; background: linear-gradient(45deg, transparent 42%, #fff 42% 58%, transparent 58%), linear-gradient(-45deg, transparent 42%, #fff 42% 58%, transparent 58%); }
+.levar-total { margin: 12px 0 0; font-size: 16px; font-weight: 600; }
 dialog.aceite :focus-visible { outline-color: var(--tinta); }
 .assinar-desistir { margin-top: 20px; }
 .doc-resumo { margin-top: 28px; padding: 24px 28px 28px; border-radius: 24px; background: var(--papel); border: 1px solid var(--linha); }
@@ -739,3 +747,12 @@ h2 .frase { display: block; }
 .lei p { margin-top: 10px; font-size: 17px; line-height: 1.5; }
 .lei a { text-decoration: underline; text-underline-offset: 3px; }
 @media (max-width: 860px) { .lei { grid-template-columns: 1fr; } .lei > div { padding: 20px 0; } .lei > div + div { border-top: 1px solid var(--linha); } }
+
+/* 29/12: Minha conta no cabeçalho. Vira ícone quando a tela aperta e, no celular, fica só no rodapé */
+.topo-conta { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; } .topo-conta svg { display: none; width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+@media (max-width: 1340px) { .topo { gap: 20px; } .topo nav { gap: 18px; } .topo-conta { width: 44px; } .topo-conta span { display: none; } .topo-conta svg { display: block; } }
+@media (max-width: 1200px) { .topo nav a[href="#como"], .topo nav a[href="#videos"] { display: none; } }
+@media (max-width: 960px) and (min-width: 861px) { .topo-conta { display: none; } }
+@media (max-width: 860px) { .topo .lingua:has(+ .topo-conta) { margin-left: auto; } .topo-conta + .botao { margin-left: 0; } }
+@media (max-width: 680px) { .topo-conta { display: none; } .topo-conta + .botao { padding-inline: 16px; } }
+@media (max-width: 400px) { .topo-conta + .botao { padding-inline: 12px; } }

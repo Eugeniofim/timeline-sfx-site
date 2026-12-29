@@ -11,8 +11,26 @@ const PENDENTE = 'tsfx-pagar';     // o que a pessoa clicou antes de entrar: dep
 let sessao = null;
 // 26/12: antes de pagar, o resumo do que a pessoa está comprando e o aceite dos termos. A versão e o resumo vão junto e ficam guardados.
 const TERMOS_VERSAO = '2026-12-26';
+// 29/12: os pacotes para marcar junto com o plano. Os cartões de crédito desta página são a única tabela: preço e nota saem deles
+const valorEm = (t) => +(/([\d.,]+)/.exec(t || '')?.[1] || '0').replace(INGLES ? /,/g : /\./g, '').replace(',', '.');
+const dinheiro = (n) => (INGLES ? `US$ ${n.toLocaleString('en-US', { minimumFractionDigits: n % 1 ? 2 : 0 })}` : `R$ ${n.toLocaleString('pt-BR', { minimumFractionDigits: n % 1 ? 2 : 0 })}`);
+const DESCONTO = INGLES ? { Premium: .1, Studio: .15, Full: .2 } : {};
+function pacotesPara(botao, p) {
+  const f = $('#levar'), l = $('#levar-lista'), total = $('#levar-total'), base = valorEm(botao.closest('.plano')?.querySelector('.plano-preco')?.textContent);
+  const itens = p.tipo !== 'plano' ? [] : [...document.querySelectorAll('.credito')].map((c) => ({ valor: c.querySelector('[data-valor]')?.dataset.valor, nota: c.querySelector('.credito-nota')?.textContent.trim() })).filter((x) => x.valor);
+  f.hidden = !itens.length; l.replaceChildren(); const escolhidos = () => [...l.querySelectorAll('input:checked')].map((i) => ({ valor: i.value, preco: +i.dataset.preco, nota: i.dataset.nota }));
+  const somar = () => { const e = escolhidos(), s = e.reduce((a, x) => a + x.preco, 0);
+    total.textContent = e.length ? tr(`Hoje: ${dinheiro(base + s)}.${p.forma === 'pix' ? '' : ` Nos outros meses, só o plano: ${dinheiro(base)}.`}`, `Today: ${dinheiro(base + s)}. After that, just the plan: ${dinheiro(base)} a month.`) : tr(`Hoje: ${dinheiro(base)}.`, `Today: ${dinheiro(base)}.`); };
+  for (const x of itens) {
+    const preco = Math.round(+x.valor * 100 * (1 - (DESCONTO[p.plano] || 0))) / 100, r = document.createElement('label'), i = document.createElement('input'), t = document.createElement('span'), b = document.createElement('b');
+    i.type = 'checkbox'; i.value = x.valor; i.dataset.preco = preco; i.dataset.nota = x.nota; i.onchange = somar; b.textContent = dinheiro(preco); t.textContent = x.nota; r.append(i, t, b); l.append(r);
+  }
+  if (itens.length) somar();
+  return escolhidos;
+}
 function perguntar(titulo, linhas, sim, comAceite) {
   const d = $('#aceite'), li = $('#aceite-li'), ok = $('#aceite-sim');
+  if (!comAceite) $('#levar').hidden = true;
   $('#aceite-titulo').textContent = titulo;
   $('#aceite-resumo').replaceChildren(...linhas.map((x) => { const e = document.createElement('li'); e.textContent = x; return e; }));
   $('#aceite-linha').hidden = !comAceite;
@@ -36,9 +54,11 @@ function resumoDaCompra(botao, { tipo, forma }) {
   return l;
 }
 async function comprar(botao, p) {
-  const linhas = resumoDaCompra(botao, p);
+  const linhas = resumoDaCompra(botao, p), escolhidos = pacotesPara(botao, p);
   if (!await perguntar(tr('Confira antes de pagar', 'Check before you pay'), linhas, tr('Aceitar e ir para o pagamento', 'Accept and go to payment'), true)) return;
-  irPara(botao, 'checkout', { ...p, aceite: { versao: TERMOS_VERSAO, resumo: linhas.join('\n') } });
+  const junto = escolhidos();
+  for (const x of junto) linhas.push(tr(`Levando junto: ${x.nota}, por ${dinheiro(x.preco)}, cobrado uma vez só. Não vence, mas só pode ser usado com um plano ativo.`, `Also buying: ${x.nota}, for ${dinheiro(x.preco)}, charged once. It never expires, but can only be used with an active plan.`));
+  irPara(botao, 'checkout', { ...p, ...(junto.length ? { levar: junto.map((x) => x.valor) } : {}), aceite: { versao: TERMOS_VERSAO, resumo: linhas.join('\n') } });
 }
 
 function avisar(texto) {
@@ -54,7 +74,7 @@ function mostrarConta(s) {
                                        : tr('Entre com a mesma conta que você usa no app.', 'Sign in with the same account you use in the app.');
   $('#entrar').hidden = !!email;
   $('#sair').hidden = !email;
-  $('#portal').hidden = !email;
+  $('#portal').hidden = !email; $('#minha-conta').hidden = !email;
   if (email) {
     let c = null;
     try { c = sessionStorage.getItem(CUPOM_PENDENTE); sessionStorage.removeItem(CUPOM_PENDENTE); } catch { /* sem storage */ }

@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=Instrument+Sans:wght@400..700&family=JetBrains+Mono:wght@400;600&family=Sora:wght@800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="estilo.css?v=7">
+<link rel="stylesheet" href="estilo.css?v=9">
 <script type="importmap">{ "imports": { "three": "./vendor/three.module.min.js" } }</script>
 </head>
 <body>
@@ -48,6 +48,7 @@
     <span aria-current="true" title="Português">PT</span>
     <a href="en/" hreflang="en" lang="en" data-lingua="en" aria-label="English version">EN</a>
   </div>
+  <a class="topo-conta" href="conta.html" aria-label="Minha conta"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="4"/><path d="M4.500 20c.8-4 3.800-6 7.500-6s6.700 2 7.500 6"/></svg><span>Minha conta</span></a>
   <a class="botao botao--tinta botao--p" href="#baixar">Baixar</a>
 </header>
 
@@ -331,7 +332,7 @@
         <p class="studio-miudo">Mac com chip M1 ou mais novo, macOS 13 ou mais novo · 2,1 GB. Na primeira vez, abra Ajustes do Sistema, Privacidade e Segurança, e clique em Abrir Mesmo Assim.</p>
       </div>
       <div class="studio-botoes">
-        <a class="botao botao--tinta botao--g" href="https://github.com/Eugeniofim/timeline-sfx-site/releases/download/studio-v0.27.0/Timeline-Studio-0.27.0.dmg">Baixar e testar grátis</a>
+        <a class="botao botao--tinta botao--g" href="https://github.com/Eugeniofim/timeline-sfx-site/releases/download/studio-v0.31.0/Timeline-Studio-0.31.0.dmg">Baixar e testar grátis</a>
         <a class="botao botao--fio botao--g" href="#valores">Ver o plano</a>
       </div>
     </div>
@@ -701,7 +702,7 @@
         </div>
         <p class="baixar-miudo" id="dmg-dados"></p>
         <ol class="baixar-passos" data-sistema="mac">
-          <li>Abra o arquivo e arraste o Timeline SFX para Aplicativos.</li>
+          <li>Abra o arquivo e arraste o Timeline Studio para Aplicativos. Ele já traz o Timeline SFX.</li>
           <li>Na primeira vez, o Mac avisa que não conseguiu verificar o app. Abra Ajustes do Sistema, Privacidade e Segurança, e clique em Abrir Mesmo Assim.</li>
           <li>Entre com esta mesma conta do Google dentro do app.</li>
         </ol>
@@ -721,6 +722,7 @@
 <footer class="rodape">
   <span>© 2026 TI ARTES E PROJETOS LTDA · CNPJ 17.927.729/0001-00<br>Travessa Oliveira Bello, 80, Centro, Curitiba, PR, CEP 80020-030</span>
   <nav class="rodape-links" aria-label="Rodapé">
+    <a href="conta.html">Minha conta</a>
     <a href="privacidade.html">Privacidade</a>
     <a href="termos.html">Termos</a>
     <a href="mailto:contato@eugeniofim.com">contato@eugeniofim.com</a>
@@ -749,7 +751,7 @@
 <script src="vendor/lenis.min.js"></script>
 <script src="vendor/supabase.js"></script>
 <script src="config.js"></script>
-<script type="module" src="app.js?v=3"></script>
+<script type="module" src="app.js?v=4"></script>
 <script src="vitrine.js?v=3" defer></script>
 <script src="biblio.js?v=1" defer></script>
 </body>

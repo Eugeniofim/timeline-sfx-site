@@ -10,8 +10,8 @@
       const W = 32, H = 18, c = Object.assign(document.createElement('canvas'), { width: W, height: H }), z = c.getContext('2d', { willReadFrequently: true }), fotos = [], lf = Math.min(214, Math.round(120 * v.videoWidth / v.videoHeight));
       const ver = (t, img = v) => { z.drawImage(img, 0, 0, W, H); const p = z.getImageData(0, 0, W, H).data, h = new Float32Array(48); for (let i = 0; i < p.length; i += 4) for (let k = 0; k < 3; k++) h[k * 16 + (p[i + k] >> 4)]++; return { t, p, h }; };
       const foto = (t, img = v) => { if (fotos.length && t - fotos.at(-1).t < Math.max(.25, D / 300)) return; const g = Object.assign(document.createElement('canvas'), { width: lf, height: 120 }); g.getContext('2d').drawImage(img, 0, 0, lf, 120); fotos.push({ t, g }); };
-      const ir = (t) => new Promise((ok) => { let foi = 0; const f = () => { if (!foi++) ok(); }; v.onseeked = f; setTimeout(f, 1500); v.currentTime = Math.min(D - .02, Math.max(0, t)); });
-      const olhar = async (t) => { await ir(t); return ver(t); };
+      const ir = (t) => new Promise((ok) => { let foi = 0; const f = (e) => { if (!foi++) ok(!!e); }; v.onseeked = f; setTimeout(f, 6000); v.currentTime = Math.min(D - .02, Math.max(0, t)); });
+      const olhar = async (t) => { const chegou = await ir(t); return chegou ? ver(t) : null; };      // aparelho lento: espera o quadro chegar de verdade; se não veio, não inventa
       const dif = (a, b) => { let s = 0, h = 0; for (let i = 0; i < a.p.length; i += 4) s += Math.abs(a.p[i] - b.p[i]) + Math.abs(a.p[i + 1] - b.p[i + 1]) + Math.abs(a.p[i + 2] - b.p[i + 2]); for (let i = 0; i < 48; i++) h += Math.abs(a.h[i] - b.h[i]); return .5 * s / (W * H * 765) * 2.2 + .5 * h / (W * H * 6); };
       const A = [ver(0)]; foto(0);
       if (v.requestVideoFrameCallback) await new Promise((ok) => {    // depressa: o navegador entrega os quadros em fila
@@ -24,12 +24,12 @@
         const prox = () => window.VideoFrame ? setTimeout(q, 8) : v.requestVideoFrameCallback(q); let visto = -1; prox(); v.playbackRate = pressa; v.play().catch(sair);
       });
       if (!vivo()) return null; v.pause(); v.playbackRate = 1;
-      const passo = D > 90 ? .4 : .25; for (let t = A.at(-1).t + passo; t < D - .05; t += passo) { if (!vivo()) return null; A.push(await olhar(t)); foto(t); avisar(t / D * .85); }      // o que faltou, um a um
+      const passo = D > 90 ? .4 : .25; for (let t = A.at(-1).t + passo; t < D - .05; t += passo) { if (!vivo()) return null; const x = await olhar(t); if (!x) continue; A.push(x); foto(t); avisar(t / D * .85); }      // o que faltou, um a um
       const d = A.slice(1).map((x, i) => dif(A[i], x)), med = [...d].sort((a, b) => a - b)[d.length >> 1], piso = Math.max(.09, med * 2.2), achados = [];
       const cand = d.map((x, i) => i).filter((i) => d[i] >= piso && Math.min(d[i - 1] ?? 0, d[i + 1] ?? 0) <= d[i] * .5).sort((x, y) => d[y] - d[x]), t0 = performance.now();      // chuvisco, câmera correndo: tudo muda o tempo todo, não é corte
-      for (let k = 0; k < cand.length; k++) {                         // os mais fortes primeiro; vídeo pesado para em 5 s e fica com o meio do intervalo (erro de até um quadro)
+      for (let k = 0; k < cand.length; k++) {                         // os mais fortes primeiro; vídeo pesado para em 25 s e fica com o meio do intervalo (erro de até um quadro)
         const i = cand[k]; let a = A[i], b = A[i + 1], f = d[i]; if (!vivo()) return null;
-        while (b.t - a.t > .03 && performance.now() - t0 < 5000) { const m = await olhar((a.t + b.t) / 2); if (dif(a, m) > dif(m, b)) b = m; else a = m; f = dif(a, b); }
+        while (b.t - a.t > .03 && performance.now() - t0 < 25000) { const m = await olhar((a.t + b.t) / 2); if (!m) break; if (dif(a, m) > dif(m, b)) b = m; else a = m; f = dif(a, b); }
         if (f > .07 && f > d[i] * .5) achados.push({ t: b.t - a.t > .045 ? (a.t + b.t) / 2 : b.t, f: Math.min(1, .45 + f * 2) }); avisar(.85 + k / cand.length * .15);
       }
       achados.sort((x, y) => x.t - y.t); for (let i = achados.length - 1; i >= 0; i--) if (achados[i].t < .3 || achados[i].t > D - .2 || (i && achados[i].t - achados[i - 1].t < .25 && achados[i].f <= achados[i - 1].f) || (achados[i + 1] && achados[i + 1].t - achados[i].t < .25)) achados.splice(i, 1);

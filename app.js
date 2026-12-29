@@ -160,6 +160,8 @@ const VOLTOU = 'tsfx-volta-baixar';
 const WINDOWS = Boolean(cfg.windows?.aberto && cfg.windows?.exe);      // 23/12: por enquanto só Mac (config.js, aberto: false)
 const SISTEMA = /Windows/i.test(navigator.userAgent) ? 'windows' : 'mac';
 let EMAIL = '';
+// 29/12: um programa só. Em português, o Mac baixa o Timeline Studio, que já traz o SFX; em inglês segue o Timeline SFX, até o Studio falar inglês
+const NO_MAC = cfg.studio && !/^en/i.test(document.documentElement.lang) ? { ...cfg.studio, nome: 'Timeline Studio' } : { ...cfg, nome: 'Timeline SFX' };
 // 29/12: no celular, o programa não instala e o login do Google não abre dentro do Instagram. Em vez dele, o link vai para o Mac da pessoa.
 let LINK_ANTES = Boolean(window.TLMedir?.celular);
 if (WINDOWS && SISTEMA === 'windows') $('.baixar-botoes').prepend($('#link-exe'));
@@ -171,7 +173,7 @@ function escolherSistema(sistema) {
   for (const ol of document.querySelectorAll('.baixar-passos[data-sistema]')) ol.hidden = ol.dataset.sistema !== sistema;
   const w = cfg.windows || {};
   const versao = tr('versão', 'version');
-  const qual = sistema === 'windows' ? `Windows · ${versao} ${w.versao} · ${w.tamanho}` : `Mac · ${versao} ${cfg.versao} · ${cfg.tamanho}`;
+  const qual = sistema === 'windows' ? `Windows · ${versao} ${w.versao} · ${w.tamanho}` : `${NO_MAC.nome} · Mac · ${versao} ${NO_MAC.versao} · ${NO_MAC.tamanho}`;
   // o instalador é do computador: no celular, avisa antes de gastar a internet da pessoa
   const noCelular = /iPhone|iPad|Android/i.test(navigator.userAgent);
   $('#dmg-dados').textContent = `${qual} · ${EMAIL}${noCelular ? tr(' · abra este site no seu computador para instalar', ' · open this site on your computer to install') : ''}`;
@@ -187,7 +189,7 @@ function mostrarConta(sessao) {
   if (!u) return;
   const nome = u.user_metadata?.full_name || u.user_metadata?.name || u.email;
   $('#quem').textContent = String(nome).split(/\s+/)[0];
-  $('#link-dmg').href = cfg.dmg;
+  $('#link-dmg').href = NO_MAC.dmg;
   $('#link-exe').href = cfg.windows?.exe || '#';
   $('#link-exe').hidden = !WINDOWS;
   EMAIL = u.email;

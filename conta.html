@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#EFE6D6">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230B0B0D'/%3E%3Crect x='7' y='14' width='5' height='11' rx='1.5' fill='%23F5C451'/%3E%3Crect x='13.5' y='7' width='5' height='18' rx='1.5' fill='%23F5C451'/%3E%3Crect x='20' y='11' width='5' height='14' rx='1.5' fill='%23F5C451'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=Instrument+Sans:wght@400..700&family=JetBrains+Mono:wght@400;600&family=Sora:wght@800&display=swap" rel="stylesheet">
+<script src="medir.js?v=1"></script>
+<link rel="stylesheet" href="estilo.css?v=9">
+<link rel="stylesheet" href="conta.css">
+<title>Minha conta · Timeline</title>
+<meta name="description" content="O seu plano, os seus créditos e tudo o que o Timeline faz.">
+<meta name="robots" content="noindex">
+</head>
+<body>
+<header class="topo">
+  <a class="marca" href="./" aria-label="Timeline, início"><span class="barras" aria-hidden="true"><i></i><i></i><i></i></span><span class="nome">Timeline</span></a>
+  <nav><a href="./">Início</a><a href="trilhas.html">Timeline Library</a><a href="assinar.html">Planos</a></nav>
+  <div class="lingua" role="group" aria-label="Idioma"><span aria-current="true" title="Português">PT</span><a href="en/account.html" hreflang="en" lang="en" data-lingua="en" aria-label="English version">EN</a></div>
+</header>
+<main class="mc" data-planos="assinar.html">
+  <p class="assinar-aviso" id="aviso" role="status" hidden></p>
+  <section class="mc-entrar" id="fora" hidden>
+    <h1>Entre na sua conta.</h1>
+    <p class="assinar-lead">É a mesma conta do programa. Aqui ficam o seu plano, os seus créditos e o instalador.</p>
+    <button class="botao botao--tinta botao--g" type="button" id="google"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5a5.5 5.5 0 0 1-2.4 3.6v3h3.9c2.2-2.1 3.5-5.1 3.5-8.8z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-2.9l-3.9-3c-1.1.7-2.5 1.2-4.1 1.2-3.1 0-5.8-2.1-6.7-5H1.2v3.1A12 12 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.3 14.3a7.2 7.2 0 0 1 0-4.6V6.6H1.2a12 12 0 0 0 0 10.8z"/><path fill="#EA4335" d="M12 4.8c1.8 0 3.3.6 4.6 1.8l3.4-3.4A11.9 11.9 0 0 0 1.2 6.6l4.1 3.1c.9-2.9 3.6-4.9 6.7-4.9z"/></svg>Entrar com o Google</button>
+    <form id="senha"><p>Ou com o e-mail e a senha que você usa no programa</p><label>E-mail<input type="email" name="email" autocomplete="username" required></label><label>Senha<input type="password" name="senha" autocomplete="current-password" required></label><button class="botao botao--fio" type="submit">Entrar</button><small>Esqueceu a senha? Troque dentro do programa, em Entrar.</small></form>
+  </section>
+  <section class="mc-dentro" id="dentro" hidden>
+    <h1 id="oi"></h1>
+    <div class="mc-topo">
+      <article class="mc-plano"><p class="mc-rot">O seu plano</p><h2 id="p-nome">…</h2><p id="p-ate"></p>
+        <div class="mc-cred" id="p-cred" hidden><p><b id="p-n"></b> créditos para usar</p><div class="mc-barra" aria-hidden="true"><i></i></div><p id="p-det"></p></div>
+        <div class="mc-acoes"><a class="botao botao--amarelo" href="assinar.html">Ver planos e créditos</a><button class="botao botao--vidro" type="button" id="portal" hidden>Trocar cartão ou cancelar</button></div></article>
+      <article class="mc-baixar"><h2>O Timeline no seu Mac</h2><p id="b-dados"></p><a class="botao botao--tinta" id="b-link" href="#">Baixar para Mac</a><small>Entre no programa com esta mesma conta.</small></article>
+    </div>
+    <p class="mc-quem"><span id="quem"></span> <button type="button" id="sair">Trocar de conta</button></p>
+  </section>
+  <section class="mc-lib">
+    <div class="mc-lib-txt"><p class="mc-rot">Timeline Library</p><h2>A música entra junto com a cena.</h2><p>Escolha uma trilha, ponha o seu vídeo e ela se ajusta aos cortes sozinha. Mexer é grátis. O vídeo não sai do seu aparelho.</p><div class="mc-acoes"><a class="botao botao--amarelo" href="open-your-track/">Pôr no meu vídeo</a><a class="botao botao--vidro" href="trilhas.html">Ouvir as trilhas</a></div></div>
+    <img class="mc-tela" src="midia/conta/sincronia.jpg" alt="Tela do Timeline: o vídeo em cima, as cenas cortadas e cada instrumento da trilha entrando no corte" width="1500" height="795" loading="lazy" decoding="async">
+    <div class="mc-capas" aria-hidden="true"><div><img src="midia/trilhas/capas/canoa-p.webp" alt="" width="160" height="160" loading="lazy" decoding="async"><img src="midia/trilhas/capas/pimenta-doce-p.webp" alt="" width="160" height="160" loading="lazy" decoding="async"><img src="midia/trilhas/capas/casa-de-campo-p.webp" alt="" width="160" height="160" loading="lazy" decoding="async"><img src="midia/trilhas/capas/folego-p.webp" alt="" width="160" height="160" loading="lazy" decoding="async"><img src="midia/trilhas/capas/terraco-p.webp" alt="" width="160" height="160" loading="lazy" decoding="async"><img src="midia/trilhas/capas/primeira-luz-p.webp" alt="" width="160" height="160" loading="lazy" decoding="async"><img src="midia/trilhas/capas/clarao-p.webp" alt="" width="160" height="160" loading="lazy" decoding="async"><img src="midia/trilhas/capas/sapato-novo-p.webp" alt="" width="160" height="160" loading="lazy" decoding="async"><img src="midia/trilhas/capas/vagalume-p.webp" alt="" width="160" height="160" loading="lazy" decoding="async"><img src="midia/trilhas/capas/horizonte-p.webp" alt="" width="160" height="160" loading="lazy" decoding="async"><img src="midia/trilhas/capas/feira-boa-p.webp" alt="" width="160" height="160" loading="lazy" decoding="async"><img src="midia/trilhas/capas/beira-de-estrada-p.webp" alt="" width="160" height="160" loading="lazy" decoding="async"><img src="midia/trilhas/capas/canoa-p.webp" alt="" width="160" height="160" loading="lazy" decoding="async"><img src="midia/trilhas/capas/pimenta-doce-p.webp" alt="" width="160" height="160" loading="lazy" decoding="async"><img src="midia/trilhas/capas/casa-de-campo-p.webp" alt="" width="160" height="160" loading="lazy" decoding="async"><img src="midia/trilhas/capas/folego-p.webp" alt="" width="160" height="160" loading="lazy" decoding="async"><img src="midia/trilhas/capas/terraco-p.webp" alt="" width="160" height="160" loading="lazy" decoding="async"><img src="midia/trilhas/capas/primeira-luz-p.webp" alt="" width="160" height="160" loading="lazy" decoding="async"><img src="midia/trilhas/capas/clarao-p.webp" alt="" width="160" height="160" loading="lazy" decoding="async"><img src="midia/trilhas/capas/sapato-novo-p.webp" alt="" width="160" height="160" loading="lazy" decoding="async"><img src="midia/trilhas/capas/vagalume-p.webp" alt="" width="160" height="160" loading="lazy" decoding="async"><img src="midia/trilhas/capas/horizonte-p.webp" alt="" width="160" height="160" loading="lazy" decoding="async"><img src="midia/trilhas/capas/feira-boa-p.webp" alt="" width="160" height="160" loading="lazy" decoding="async"><img src="midia/trilhas/capas/beira-de-estrada-p.webp" alt="" width="160" height="160" loading="lazy" decoding="async"></div></div>
+  </section>
+  <section class="mc-tem"><h2>O que o Timeline faz.</h2><p class="assinar-lead">Cada parte resolve uma coisa. O cadeado mostra o que o seu plano ainda não abre.</p>
+    <ul>
+      <li class="mc-card" data-modulo="sfx"><img src="midia/conta/sfx.webp" alt="" width="640" height="420" loading="lazy" decoding="async"><span class="mc-selo" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.8 7V5.2a3.2 3.2 0 0 1 6.4 0V7M4.200 7h7.600a1 1 0 0 1 1 1v4.200a1 1 0 0 1-1 1H4.200a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg><span></span></span><div><h3>Timeline SFX</h3><p><b>O som do vídeo.</b> O programa assiste ao filme, faz o mapa dos sons e põe cada um no quadro certo.</p></div></li>
+      <li class="mc-card" data-modulo="music"><img src="midia/conta/music.webp" alt="" width="640" height="420" loading="lazy" decoding="async"><span class="mc-selo" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.8 7V5.2a3.2 3.2 0 0 1 6.4 0V7M4.200 7h7.600a1 1 0 0 1 1 1v4.200a1 1 0 0 1-1 1H4.200a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg><span></span></span><div><h3>Timeline Studio Music</h3><p><b>A trilha do vídeo.</b> Conte o filme no chat e escolha. Cada instrumento fica no seu canal, para você mudar.</p></div></li>
+      <li class="mc-card" data-modulo="plugins"><img src="midia/conta/plugins.webp" alt="" width="640" height="420" loading="lazy" decoding="async"><span class="mc-selo" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.8 7V5.2a3.2 3.2 0 0 1 6.4 0V7M4.200 7h7.600a1 1 0 0 1 1 1v4.200a1 1 0 0 1-1 1H4.200a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg><span></span></span><div><h3>Timeline Plugins</h3><p><b>A sua voz e as suas mãos viram música.</b> Batuque e vira bateria. Cante e vira melodia ou coro. Separe uma música em canais.</p></div></li>
+    </ul></section>
+  <section class="mc-vid"><h2>Para começar bem.</h2>
+    <ul>
+      <li><a href="midia/videos/sfx-chat-floresta-pt.mp4"><img src="midia/videos/sfx-chat-floresta-pt.jpg" alt="" width="960" height="540" loading="lazy" decoding="async"><span class="video-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.500z"/></svg></span><b>Peça o som pelo chat</b></a></li>
+      <li><a href="midia/videos/library-pt.mp4"><img src="midia/videos/library-pt.jpg" alt="" width="960" height="540" loading="lazy" decoding="async"><span class="video-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.500z"/></svg></span><b>Uma trilha no seu vídeo</b></a></li>
+      <li><a href="midia/videos/groove-mesa-pt.mp4"><img src="midia/videos/groove-mesa-pt.jpg" alt="" width="960" height="540" loading="lazy" decoding="async"><span class="video-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.500z"/></svg></span><b>Batuque e vire bateria</b></a></li>
+    </ul></section>
+</main>
+<footer class="rodape"><span>Fale com a gente: <a href="mailto:contato@eugeniofim.com">contato@eugeniofim.com</a></span><nav class="rodape-links"><a href="privacidade.html">Privacidade</a><a href="termos.html">Termos</a></nav></footer>
+<script src="vendor/supabase.js"></script>
+<script src="config.js"></script>
+<script src="conta.js"></script>
+</body>
+</html>
