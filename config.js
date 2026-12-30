@@ -7,10 +7,10 @@ window.TSFX = {
   dmg: 'https://github.com/Eugeniofim/timeline-sfx-site/releases/download/v0.2.79/Timeline-SFX-0.2.79.dmg',
   // o Timeline Studio (só Mac). Fica sempre DEPOIS da versão do Timeline SFX: o app do SFX lê a primeira que achar
   studio: {
-    versao: '0.31.0',
+    versao: '0.31.8',
     tamanho: '2,1 GB',
-    dmg: 'https://github.com/Eugeniofim/timeline-sfx-site/releases/download/studio-v0.31.0/Timeline-Studio-0.31.0.dmg',
-    novidades: 'Compõe em volta de um músico gravado|Piano, baixo e percussão com mão de gente|Folk, stomp e rock mais modernos',
+    dmg: 'https://github.com/Eugeniofim/timeline-sfx-site/releases/download/studio-v0.31.8/Timeline-Studio-0.31.8.dmg',
+    novidades: 'Procura som para cada coisa que se mexe na cena|Confere os sons escolhidos e troca o que não combina|Menu novo para ir da música ao desenho de som',
   },
   // 11/11: a versão Windows (montada e conferida num Windows de verdade, no GitHub Actions)
   windows: {
