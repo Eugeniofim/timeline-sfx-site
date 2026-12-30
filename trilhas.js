@@ -36,7 +36,7 @@
   const inteiras = new Map(), barras = (p) => p.map((v, i) => `<rect x="${i * 5}" y="${(100 - v) / 2}" width="3" height="${v}" rx="1.5"/>`).join('');
   function versao(t, L, toca = true) {
     if (!inteiras.has(t)) inteiras.set(t, { mp3: t.dataset.mp3, dur: t.dataset.dur, onda: $('.trilha-onda g', t).innerHTML, partes: $('.partes', t).innerHTML });
-    const o = inteiras.get(t), v = L && window.VERSOES?.[t.id][L]; if (atual === t) som.pause();
+    const o = inteiras.get(t), v = L && window.VERSOES?.[t.id]?.[L]; if (atual === t) som.pause();
     t.dataset.versao = v ? L : ''; t.dataset.dur = v ? L : o.dur; t.dataset.mp3 = v ? o.mp3.replace('.mp3', `-${L}s.mp3`) : o.mp3; $('input', t).max = t.dataset.dur;
     $$('.trilha-onda g', t).forEach((g) => { g.innerHTML = v ? barras(v.pk) : o.onda; });
     if (v) { const p = $('.partes', t); p.textContent = ''; v.partes.forEach(([a, b, s]) => { const k = document.createElement('button'); k.type = 'button'; k.dataset.t = s; k.textContent = en ? b : a; p.append(k); }); } else $('.partes', t).innerHTML = o.partes;
@@ -63,7 +63,7 @@
     if (r.semNaLoja.length) d.push(en ? `We don't have a ${juntar(r.semNaLoja.map(com))} yet. ${r.ids.length ? 'These come closest.' : ''}` : `Ainda não temos uma ${juntar(r.semNaLoja.map(com))}. ${r.ids.length ? 'Estas chegam mais perto.' : ''}`);
     else if (r.modo === 'perto') d.push(r.faltou.length ? (en ? `None of them has all of that. Left out: ${r.faltou.join(', ')}.` : `Nenhuma tem tudo isso junto. Ficou de fora: ${r.faltou.join(', ')}.`) : en ? 'None of them has all of that. These come closest.' : 'Nenhuma tem tudo isso junto. Estas chegam mais perto.');
     else if (r.modo === 'nada') d.push(en ? 'Remove one of the choices to see more.' : 'Tire uma das escolhas para ver mais.');
-    if (r.dur) d.push(en ? `Every track also comes in ${r.dur === 60 ? '1 minute' : `${r.dur} seconds`}.` : `Toda trilha também vem em ${r.dur === 60 ? '1 minuto' : `${r.dur} segundos`}.`);
+    if (r.dur) d.push(en ? (r.ids.some((id) => window.VERSOES?.[id]) ? `Also available in ${r.dur === 60 ? '1 minute' : `${r.dur} seconds`}.` : 'This one only comes in full.') : r.ids.some((id) => window.VERSOES?.[id]) ? `Também em ${r.dur === 60 ? '1 minuto' : `${r.dur} segundos`}.` : 'Esta só tem a versão inteira.');
     const n = r.fora.slice(0, 3).join(', '), so = !r.quer.length && !r.nao.length && !r.bpm;
     if (n) d.push((en ? `I don't know "${n}".` : `Não conheço "${n}".`) + (so ? (en ? ' Try a style, a mood or an instrument.' : ' Tente um estilo, um clima ou um instrumento.') : ''));
     return d.join(' ').replace(/  +/g, ' ').trim();
@@ -78,7 +78,7 @@
   }
   function achar(calado) {
     const q = campo.value.trim(), M = marcados(), passa = (f, fora) => (!pack || pack.ids.includes(f.id)) && M.every((e) => e === fora || serve(f, e.dataset.g, e.value));
-    const r = procura(q, (f) => passa(f)), ficam = r.ids.map((id) => document.getElementById(id));
+    const r = procura(q, (f) => passa(f)), temDur = (id) => !!window.VERSOES?.[id]?.[r.dur]; if (r.dur && r.ids.some(temDur)) r.ids = r.ids.filter(temDur); const ficam = r.ids.map((id) => document.getElementById(id));   // pediu 30 s: sai a música que só tem a inteira
     const alvo = new Set([...r.quer.flatMap((x) => x.k), ...M.map((e) => `${e.dataset.g}:${e.value}`)]);
     todas.forEach((t) => { t.hidden = !ficam.includes(t); $$('.partes button', t).forEach((b) => b.classList.toggle('achada', r.quer.some((x) => limpo(b.textContent).split(' ').includes(limpo(x.p))))); $$('.trilha-dados span[data-m]', t).forEach((s) => s.classList.toggle('bate', s.dataset.m.split(' ').some((m) => alvo.has(m)))); });
     [...ficam, ...todas.filter((t) => !ficam.includes(t))].forEach((t) => lista.append(t));
@@ -126,7 +126,7 @@
   })();
   // o chat usa a mesma busca e o mesmo tocador
   window.Library = { ler, limpo, achar: (q) => { pack = null; campo.value = q; escolhas.forEach((e) => { e.value = ''; }); frase(); if (!q) todasNaOrdem.forEach((t) => lista.append(t)); return achar(); },
-    dados: (id) => { const t = document.getElementById(id); return { id, nome: nome(t), texto: $('.trilha-nome p', t).textContent, preco: t.dataset.preco, marcas: ficha(id).marcas, n: ficha(id).n, bpm: +t.dataset.bpm }; }, todas: todasNaOrdem.map((t) => t.id),
+    dados: (id) => { const t = document.getElementById(id); return { id, nome: nome(t), texto: $('.trilha-nome p', t).textContent, preco: t.dataset.preco, marcas: ficha(id).marcas, n: ficha(id).n, bpm: +t.dataset.bpm }; }, todas: todasNaOrdem.map((t) => t.id), curta: (id) => !!window.VERSOES?.[id],
     tocar: (id, L) => { const t = document.getElementById(id); if (L != null && String(L || '') !== (t.dataset.versao || '')) return versao(t, L); if (atual === t && !som.paused) return som.pause(); escolher(t); tocar(); }, som, tocando: () => (atual && !som.paused ? atual.id : null) };
   document.dispatchEvent(new Event('library'));
   // ---- a assinatura: a chave fica neste aparelho; quem confere se está valendo é o servidor

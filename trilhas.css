@@ -179,3 +179,4 @@ html:has(.biblioteca) { scroll-behavior: smooth; background: #0b0a0d; }
 .trilha-dados .bate { color: var(--tinta); font-weight: 600; }
 @media (max-width: 700px) { .trilha-dados span:nth-child(4) { display: inline; } .trilha-dados span:nth-child(5) { display: none; } .entendi p { font-size: 16px; } }
 .abre-busca { position: relative; z-index: 3; } .dica { position: absolute; left: 0; right: 0; top: calc(100% + 10px); margin: 0; padding: 14px 24px; border-radius: 26px; background: var(--alto); color: var(--tinta); font: 500 16px/1.4 var(--corpo); text-align: center; text-wrap: balance; box-shadow: 0 16px 40px #0007; } .dica[hidden] { display: none; }
+.so-inteira { margin: 0; font-size: 15px; line-height: 1.35; color: var(--tinta-2); }
