@@ -1,0 +1,69 @@
+/* Testar agora (30/12/2026): as cores e as letras do timelinesfx.com */
+:root { --creme: #EFE6D6; --papel: #F7F1E6; --linha: #D9CCB4; --tinta: #0F0E0C; --tinta-2: #5A5345; --palco: #0B0B0D; --marfim: #F4F4F6; --marfim-2: rgba(244, 244, 246, .7); --amarelo: #F5C451;
+  --margem: 40px; --titulo: 'Archivo', 'Helvetica Neue', Arial, sans-serif; --texto: 'Instrument Sans', 'Helvetica Neue', Arial, sans-serif; --mono: 'JetBrains Mono', ui-monospace, Menlo, monospace; --logo: 'Sora', 'Helvetica Neue', Arial, sans-serif; }
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--creme); color: var(--tinta); font: 400 18px/1.5 var(--texto); -webkit-font-smoothing: antialiased; }
+:focus-visible { outline: 3px solid var(--amarelo); outline-offset: 3px; box-shadow: 0 0 0 3px var(--tinta); }
+a { color: inherit; } button, input { font: inherit; color: inherit; }
+.topo { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 18px var(--margem); }
+.marca { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; text-decoration: none; }
+.barras { display: inline-flex; align-items: flex-end; gap: 3.4px; height: 24px; } .barras i { width: 5.8px; border-radius: 1.7px; background: var(--tinta); height: 62%; } .barras i:nth-child(2) { height: 100%; } .barras i:nth-child(3) { height: 78%; }
+.nome { font: 800 22px/1 var(--logo); letter-spacing: -.035em; white-space: nowrap; }
+.quem { display: flex; align-items: center; gap: 14px; min-width: 0; font-size: 15px; color: var(--tinta-2); } #email { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sair { min-height: 44px; border: 0; background: none; padding: 0; cursor: pointer; font-weight: 600; color: var(--tinta); text-decoration: underline; text-underline-offset: 4px; }
+main { max-width: 1240px; margin: 0 auto; padding: 20px var(--margem) 96px; }
+h1, h2 { margin: 0; font-family: var(--titulo); font-weight: 800; font-stretch: 125%; font-variation-settings: 'wdth' 125; line-height: 1; letter-spacing: -.035em; text-wrap: balance; }
+h1 { font-size: clamp(2.1rem, 5.6vw, 4.9rem); } h2 { font-size: clamp(1.9rem, 4.4vw, 3.6rem); }
+.sub { margin: 14px 0 22px; font-size: 20px; line-height: 1.4; max-width: 46ch; }
+.botao { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 26px; border-radius: 999px; border: 1.5px solid transparent; font: 600 16px/1 var(--texto); text-decoration: none; cursor: pointer; transition: background-color .2s, color .2s; }
+.botao:active { transform: scale(.98); } .botao--tinta { background: var(--tinta); color: var(--creme); } .botao--fio { background: none; border-color: var(--tinta); color: var(--tinta); }
+.botao--g { min-height: 60px; padding: 0 34px; font-size: 18px; }
+.nota, .credito { color: var(--tinta-2); font-size: 16px; margin: 16px 0 0; } .credito { font-size: 14px; max-width: 80ch; }
+
+/* o vídeo com as pistas */
+.toca { background: var(--palco); color: var(--marfim); border-radius: 28px; overflow: hidden; }
+.tela { position: relative; display: grid; place-items: center; background: #000; }
+.tela video { display: block; width: 100%; max-height: min(46vh, 560px); object-fit: contain; }
+.play { position: absolute; inset: 0; margin: auto; width: 100%; height: 100%; border: 0; background: none; cursor: pointer; display: grid; place-items: center; }
+.play span { display: grid; place-items: center; width: 104px; height: 104px; border-radius: 50%; background: var(--amarelo); transition: transform .25s cubic-bezier(.2, .7, .2, 1), opacity .25s; }
+.play svg { width: 40px; height: 40px; fill: var(--tinta); margin-left: 6px; } .tocando .play span { opacity: 0; transform: scale(.85); }
+.play:focus-visible { outline-offset: -6px; box-shadow: none; }
+.regua { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 20px 6px; }
+.mudo { display: inline-flex; padding: 4px; border-radius: 999px; background: rgba(244, 244, 246, .12); }
+.mudo button { min-height: 44px; padding: 0 20px; border: 0; border-radius: 999px; background: none; color: var(--marfim); font-weight: 600; font-size: 16px; cursor: pointer; } .mudo button[aria-pressed=true] { background: var(--marfim); color: var(--tinta); }
+.agora { font: 400 15px/1.3 var(--mono); color: var(--marfim-2); text-align: right; min-height: 1.3em; }
+.pistas { position: relative; padding: 6px 20px 20px; }
+.pista { display: grid; grid-template-columns: 200px minmax(0, 1fr); align-items: center; gap: 16px; }
+.liga { position: relative; z-index: 1; background: var(--palco); display: flex; align-items: center; gap: 12px; min-height: 52px; border: 0; padding: 0; color: var(--marfim); font-weight: 600; font-size: 16px; line-height: 1.2; text-align: left; cursor: pointer; }
+.liga i { flex: none; position: relative; width: 40px; height: 24px; border-radius: 12px; background: rgba(244, 244, 246, .22); transition: background-color .2s; } .liga i::after { content: ''; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: var(--marfim); transition: transform .2s; }
+.liga[aria-pressed=true] i { background: var(--amarelo); } .liga[aria-pressed=true] i::after { transform: translateX(16px); background: var(--tinta); }
+.onda { position: relative; height: 44px; cursor: pointer; touch-action: pan-y; } .onda canvas { width: 100%; height: 100%; display: block; transition: opacity .2s; } .pista.fora .onda canvas { opacity: .22; }
+.agulha { position: absolute; top: 0; bottom: 14px; width: 2px; background: var(--marfim); pointer-events: none; left: 236px; }
+
+/* o vídeo da pessoa */
+.seu { margin-top: 88px; } .caixa { margin-top: 26px; }
+.soltar { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; min-height: 280px; padding: 32px; border: 2px dashed var(--tinta); border-radius: 28px; background: var(--papel); cursor: pointer; text-align: center; transition: background-color .2s; }
+.soltar.sobre, .soltar:hover { background: #fff; } .soltar input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; } .soltar:focus-within { outline: 3px solid var(--tinta); outline-offset: 4px; }
+.soltar strong { display: grid; place-items: center; min-height: 64px; padding: 0 38px; border-radius: 999px; background: var(--tinta); color: var(--creme); font-size: 19px; } @media (hover: none) { .so-mouse { display: none; } }
+#previa { display: block; width: 100%; max-height: min(56vh, 560px); background: #000; border-radius: 28px; }
+#escolha { margin-top: 20px; } #escolha label { font-weight: 600; } #escolha output { font: 400 16px var(--mono); color: var(--tinta-2); } #escolha input { display: block; width: 100%; height: 44px; margin: 4px 0; accent-color: var(--tinta); cursor: pointer; }
+.acoes { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+.etapa { margin: 0; font: 700 clamp(1.4rem, 3vw, 2.1rem)/1.15 var(--titulo); letter-spacing: -.02em; max-width: 30ch; } .barra { height: 12px; margin-top: 24px; border-radius: 6px; background: var(--linha); overflow: hidden; } .barra i { display: block; height: 100%; width: 100%; transform-origin: 0 50%; transform: scaleX(0); background: var(--tinta); border-radius: 6px; transition: transform .6s cubic-bezier(.2, .7, .2, 1); }
+[data-tela=andando], [data-tela=erro], [data-tela=fechado] { padding: 44px; border-radius: 28px; background: var(--papel); }
+@media (max-width: 700px) {
+  :root { --margem: 18px; } main { padding-top: 8px; } .sub { font-size: 18px; margin: 14px 0 20px; } .toca { border-radius: 20px; } .regua { padding: 12px 14px 2px; } .pistas { padding: 2px 14px 16px; }
+  .tela video { max-height: 52vh; } .pista { grid-template-columns: 1fr; gap: 0; } .liga { min-height: 44px; } .onda { height: 32px; margin-bottom: 8px; } .agulha { left: 14px; } .play span { width: 84px; height: 84px; } .play svg { width: 32px; height: 32px; }
+  .mudo button { padding: 0 14px; font-size: 15px; } .agora { font-size: 13px; } .seu { margin-top: 64px; } .soltar { min-height: 200px; border-radius: 20px; } .acoes .botao { width: 100%; } [data-tela=andando], [data-tela=erro], [data-tela=fechado] { padding: 28px 22px; border-radius: 20px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* a música */
+.musicas { margin-top: 36px; } .musicas h3 { margin: 0; font: 700 clamp(1.4rem, 3vw, 2.1rem)/1.1 var(--titulo); letter-spacing: -.02em; } .musicas p { margin: 8px 0 18px; color: var(--tinta-2); }
+.capas { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; } .capas[aria-busy] { opacity: .6; pointer-events: none; }
+.capas button { display: flex; flex-direction: column; gap: 10px; min-width: 0; padding: 0; border: 0; border-radius: 16px; background: none; font-weight: 600; font-size: 16px; text-align: left; cursor: pointer; } .capas img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 16px; transition: transform .25s cubic-bezier(.2, .7, .2, 1); } .capas button:hover img { transform: scale(1.02); }
+.capas .todas { aspect-ratio: 1; align-items: center; justify-content: center; background: var(--tinta); color: var(--creme); }
+@media (max-width: 700px) { .capas { display: flex; overflow-x: auto; margin: 0 calc(-1 * var(--margem)); padding: 0 var(--margem) 8px; scroll-snap-type: x proximity; } .capas button { flex: 0 0 42vw; scroll-snap-align: center; } }
+
+/* quem já chega com o vídeo na mão vê o dele primeiro; o exemplo desce */
+main { display: flex; flex-direction: column; } main > section { min-width: 0; } .tenho .seu { order: -1; margin: 0 0 88px; }
