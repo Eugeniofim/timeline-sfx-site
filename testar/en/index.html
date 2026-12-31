@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script src="../../lingua.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Try it now | Timeline SFX</title>
+<meta name="description" content="Hear a silent video get its sound, turn each layer on and off, and add music to the same video, right in your browser.">
+<meta name="timeline-api" content="desligado">
+<meta name="theme-color" content="#EFE6D6">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=Instrument+Sans:wght@400..700&family=JetBrains+Mono:wght@400;600&family=Sora:wght@800&display=swap" rel="stylesheet">
+<link rel="canonical" href="https://www.timelinesfx.com/testar/en/">
+<link rel="alternate" hreflang="pt-BR" href="https://www.timelinesfx.com/testar/">
+<link rel="alternate" hreflang="en" href="https://www.timelinesfx.com/testar/en/">
+<link rel="alternate" hreflang="x-default" href="https://www.timelinesfx.com/testar/">
+<link rel="stylesheet" href="../testar.css?v=2">
+</head>
+<body>
+<header class="topo">
+  <a class="marca" href="../../en/" aria-label="Timeline SFX, home"><span class="barras" aria-hidden="true"><i></i><i></i><i></i></span><span class="nome">Timeline SFX</span></a>
+  <div class="lado"><span class="quem" id="quem" hidden><span id="email"></span><button type="button" class="sair" id="sair">Sign out</button></span>
+  <div class="lingua" role="group" aria-label="Language"><a href="../" hreflang="pt-BR" lang="pt-BR" data-lingua="pt" aria-label="Versão em português">PT</a><span aria-current="true" title="English">EN</span></div></div>
+</header>
+<main>
+  <section aria-labelledby="t1">
+    <h1 id="t1">This video had no sound.</h1>
+    <p class="sub">Press play. Then turn each sound off and hear what goes missing.</p>
+    <div class="toca" id="exemplo"></div>
+    <div class="musicas"><h3>Want music too?</h3><p>Pick a track. It opens with this video, and one tap fits the music to the cuts.</p><div class="capas" data-video="exemplo"></div></div>
+    <p class="credito">Sound credit: “Marble, Rolling on Wood, A.wav” by InspectorJ (<a href="https://freesound.org/people/InspectorJ/sounds/429104/" rel="noopener">Freesound</a>), CC BY 4.0 license.</p>
+  </section>
+
+  <section class="seu" id="seu" aria-labelledby="t2">
+    <h2 id="t2">Now your video</h2>
+    <div class="caixa" id="caixa" aria-live="polite">
+      <div data-tela="soltar">
+        <label class="soltar" id="soltar">
+          <input type="file" id="arquivo" accept="video/mp4,video/quicktime,.mp4,.mov,.m4v">
+          <strong>Choose a video</strong>
+          <span class="so-mouse">or drop the file here</span>
+        </label>
+        <p class="nota">Free: 15 seconds of your video. Nothing to download, no card.</p>
+      </div>
+      <div data-tela="trecho" hidden>
+        <video id="previa" playsinline muted preload="auto"></video>
+        <div id="escolha">
+          <label for="inicio">Which 15 seconds?</label>
+          <input type="range" id="inicio" min="0" max="0" step="0.1" value="0">
+          <output id="faixa" for="inicio"></output>
+        </div>
+        <div class="acoes"><button type="button" class="botao botao--tinta botao--g" id="fazer">Add sound</button><button type="button" class="botao botao--fio botao--g" id="outro">Change video</button></div>
+        <p class="nota" id="nota-entrar"></p>
+      </div>
+      <div data-tela="andando" hidden>
+        <p class="etapa" id="etapa">Uploading your video</p>
+        <div class="barra" role="progressbar" aria-labelledby="etapa" aria-valuemin="0" aria-valuemax="100" id="barra"><i></i></div>
+        <p class="nota" id="nota-andando">Keep this page open or come back later: the sound keeps being made.</p>
+      </div>
+      <div data-tela="pronto" hidden>
+        <div class="toca" id="resultado"></div>
+        <div class="acoes"><a class="botao botao--tinta botao--g" id="baixar" download>Download the video</a><a class="botao botao--fio botao--g" href="../../en/#valores">See the plans</a></div>
+        <p class="nota">The test comes with the Timeline mark. With a plan, you get the whole video and each sound on its own track.</p>
+        <div class="musicas"><h3>Now the music</h3><p>Pick a track. Your video goes along, with the effects already in.</p><div class="capas" data-video="resultado"></div></div>
+      </div>
+      <div data-tela="erro" hidden>
+        <p class="etapa" id="erro"></p>
+        <div class="acoes"><button type="button" class="botao botao--tinta botao--g" id="de-novo">Try again</button><a class="botao botao--tinta botao--g" id="planos" href="../../en/#valores">See the plans</a></div>
+      </div>
+      <div data-tela="fechado" hidden>
+        <p class="etapa">Sound effects for your own video are made in the Mac app. You can already add music here.</p>
+        <div class="acoes"><a class="botao botao--tinta botao--g" href="../../en/#baixar">Download for Mac</a><a class="botao botao--fio botao--g" href="../../open-your-track/en/">Add music to my video</a></div>
+        <p class="nota">The test in the app is free: 15 seconds of your video, no card.</p>
+      </div>
+    </div>
+  </section>
+</main>
+<script src="../../config.js"></script>
+<script src="../../medir.js"></script>
+<script src="../ponte.js?v=2"></script>
+<script src="../testar.js?v=2"></script>
+</body>
+</html>

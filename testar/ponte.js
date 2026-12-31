@@ -5,7 +5,7 @@
   const en = document.documentElement.lang.startsWith('en'), T = en
     ? { efeitos: 'Add sound effects to this video', ouvir: 'Sound effects on', calar: 'Sound effects off', faixa: 'The video is here. Pick a track and tap “Open Your Track”.', tirar: 'Remove the video', volta: 'Back to the effects' }
     : { efeitos: 'Pôr efeitos neste vídeo', ouvir: 'Efeitos ligados', calar: 'Efeitos desligados', faixa: 'O vídeo está aqui. Escolha a música e toque em “Open Your Track”.', tirar: 'Tirar o vídeo', volta: 'Voltar aos efeitos' };
-  const SFX = new URL('.', document.currentScript.src).href, VALE = 12 * 3600e3;
+  const SFX = new URL(en ? 'en/' : '.', document.currentScript.src).href, VALE = 12 * 3600e3;
   const banco = (modo, fn) => new Promise((ok, ruim) => { const a = indexedDB.open('timeline-video', 1); a.onupgradeneeded = () => a.result.createObjectStore('v'); a.onerror = () => ruim(a.error); a.onsuccess = () => { const t = a.result.transaction('v', modo), r = fn(t.objectStore('v')); t.oncomplete = () => { a.result.close(); ok(r && r.result); }; t.onerror = t.onabort = () => ruim(t.error); }; });
   const guardar = (arq, mais = {}) => banco('readwrite', (s) => s.put({ arq, nome: arq.name || 'video.mp4', quando: Date.now(), ...mais }, 'v'));
   const largar = () => banco('readwrite', (s) => s.delete('v')).catch(() => {});

@@ -2,6 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
+<script src="../lingua.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Testar agora | Timeline SFX</title>
 <meta name="description" content="Ouça um vídeo mudo ganhar som, ligue e desligue cada camada e ponha uma música no mesmo vídeo, direto no navegador.">
@@ -11,12 +12,16 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=Instrument+Sans:wght@400..700&family=JetBrains+Mono:wght@400;600&family=Sora:wght@800&display=swap" rel="stylesheet">
 <link rel="canonical" href="https://www.timelinesfx.com/testar/">
-<link rel="stylesheet" href="testar.css?v=1">
+<link rel="alternate" hreflang="pt-BR" href="https://www.timelinesfx.com/testar/">
+<link rel="alternate" hreflang="en" href="https://www.timelinesfx.com/testar/en/">
+<link rel="alternate" hreflang="x-default" href="https://www.timelinesfx.com/testar/">
+<link rel="stylesheet" href="testar.css?v=2">
 </head>
 <body>
 <header class="topo">
   <a class="marca" href="../" aria-label="Timeline SFX, início"><span class="barras" aria-hidden="true"><i></i><i></i><i></i></span><span class="nome">Timeline SFX</span></a>
-  <span class="quem" id="quem" hidden><span id="email"></span><button type="button" class="sair" id="sair">Sair</button></span>
+  <div class="lado"><span class="quem" id="quem" hidden><span id="email"></span><button type="button" class="sair" id="sair">Sair</button></span>
+  <div class="lingua" role="group" aria-label="Idioma"><span aria-current="true" title="Português">PT</span><a href="en/" hreflang="en" lang="en" data-lingua="en" aria-label="English version">EN</a></div></div>
 </header>
 <main>
   <section aria-labelledby="t1">
@@ -73,7 +78,7 @@
 </main>
 <script src="../config.js"></script>
 <script src="../medir.js"></script>
-<script src="ponte.js?v=1"></script>
-<script src="testar.js?v=1"></script>
+<script src="ponte.js?v=2"></script>
+<script src="testar.js?v=2"></script>
 </body>
 </html>
