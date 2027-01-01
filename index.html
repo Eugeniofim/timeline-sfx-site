@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script src="medir.js?v=1"></script>
 <script src="lingua.js"></script>
-<title>Timeline SFX · Desenho de som com IA para Mac</title>
-<meta name="description" content="O Timeline SFX assiste o seu vídeo plano a plano, mapeia tudo o que precisa soar e monta o desenho de som em camadas, pronto para o Logic, o Pro Tools, o Premiere e o Resolve.">
-<meta property="og:title" content="Timeline · Som e música para o seu vídeo">
-<meta property="og:description" content="Timeline SFX faz os efeitos. Timeline Chat Music faz a música numa conversa. Na Timeline Library, a música já está pronta.">
+<title>Timeline SFX · Desenho de som para o seu vídeo</title>
+<meta name="description" content="Desenho de som para vídeo no Mac. O Timeline SFX analisa cada cena, escolhe os sons em um banco próprio e entrega em trilhas abertas: AAF, XML e WAV. Teste grátis, sem cartão.">
+<meta property="og:title" content="Timeline SFX · O desenho de som do seu vídeo, cena por cena">
+<meta property="og:description" content="Ele analisa cada cena, escolhe os sons e entrega em trilhas abertas, pronto para mixar.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:locale:alternate" content="en_US">
@@ -26,6 +26,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=Instrument+Sans:wght@400..700&family=JetBrains+Mono:wght@400;600&family=Sora:wght@800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="estilo.css?v=9">
+<link rel="stylesheet" href="venda.css?v=1">
 <script type="importmap">{ "imports": { "three": "./vendor/three.module.min.js" } }</script>
 </head>
 <body>
@@ -38,36 +39,36 @@
   </a>
   <nav aria-label="Principal">
     <a href="#como">Como funciona</a>
-    <a href="trilhas.html">Timeline Library</a>
-    <a href="#chat-music">Chat Music</a>
-    <a href="#studio">Timeline Studio</a>
-    <a href="#videos">Vídeos</a>
+    <a href="#leva">O que você leva</a>
     <a href="#valores">Planos</a>
+    <a href="#library">Timeline Library</a>
+    <a href="#studio">Chat Studio</a>
   </nav>
   <div class="lingua" role="group" aria-label="Idioma">
     <span aria-current="true" title="Português">PT</span>
     <a href="en/" hreflang="en" lang="en" data-lingua="en" aria-label="English version">EN</a>
   </div>
   <a class="topo-conta" href="conta.html" aria-label="Minha conta"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="4"/><path d="M4.500 20c.8-4 3.800-6 7.500-6s6.700 2 7.500 6"/></svg><span>Minha conta</span></a>
-  <a class="botao botao--tinta botao--p" href="#baixar">Baixar</a>
+  <a class="botao botao--tinta botao--p" href="#baixar"><span class="so-largo">Testar grátis</span><span class="so-fino">Testar</span></a>
 </header>
 
 <main id="conteudo">
   <section class="heroi" id="inicio">
-    <a class="heroi-novo" href="#library"><b>Novo</b><span>Timeline Library: trilhas prontas para o seu vídeo</span></a>
-    <h1>O som do seu vídeo,<br>feito <mark>numa conversa.</mark></h1>
+    <h1>O desenho de som do seu vídeo, <mark>cena por cena.</mark></h1>
     <div class="heroi-pe">
-      <p>O Timeline SFX assiste o seu vídeo, entende o que acontece e põe cada som no momento certo. Quer mudar? É só pedir no chat.</p>
-      <div class="heroi-acoes">
-        <a class="botao botao--tinta" href="testar/">Testar agora</a>
-        <a class="botao botao--fio" href="#baixar">Baixar para Mac</a>
-        <button class="botao botao--fio" type="button" data-ligar-som>Ouvir a demonstração</button>
+      <p>O Timeline SFX analisa cada cena, escolhe os sons em um banco próprio e põe cada um no quadro certo. Você recebe tudo em trilhas abertas, pronto para mixar.</p>
+      <div class="heroi-venda">
+        <div class="heroi-acoes">
+          <a class="botao botao--tinta" href="#baixar">Testar grátis no meu vídeo</a>
+          <button class="botao botao--fio" type="button" data-ligar-som>Ouvir o resultado</button>
+        </div>
+        <p class="heroi-miudo">15 segundos do seu vídeo, sem cartão.<br><a href="#valores">Planos a partir de R$ 82 por mês</a></p>
       </div>
     </div>
 
     <div class="video-cena">
       <div class="video-palco" id="palco-video">
-        <video id="demo" autoplay muted loop playsinline preload="metadata" poster="midia/poster-gls.jpg" aria-label="Demonstração: o comercial da GLS com o som feito pelo Timeline SFX e a timeline do projeto correndo embaixo">
+        <video id="demo" autoplay muted loop playsinline preload="metadata" poster="midia/poster-gls.jpg" aria-label="Demonstração: o comercial da GLS com o desenho de som feito pelo Timeline SFX e a timeline do projeto correndo embaixo">
           <source src="midia/demo.mp4" type="video/mp4">
         </video>
         <div class="video-controles">
@@ -78,12 +79,12 @@
           <button class="botao botao--vidro" type="button" aria-label="Ver o vídeo completo do Timeline SFX, 1 minuto e 6 segundos" data-video="midia/videos/sfx-completo-pt.mp4" data-capa="midia/videos/sfx-completo-pt.jpg" data-nome="Timeline SFX, completo">Ver o vídeo · 1:06</button>
         </div>
       </div>
-      <p class="legenda">Comercial “That Parcel On Your Mind”, da GLS. Chegou sem áudio; todo o som é do Timeline SFX, sem música.</p>
+      <p class="legenda">Comercial “That Parcel On Your Mind”, da GLS. Chegou sem áudio. Todo o desenho de som é do Timeline SFX, sem música.</p>
     </div>
   </section>
 
   <section class="manifesto">
-    <p class="manifesto-texto" id="manifesto">Não é um gerador de som solto. O Timeline SFX assiste o filme, escreve o mapa de tudo o que acontece e desenha o som inteiro, cada coisa no quadro certo.</p>
+    <p class="manifesto-texto" id="manifesto">Achar cada passo, cada porta e cada tecido, um por um, dá trabalho. O Timeline SFX faz essa busca e entrega o desenho de som montado. A palavra final é sua.</p>
     <ul class="sons" aria-label="Alguns dos sons do comercial">
       <li>Passos na madeira</li><li>Salto alto</li><li>Jaqueta de couro</li><li>Talheres na mesa</li>
       <li>Garçom ao fundo</li><li>Pombos levantando voo</li><li>Campainha da bike</li><li>Rodinhas da caixa</li>
@@ -100,14 +101,14 @@
         <ol class="passos" id="passos">
           <li class="passo">
             <span class="passo-n">01</span>
-            <h2>Assiste.</h2>
-            <p>A IA lê o filme inteiro, plano a plano: quem aparece, onde pisa, o que toca.</p>
+            <h2>Analisa.</h2>
+            <p>A IA vê o filme inteiro, cena por cena: quem aparece, onde pisa, o que encosta em quê.</p>
             <span class="passo-dado">19 planos · 30 segundos</span>
           </li>
           <li class="passo">
             <span class="passo-n">02</span>
             <h2>Mapeia.</h2>
-            <p>Cada ação vira uma linha do mapa, com o quadro exato em que ela acontece.</p>
+            <p>Cada ação vira uma linha do mapa, com o quadro em que ela acontece. Você lê, corrige e aprova.</p>
             <span class="passo-dado">759 linhas no mapa</span>
           </li>
           <li class="passo">
@@ -119,7 +120,7 @@
           <li class="passo">
             <span class="passo-n">04</span>
             <h2>Exporta.</h2>
-            <p>Leve para o Logic, o Pro Tools, o Premiere ou o Resolve e mixe do seu jeito.</p>
+            <p>Leve para o Logic, o Pro Tools, o Premiere ou o Resolve e finalize do seu jeito.</p>
             <span class="passo-dado">AAF · XML · WAV por trilha</span>
           </li>
         </ol>
@@ -128,290 +129,89 @@
     </div>
   </section>
 
-  <section class="aberto" id="aberto">
+  <section class="leva" id="leva" aria-labelledby="leva-t">
     <div class="aberto-topo">
-      <h2>Aberto.<br>Você liga as suas contas.</h2>
-      <p>A IA que assiste o filme já vem com o Timeline SFX, sem chave nenhuma. Os sons são seus: cada um usa a própria biblioteca e as próprias contas de som, direto do seu computador.</p>
+      <h2 id="leva-t">O que você leva na assinatura.</h2>
+      <p>Um desenhista de som dentro do seu Mac, com banco de sons, análise de cena e exportação para o programa em que você já finaliza.</p>
     </div>
-    <div class="aberto-grade">
-      <article class="card card--biblioteca">
-        <span class="etiqueta">Suas pastas</span>
-        <h3>Quanto maior a sua biblioteca, <mark>melhor sai o som.</mark></h3>
-        <p>O Timeline SFX é especialista em procurar no seu próprio banco de sons, com a autorização de uso que você já tem. Quanto mais sons baixados, mais ele acerta de primeira.</p>
-        <div class="bib-medidor" role="img" aria-label="Quanto mais sons na sua biblioteca, mais o Timeline SFX acerta de primeira">
-          <span class="bib-rotulo" aria-hidden="true">Acerta de primeira</span>
-          <div class="bib-barras" aria-hidden="true"><i style="--n:1"></i><i style="--n:2"></i><i style="--n:3"></i><i style="--n:4"></i><i style="--n:5"></i><i style="--n:6"></i><i style="--n:7"></i><i style="--n:8"></i><i style="--n:9"></i><i style="--n:10"></i><i style="--n:11"></i><i style="--n:12"></i></div>
-          <div class="bib-eixo" aria-hidden="true"><span>poucos sons baixados</span><span>biblioteca grande</span></div>
-        </div>
-        <div class="bib-dicas">
-          <h4>Monte a sua antes de testar</h4>
+
+    <article class="leva-banco">
+      <div class="leva-texto">
+        <h3>Banco de som próprio, <mark>já incluído.</mark></h3>
+        <p>São 2.258 sons que já vêm no app, entre gravações reais e efeitos prontos. Você pode usar em trabalhos comerciais, seus e dos seus clientes.</p>
+        <p class="leva-miudo">Com gravações do <a href="https://bigsoundbank.com" target="_blank" rel="noopener">BigSoundBank</a>, autorizadas por ele, e gravações de domínio público do <a href="https://freesound.org" target="_blank" rel="noopener">Freesound</a>. O Freesound não tem vínculo com o Timeline.</p>
+      </div>
+      <div class="leva-amostra">
+        <p class="leva-ouca">Ouça oito deles</p>
+        <ul><li><button type="button" data-som="midia/banco/salto.mp3" aria-pressed="false"><span class="am-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path class="ir" d="M7 4l13 8-13 8z"/><path class="pausa" d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></span><b>Salto no piso</b><svg class="am-onda" viewBox="0 0 218 40" preserveAspectRatio="none" aria-hidden="true"><rect x="0" y="16.4" width="3" height="7.2" rx="1.5"/><rect x="5" y="2.7" width="3" height="34.6" rx="1.5"/><rect x="10" y="5.2" width="3" height="29.5" rx="1.5"/><rect x="15" y="12.4" width="3" height="15.1" rx="1.5"/><rect x="20" y="13.3" width="3" height="13.3" rx="1.5"/><rect x="25" y="15.7" width="3" height="8.6" rx="1.5"/><rect x="30" y="16.0" width="3" height="7.9" rx="1.5"/><rect x="35" y="16.9" width="3" height="6.1" rx="1.5"/><rect x="40" y="2.7" width="3" height="34.6" rx="1.5"/><rect x="45" y="11.7" width="3" height="16.6" rx="1.5"/><rect x="50" y="13.9" width="3" height="12.2" rx="1.5"/><rect x="55" y="15.1" width="3" height="9.7" rx="1.5"/><rect x="60" y="16.0" width="3" height="7.9" rx="1.5"/><rect x="65" y="16.0" width="3" height="7.9" rx="1.5"/><rect x="70" y="16.9" width="3" height="6.1" rx="1.5"/><rect x="75" y="3.8" width="3" height="32.4" rx="1.5"/><rect x="80" y="10.3" width="3" height="19.4" rx="1.5"/><rect x="85" y="13.2" width="3" height="13.7" rx="1.5"/><rect x="90" y="15.0" width="3" height="10.1" rx="1.5"/><rect x="95" y="15.9" width="3" height="8.3" rx="1.5"/><rect x="100" y="16.6" width="3" height="6.8" rx="1.5"/><rect x="105" y="2.7" width="3" height="34.6" rx="1.5"/><rect x="110" y="11.4" width="3" height="17.3" rx="1.5"/><rect x="115" y="10.8" width="3" height="18.4" rx="1.5"/><rect x="120" y="11.5" width="3" height="16.9" rx="1.5"/><rect x="125" y="13.5" width="3" height="13.0" rx="1.5"/><rect x="130" y="15.9" width="3" height="8.3" rx="1.5"/><rect x="135" y="4.0" width="3" height="32.0" rx="1.5"/><rect x="140" y="2.9" width="3" height="34.2" rx="1.5"/><rect x="145" y="11.5" width="3" height="16.9" rx="1.5"/><rect x="150" y="15.0" width="3" height="10.1" rx="1.5"/><rect x="155" y="15.1" width="3" height="9.7" rx="1.5"/><rect x="160" y="16.9" width="3" height="6.1" rx="1.5"/><rect x="165" y="17.5" width="3" height="5.0" rx="1.5"/><rect x="170" y="15.7" width="3" height="8.6" rx="1.5"/><rect x="175" y="2.0" width="3" height="36.0" rx="1.5"/><rect x="180" y="10.6" width="3" height="18.7" rx="1.5"/><rect x="185" y="11.2" width="3" height="17.6" rx="1.5"/><rect x="190" y="12.6" width="3" height="14.8" rx="1.5"/><rect x="195" y="15.1" width="3" height="9.7" rx="1.5"/><rect x="200" y="16.4" width="3" height="7.2" rx="1.5"/><rect x="205" y="4.3" width="3" height="31.3" rx="1.5"/><rect x="210" y="13.9" width="3" height="12.2" rx="1.5"/><rect x="215" y="17.1" width="3" height="5.8" rx="1.5"/></svg></button></li><li><button type="button" data-som="midia/banco/porta.mp3" aria-pressed="false"><span class="am-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path class="ir" d="M7 4l13 8-13 8z"/><path class="pausa" d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></span><b>Porta fechando</b><svg class="am-onda" viewBox="0 0 218 40" preserveAspectRatio="none" aria-hidden="true"><rect x="0" y="15.5" width="3" height="9.0" rx="1.5"/><rect x="5" y="8.5" width="3" height="23.0" rx="1.5"/><rect x="10" y="17.1" width="3" height="5.8" rx="1.5"/><rect x="15" y="17.8" width="3" height="4.3" rx="1.5"/><rect x="20" y="18.2" width="3" height="3.6" rx="1.5"/><rect x="25" y="17.8" width="3" height="4.3" rx="1.5"/><rect x="30" y="16.6" width="3" height="6.8" rx="1.5"/><rect x="35" y="17.3" width="3" height="5.4" rx="1.5"/><rect x="40" y="17.5" width="3" height="5.0" rx="1.5"/><rect x="45" y="18.2" width="3" height="3.6" rx="1.5"/><rect x="50" y="18.4" width="3" height="3.2" rx="1.5"/><rect x="55" y="18.4" width="3" height="3.2" rx="1.5"/><rect x="60" y="18.2" width="3" height="3.6" rx="1.5"/><rect x="65" y="18.6" width="3" height="2.9" rx="1.5"/><rect x="70" y="13.3" width="3" height="13.3" rx="1.5"/><rect x="75" y="13.5" width="3" height="13.0" rx="1.5"/><rect x="80" y="14.1" width="3" height="11.9" rx="1.5"/><rect x="85" y="14.2" width="3" height="11.5" rx="1.5"/><rect x="90" y="13.9" width="3" height="12.2" rx="1.5"/><rect x="95" y="13.2" width="3" height="13.7" rx="1.5"/><rect x="100" y="14.1" width="3" height="11.9" rx="1.5"/><rect x="105" y="14.4" width="3" height="11.2" rx="1.5"/><rect x="110" y="8.3" width="3" height="23.4" rx="1.5"/><rect x="115" y="12.3" width="3" height="15.5" rx="1.5"/><rect x="120" y="14.8" width="3" height="10.4" rx="1.5"/><rect x="125" y="16.6" width="3" height="6.8" rx="1.5"/><rect x="130" y="16.6" width="3" height="6.8" rx="1.5"/><rect x="135" y="12.6" width="3" height="14.8" rx="1.5"/><rect x="140" y="11.2" width="3" height="17.6" rx="1.5"/><rect x="145" y="2.0" width="3" height="36.0" rx="1.5"/><rect x="150" y="2.7" width="3" height="34.6" rx="1.5"/><rect x="155" y="10.8" width="3" height="18.4" rx="1.5"/><rect x="160" y="12.4" width="3" height="15.1" rx="1.5"/><rect x="165" y="15.7" width="3" height="8.6" rx="1.5"/><rect x="170" y="16.9" width="3" height="6.1" rx="1.5"/><rect x="175" y="10.3" width="3" height="19.4" rx="1.5"/><rect x="180" y="12.8" width="3" height="14.4" rx="1.5"/><rect x="185" y="16.8" width="3" height="6.5" rx="1.5"/><rect x="190" y="18.0" width="3" height="4.0" rx="1.5"/><rect x="195" y="16.4" width="3" height="7.2" rx="1.5"/><rect x="200" y="18.2" width="3" height="3.6" rx="1.5"/><rect x="205" y="19.3" width="3" height="1.4" rx="1.5"/><rect x="210" y="19.3" width="3" height="1.4" rx="1.5"/><rect x="215" y="19.3" width="3" height="1.4" rx="1.5"/></svg></button></li><li><button type="button" data-som="midia/banco/ziper.mp3" aria-pressed="false"><span class="am-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path class="ir" d="M7 4l13 8-13 8z"/><path class="pausa" d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></span><b>Zíper</b><svg class="am-onda" viewBox="0 0 218 40" preserveAspectRatio="none" aria-hidden="true"><rect x="0" y="17.3" width="3" height="5.4" rx="1.5"/><rect x="5" y="16.2" width="3" height="7.6" rx="1.5"/><rect x="10" y="16.9" width="3" height="6.1" rx="1.5"/><rect x="15" y="16.0" width="3" height="7.9" rx="1.5"/><rect x="20" y="15.0" width="3" height="10.1" rx="1.5"/><rect x="25" y="14.4" width="3" height="11.2" rx="1.5"/><rect x="30" y="13.0" width="3" height="14.0" rx="1.5"/><rect x="35" y="11.4" width="3" height="17.3" rx="1.5"/><rect x="40" y="12.8" width="3" height="14.4" rx="1.5"/><rect x="45" y="10.6" width="3" height="18.7" rx="1.5"/><rect x="50" y="10.1" width="3" height="19.8" rx="1.5"/><rect x="55" y="9.6" width="3" height="20.9" rx="1.5"/><rect x="60" y="9.0" width="3" height="22.0" rx="1.5"/><rect x="65" y="9.6" width="3" height="20.9" rx="1.5"/><rect x="70" y="5.4" width="3" height="29.2" rx="1.5"/><rect x="75" y="2.0" width="3" height="36.0" rx="1.5"/><rect x="80" y="6.9" width="3" height="26.3" rx="1.5"/><rect x="85" y="8.8" width="3" height="22.3" rx="1.5"/><rect x="90" y="10.5" width="3" height="19.1" rx="1.5"/><rect x="95" y="11.4" width="3" height="17.3" rx="1.5"/><rect x="100" y="12.1" width="3" height="15.8" rx="1.5"/><rect x="105" y="13.7" width="3" height="12.6" rx="1.5"/><rect x="110" y="12.4" width="3" height="15.1" rx="1.5"/><rect x="115" y="11.4" width="3" height="17.3" rx="1.5"/><rect x="120" y="10.3" width="3" height="19.4" rx="1.5"/><rect x="125" y="11.7" width="3" height="16.6" rx="1.5"/><rect x="130" y="11.7" width="3" height="16.6" rx="1.5"/><rect x="135" y="11.9" width="3" height="16.2" rx="1.5"/><rect x="140" y="12.3" width="3" height="15.5" rx="1.5"/><rect x="145" y="12.6" width="3" height="14.8" rx="1.5"/><rect x="150" y="14.6" width="3" height="10.8" rx="1.5"/><rect x="155" y="15.3" width="3" height="9.4" rx="1.5"/><rect x="160" y="14.8" width="3" height="10.4" rx="1.5"/><rect x="165" y="18.7" width="3" height="2.5" rx="1.5"/><rect x="170" y="19.1" width="3" height="1.8" rx="1.5"/><rect x="175" y="19.3" width="3" height="1.4" rx="1.5"/><rect x="180" y="19.3" width="3" height="1.4" rx="1.5"/><rect x="185" y="19.3" width="3" height="1.4" rx="1.5"/><rect x="190" y="18.9" width="3" height="2.2" rx="1.5"/><rect x="195" y="19.3" width="3" height="1.4" rx="1.5"/><rect x="200" y="19.3" width="3" height="1.4" rx="1.5"/><rect x="205" y="19.3" width="3" height="1.4" rx="1.5"/><rect x="210" y="19.3" width="3" height="1.4" rx="1.5"/><rect x="215" y="19.3" width="3" height="1.4" rx="1.5"/></svg></button></li><li><button type="button" data-som="midia/banco/chaves.mp3" aria-pressed="false"><span class="am-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path class="ir" d="M7 4l13 8-13 8z"/><path class="pausa" d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></span><b>Chaves na mão</b><svg class="am-onda" viewBox="0 0 218 40" preserveAspectRatio="none" aria-hidden="true"><rect x="0" y="12.4" width="3" height="15.1" rx="1.5"/><rect x="5" y="11.7" width="3" height="16.6" rx="1.5"/><rect x="10" y="7.8" width="3" height="24.5" rx="1.5"/><rect x="15" y="5.2" width="3" height="29.5" rx="1.5"/><rect x="20" y="8.3" width="3" height="23.4" rx="1.5"/><rect x="25" y="14.6" width="3" height="10.8" rx="1.5"/><rect x="30" y="18.9" width="3" height="2.2" rx="1.5"/><rect x="35" y="19.1" width="3" height="1.8" rx="1.5"/><rect x="40" y="19.1" width="3" height="1.8" rx="1.5"/><rect x="45" y="19.1" width="3" height="1.8" rx="1.5"/><rect x="50" y="16.4" width="3" height="7.2" rx="1.5"/><rect x="55" y="13.0" width="3" height="14.0" rx="1.5"/><rect x="60" y="6.5" width="3" height="27.0" rx="1.5"/><rect x="65" y="8.3" width="3" height="23.4" rx="1.5"/><rect x="70" y="14.8" width="3" height="10.4" rx="1.5"/><rect x="75" y="13.9" width="3" height="12.2" rx="1.5"/><rect x="80" y="12.8" width="3" height="14.4" rx="1.5"/><rect x="85" y="7.8" width="3" height="24.5" rx="1.5"/><rect x="90" y="13.0" width="3" height="14.0" rx="1.5"/><rect x="95" y="12.8" width="3" height="14.4" rx="1.5"/><rect x="100" y="15.1" width="3" height="9.7" rx="1.5"/><rect x="105" y="18.7" width="3" height="2.5" rx="1.5"/><rect x="110" y="19.1" width="3" height="1.8" rx="1.5"/><rect x="115" y="17.8" width="3" height="4.3" rx="1.5"/><rect x="120" y="18.0" width="3" height="4.0" rx="1.5"/><rect x="125" y="16.9" width="3" height="6.1" rx="1.5"/><rect x="130" y="17.3" width="3" height="5.4" rx="1.5"/><rect x="135" y="16.8" width="3" height="6.5" rx="1.5"/><rect x="140" y="14.4" width="3" height="11.2" rx="1.5"/><rect x="145" y="14.1" width="3" height="11.9" rx="1.5"/><rect x="150" y="9.0" width="3" height="22.0" rx="1.5"/><rect x="155" y="11.5" width="3" height="16.9" rx="1.5"/><rect x="160" y="11.5" width="3" height="16.9" rx="1.5"/><rect x="165" y="2.0" width="3" height="36.0" rx="1.5"/><rect x="170" y="12.3" width="3" height="15.5" rx="1.5"/><rect x="175" y="11.2" width="3" height="17.6" rx="1.5"/><rect x="180" y="10.1" width="3" height="19.8" rx="1.5"/><rect x="185" y="12.4" width="3" height="15.1" rx="1.5"/><rect x="190" y="17.8" width="3" height="4.3" rx="1.5"/><rect x="195" y="19.1" width="3" height="1.8" rx="1.5"/><rect x="200" y="19.3" width="3" height="1.4" rx="1.5"/><rect x="205" y="19.3" width="3" height="1.4" rx="1.5"/><rect x="210" y="19.3" width="3" height="1.4" rx="1.5"/><rect x="215" y="19.3" width="3" height="1.4" rx="1.5"/></svg></button></li><li><button type="button" data-som="midia/banco/agua.mp3" aria-pressed="false"><span class="am-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path class="ir" d="M7 4l13 8-13 8z"/><path class="pausa" d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></span><b>Água na caneca</b><svg class="am-onda" viewBox="0 0 218 40" preserveAspectRatio="none" aria-hidden="true"><rect x="0" y="18.2" width="3" height="3.6" rx="1.5"/><rect x="5" y="15.0" width="3" height="10.1" rx="1.5"/><rect x="10" y="17.3" width="3" height="5.4" rx="1.5"/><rect x="15" y="17.5" width="3" height="5.0" rx="1.5"/><rect x="20" y="16.4" width="3" height="7.2" rx="1.5"/><rect x="25" y="16.0" width="3" height="7.9" rx="1.5"/><rect x="30" y="12.6" width="3" height="14.8" rx="1.5"/><rect x="35" y="8.5" width="3" height="23.0" rx="1.5"/><rect x="40" y="13.2" width="3" height="13.7" rx="1.5"/><rect x="45" y="6.7" width="3" height="26.6" rx="1.5"/><rect x="50" y="3.1" width="3" height="33.8" rx="1.5"/><rect x="55" y="5.8" width="3" height="28.4" rx="1.5"/><rect x="60" y="8.7" width="3" height="22.7" rx="1.5"/><rect x="65" y="5.2" width="3" height="29.5" rx="1.5"/><rect x="70" y="8.5" width="3" height="23.0" rx="1.5"/><rect x="75" y="7.9" width="3" height="24.1" rx="1.5"/><rect x="80" y="10.8" width="3" height="18.4" rx="1.5"/><rect x="85" y="11.9" width="3" height="16.2" rx="1.5"/><rect x="90" y="9.0" width="3" height="22.0" rx="1.5"/><rect x="95" y="11.2" width="3" height="17.6" rx="1.5"/><rect x="100" y="11.5" width="3" height="16.9" rx="1.5"/><rect x="105" y="3.4" width="3" height="33.1" rx="1.5"/><rect x="110" y="12.3" width="3" height="15.5" rx="1.5"/><rect x="115" y="11.4" width="3" height="17.3" rx="1.5"/><rect x="120" y="12.3" width="3" height="15.5" rx="1.5"/><rect x="125" y="10.8" width="3" height="18.4" rx="1.5"/><rect x="130" y="5.6" width="3" height="28.8" rx="1.5"/><rect x="135" y="13.7" width="3" height="12.6" rx="1.5"/><rect x="140" y="12.6" width="3" height="14.8" rx="1.5"/><rect x="145" y="11.2" width="3" height="17.6" rx="1.5"/><rect x="150" y="9.7" width="3" height="20.5" rx="1.5"/><rect x="155" y="2.0" width="3" height="36.0" rx="1.5"/><rect x="160" y="15.0" width="3" height="10.1" rx="1.5"/><rect x="165" y="17.1" width="3" height="5.8" rx="1.5"/><rect x="170" y="17.5" width="3" height="5.0" rx="1.5"/><rect x="175" y="15.3" width="3" height="9.4" rx="1.5"/><rect x="180" y="18.0" width="3" height="4.0" rx="1.5"/><rect x="185" y="18.0" width="3" height="4.0" rx="1.5"/><rect x="190" y="19.3" width="3" height="1.4" rx="1.5"/><rect x="195" y="19.3" width="3" height="1.4" rx="1.5"/><rect x="200" y="19.1" width="3" height="1.8" rx="1.5"/><rect x="205" y="19.3" width="3" height="1.4" rx="1.5"/><rect x="210" y="19.3" width="3" height="1.4" rx="1.5"/><rect x="215" y="19.3" width="3" height="1.4" rx="1.5"/></svg></button></li><li><button type="button" data-som="midia/banco/bicicleta.mp3" aria-pressed="false"><span class="am-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path class="ir" d="M7 4l13 8-13 8z"/><path class="pausa" d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></span><b>Bicicleta no cascalho</b><svg class="am-onda" viewBox="0 0 218 40" preserveAspectRatio="none" aria-hidden="true"><rect x="0" y="18.6" width="3" height="2.9" rx="1.5"/><rect x="5" y="16.2" width="3" height="7.6" rx="1.5"/><rect x="10" y="14.2" width="3" height="11.5" rx="1.5"/><rect x="15" y="13.0" width="3" height="14.0" rx="1.5"/><rect x="20" y="11.0" width="3" height="18.0" rx="1.5"/><rect x="25" y="6.3" width="3" height="27.4" rx="1.5"/><rect x="30" y="7.4" width="3" height="25.2" rx="1.5"/><rect x="35" y="11.5" width="3" height="16.9" rx="1.5"/><rect x="40" y="10.5" width="3" height="19.1" rx="1.5"/><rect x="45" y="11.0" width="3" height="18.0" rx="1.5"/><rect x="50" y="6.7" width="3" height="26.6" rx="1.5"/><rect x="55" y="10.6" width="3" height="18.7" rx="1.5"/><rect x="60" y="10.8" width="3" height="18.4" rx="1.5"/><rect x="65" y="8.7" width="3" height="22.7" rx="1.5"/><rect x="70" y="3.6" width="3" height="32.8" rx="1.5"/><rect x="75" y="11.2" width="3" height="17.6" rx="1.5"/><rect x="80" y="7.9" width="3" height="24.1" rx="1.5"/><rect x="85" y="9.0" width="3" height="22.0" rx="1.5"/><rect x="90" y="9.0" width="3" height="22.0" rx="1.5"/><rect x="95" y="10.1" width="3" height="19.8" rx="1.5"/><rect x="100" y="7.0" width="3" height="25.9" rx="1.5"/><rect x="105" y="9.7" width="3" height="20.5" rx="1.5"/><rect x="110" y="9.2" width="3" height="21.6" rx="1.5"/><rect x="115" y="9.6" width="3" height="20.9" rx="1.5"/><rect x="120" y="8.7" width="3" height="22.7" rx="1.5"/><rect x="125" y="7.0" width="3" height="25.9" rx="1.5"/><rect x="130" y="7.2" width="3" height="25.6" rx="1.5"/><rect x="135" y="2.0" width="3" height="36.0" rx="1.5"/><rect x="140" y="3.6" width="3" height="32.8" rx="1.5"/><rect x="145" y="11.4" width="3" height="17.3" rx="1.5"/><rect x="150" y="9.6" width="3" height="20.9" rx="1.5"/><rect x="155" y="6.5" width="3" height="27.0" rx="1.5"/><rect x="160" y="7.9" width="3" height="24.1" rx="1.5"/><rect x="165" y="10.5" width="3" height="19.1" rx="1.5"/><rect x="170" y="10.3" width="3" height="19.4" rx="1.5"/><rect x="175" y="7.0" width="3" height="25.9" rx="1.5"/><rect x="180" y="7.2" width="3" height="25.6" rx="1.5"/><rect x="185" y="7.8" width="3" height="24.5" rx="1.5"/><rect x="190" y="9.6" width="3" height="20.9" rx="1.5"/><rect x="195" y="3.6" width="3" height="32.8" rx="1.5"/><rect x="200" y="9.6" width="3" height="20.9" rx="1.5"/><rect x="205" y="9.0" width="3" height="22.0" rx="1.5"/><rect x="210" y="11.5" width="3" height="16.9" rx="1.5"/><rect x="215" y="15.3" width="3" height="9.4" rx="1.5"/></svg></button></li><li><button type="button" data-som="midia/banco/papel.mp3" aria-pressed="false"><span class="am-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path class="ir" d="M7 4l13 8-13 8z"/><path class="pausa" d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></span><b>Mapa de papel</b><svg class="am-onda" viewBox="0 0 218 40" preserveAspectRatio="none" aria-hidden="true"><rect x="0" y="4.9" width="3" height="30.2" rx="1.5"/><rect x="5" y="6.1" width="3" height="27.7" rx="1.5"/><rect x="10" y="2.0" width="3" height="36.0" rx="1.5"/><rect x="15" y="3.6" width="3" height="32.8" rx="1.5"/><rect x="20" y="6.3" width="3" height="27.4" rx="1.5"/><rect x="25" y="3.6" width="3" height="32.8" rx="1.5"/><rect x="30" y="4.9" width="3" height="30.2" rx="1.5"/><rect x="35" y="3.8" width="3" height="32.4" rx="1.5"/><rect x="40" y="8.7" width="3" height="22.7" rx="1.5"/><rect x="45" y="11.9" width="3" height="16.2" rx="1.5"/><rect x="50" y="7.6" width="3" height="24.8" rx="1.5"/><rect x="55" y="13.7" width="3" height="12.6" rx="1.5"/><rect x="60" y="16.2" width="3" height="7.6" rx="1.5"/><rect x="65" y="15.3" width="3" height="9.4" rx="1.5"/><rect x="70" y="13.3" width="3" height="13.3" rx="1.5"/><rect x="75" y="14.4" width="3" height="11.2" rx="1.5"/><rect x="80" y="13.9" width="3" height="12.2" rx="1.5"/><rect x="85" y="9.9" width="3" height="20.2" rx="1.5"/><rect x="90" y="6.1" width="3" height="27.7" rx="1.5"/><rect x="95" y="6.9" width="3" height="26.3" rx="1.5"/><rect x="100" y="11.4" width="3" height="17.3" rx="1.5"/><rect x="105" y="6.9" width="3" height="26.3" rx="1.5"/><rect x="110" y="10.1" width="3" height="19.8" rx="1.5"/><rect x="115" y="6.3" width="3" height="27.4" rx="1.5"/><rect x="120" y="10.6" width="3" height="18.7" rx="1.5"/><rect x="125" y="7.9" width="3" height="24.1" rx="1.5"/><rect x="130" y="6.3" width="3" height="27.4" rx="1.5"/><rect x="135" y="5.1" width="3" height="29.9" rx="1.5"/><rect x="140" y="5.8" width="3" height="28.4" rx="1.5"/><rect x="145" y="6.5" width="3" height="27.0" rx="1.5"/><rect x="150" y="6.7" width="3" height="26.6" rx="1.5"/><rect x="155" y="7.0" width="3" height="25.9" rx="1.5"/><rect x="160" y="9.6" width="3" height="20.9" rx="1.5"/><rect x="165" y="5.6" width="3" height="28.8" rx="1.5"/><rect x="170" y="4.2" width="3" height="31.7" rx="1.5"/><rect x="175" y="10.8" width="3" height="18.4" rx="1.5"/><rect x="180" y="5.2" width="3" height="29.5" rx="1.5"/><rect x="185" y="4.5" width="3" height="31.0" rx="1.5"/><rect x="190" y="8.8" width="3" height="22.3" rx="1.5"/><rect x="195" y="7.4" width="3" height="25.2" rx="1.5"/><rect x="200" y="10.8" width="3" height="18.4" rx="1.5"/><rect x="205" y="7.8" width="3" height="24.5" rx="1.5"/><rect x="210" y="15.1" width="3" height="9.7" rx="1.5"/><rect x="215" y="17.3" width="3" height="5.4" rx="1.5"/></svg></button></li><li><button type="button" data-som="midia/banco/passaro.mp3" aria-pressed="false"><span class="am-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path class="ir" d="M7 4l13 8-13 8z"/><path class="pausa" d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></span><b>Pássaro</b><svg class="am-onda" viewBox="0 0 218 40" preserveAspectRatio="none" aria-hidden="true"><rect x="0" y="19.3" width="3" height="1.4" rx="1.5"/><rect x="5" y="19.3" width="3" height="1.4" rx="1.5"/><rect x="10" y="19.3" width="3" height="1.4" rx="1.5"/><rect x="15" y="19.3" width="3" height="1.4" rx="1.5"/><rect x="20" y="19.3" width="3" height="1.4" rx="1.5"/><rect x="25" y="19.3" width="3" height="1.4" rx="1.5"/><rect x="30" y="19.3" width="3" height="1.4" rx="1.5"/><rect x="35" y="16.6" width="3" height="6.8" rx="1.5"/><rect x="40" y="17.8" width="3" height="4.3" rx="1.5"/><rect x="45" y="7.4" width="3" height="25.2" rx="1.5"/><rect x="50" y="3.6" width="3" height="32.8" rx="1.5"/><rect x="55" y="3.6" width="3" height="32.8" rx="1.5"/><rect x="60" y="2.7" width="3" height="34.6" rx="1.5"/><rect x="65" y="2.7" width="3" height="34.6" rx="1.5"/><rect x="70" y="13.3" width="3" height="13.3" rx="1.5"/><rect x="75" y="12.3" width="3" height="15.5" rx="1.5"/><rect x="80" y="10.8" width="3" height="18.4" rx="1.5"/><rect x="85" y="15.0" width="3" height="10.1" rx="1.5"/><rect x="90" y="18.0" width="3" height="4.0" rx="1.5"/><rect x="95" y="18.9" width="3" height="2.2" rx="1.5"/><rect x="100" y="19.1" width="3" height="1.8" rx="1.5"/><rect x="105" y="19.1" width="3" height="1.8" rx="1.5"/><rect x="110" y="19.3" width="3" height="1.4" rx="1.5"/><rect x="115" y="19.3" width="3" height="1.4" rx="1.5"/><rect x="120" y="19.1" width="3" height="1.8" rx="1.5"/><rect x="125" y="19.3" width="3" height="1.4" rx="1.5"/><rect x="130" y="19.1" width="3" height="1.8" rx="1.5"/><rect x="135" y="18.9" width="3" height="2.2" rx="1.5"/><rect x="140" y="19.1" width="3" height="1.8" rx="1.5"/><rect x="145" y="11.7" width="3" height="16.6" rx="1.5"/><rect x="150" y="2.0" width="3" height="36.0" rx="1.5"/><rect x="155" y="7.2" width="3" height="25.6" rx="1.5"/><rect x="160" y="14.8" width="3" height="10.4" rx="1.5"/><rect x="165" y="3.4" width="3" height="33.1" rx="1.5"/><rect x="170" y="5.8" width="3" height="28.4" rx="1.5"/><rect x="175" y="11.2" width="3" height="17.6" rx="1.5"/><rect x="180" y="9.6" width="3" height="20.9" rx="1.5"/><rect x="185" y="10.8" width="3" height="18.4" rx="1.5"/><rect x="190" y="17.3" width="3" height="5.4" rx="1.5"/><rect x="195" y="15.5" width="3" height="9.0" rx="1.5"/><rect x="200" y="16.8" width="3" height="6.5" rx="1.5"/><rect x="205" y="17.5" width="3" height="5.0" rx="1.5"/><rect x="210" y="19.3" width="3" height="1.4" rx="1.5"/><rect x="215" y="19.3" width="3" height="1.4" rx="1.5"/></svg></button></li></ul>
+        <p class="leva-miudo">Estes oito são de Joseph Sardin, do BigSoundBank.</p>
+      </div>
+    </article>
+
+    <article class="leva-exporta">
+      <div class="leva-texto">
+        <h3>Sai aberto, direto para onde você finaliza.</h3>
+        <p>Cada passo, porta e ambiente fica na sua trilha, com volume e corte para mexer. Nada chega colado.</p>
+      </div>
+      <ul class="leva-destinos" aria-label="Programas que recebem o projeto"><li>Logic</li><li>Pro Tools</li><li>Premiere</li><li>Resolve</li></ul>
+      <div class="leva-janela"><ol><li>Objetos</li><li>Roupa e corpo</li><li>Passos</li><li>Close</li><li>Fundo</li><li>Movimento</li><li>Ambiente A</li><li>Ambiente B</li><li>Cidade</li><li>Pássaros</li><li>Ar de sala</li></ol><svg class="leva-timeline" viewBox="0 0 1200 374" preserveAspectRatio="none" aria-hidden="true"><rect x="0.0" y="344" width="288.4" height="26" rx="3" fill="#55534e"/><rect x="0.0" y="208" width="288.4" height="26" rx="3" fill="#c79a3a"/><rect x="0.0" y="208" width="288.4" height="26" rx="3" fill="#c79a3a"/><rect x="0.0" y="276" width="288.4" height="26" rx="3" fill="#6f6c66"/><rect x="281.6" y="242" width="264.4" height="26" rx="3" fill="#c79a3a"/><rect x="281.6" y="310" width="264.4" height="26" rx="3" fill="#9d9a93"/><rect x="545.6" y="344" width="206.8" height="26" rx="3" fill="#55534e"/><rect x="545.6" y="276" width="206.8" height="26" rx="3" fill="#6f6c66"/><rect x="752.0" y="344" width="51.6" height="26" rx="3" fill="#55534e"/><rect x="752.0" y="242" width="51.6" height="26" rx="3" fill="#c79a3a"/><rect x="752.0" y="242" width="51.6" height="26" rx="3" fill="#c79a3a"/><rect x="752.0" y="276" width="51.6" height="26" rx="3" fill="#6f6c66"/><rect x="803.2" y="208" width="66.0" height="26" rx="3" fill="#c79a3a"/><rect x="803.2" y="310" width="66.0" height="26" rx="3" fill="#9d9a93"/><rect x="862.4" y="344" width="86.8" height="26" rx="3" fill="#55534e"/><rect x="862.4" y="276" width="86.8" height="26" rx="3" fill="#6f6c66"/><rect x="942.4" y="344" width="62.8" height="26" rx="3" fill="#55534e"/><rect x="942.4" y="276" width="62.8" height="26" rx="3" fill="#6f6c66"/><rect x="998.4" y="242" width="83.6" height="26" rx="3" fill="#c79a3a"/><rect x="998.4" y="310" width="83.6" height="26" rx="3" fill="#9d9a93"/><rect x="0.0" y="106" width="51.8" height="26" rx="3" fill="#9d9a93"/><rect x="0.0" y="106" width="52.0" height="26" rx="3" fill="#9d9a93"/><rect x="2.8" y="106" width="13.5" height="26" rx="3" fill="#9d9a93"/><rect x="4.8" y="106" width="54.8" height="26" rx="3" fill="#9d9a93"/><rect x="6.9" y="106" width="54.8" height="26" rx="3" fill="#9d9a93"/><rect x="9.2" y="72" width="4.7" height="26" rx="3" fill="#F5C451"/><rect x="13.2" y="106" width="54.8" height="26" rx="3" fill="#9d9a93"/><rect x="20.3" y="106" width="5.6" height="26" rx="3" fill="#9d9a93"/><rect x="24.0" y="106" width="46.8" height="26" rx="3" fill="#9d9a93"/><rect x="41.5" y="72" width="19.9" height="26" rx="3" fill="#F5C451"/><rect x="44.8" y="106" width="8.5" height="26" rx="3" fill="#9d9a93"/><rect x="49.8" y="106" width="18.3" height="26" rx="3" fill="#9d9a93"/><rect x="64.0" y="106" width="6.8" height="26" rx="3" fill="#9d9a93"/><rect x="72.0" y="106" width="3.8" height="26" rx="3" fill="#9d9a93"/><rect x="65.0" y="174" width="90.2" height="26" rx="3" fill="#F4F4F6"/><rect x="79.2" y="140" width="62.8" height="26" rx="3" fill="#6f6c66"/><rect x="88.0" y="106" width="54.8" height="26" rx="3" fill="#9d9a93"/><rect x="88.1" y="106" width="53.2" height="26" rx="3" fill="#9d9a93"/><rect x="94.8" y="106" width="46.8" height="26" rx="3" fill="#9d9a93"/><rect x="92.6" y="106" width="45.2" height="26" rx="3" fill="#9d9a93"/><rect x="96.5" y="106" width="45.2" height="26" rx="3" fill="#9d9a93"/><rect x="114.0" y="140" width="27.6" height="26" rx="3" fill="#6f6c66"/><rect x="117.2" y="140" width="98.8" height="26" rx="3" fill="#6f6c66"/><rect x="120.4" y="106" width="21.2" height="26" rx="3" fill="#9d9a93"/><rect x="121.6" y="106" width="5.1" height="26" rx="3" fill="#9d9a93"/><rect x="119.6" y="106" width="18.0" height="26" rx="3" fill="#9d9a93"/><rect x="131.2" y="106" width="11.6" height="26" rx="3" fill="#9d9a93"/><rect x="144.0" y="140" width="53.2" height="26" rx="3" fill="#6f6c66"/><rect x="144.0" y="106" width="3.7" height="26" rx="3" fill="#9d9a93"/><rect x="144.0" y="106" width="51.8" height="26" rx="3" fill="#9d9a93"/><rect x="145.1" y="106" width="5.3" height="26" rx="3" fill="#9d9a93"/><rect x="153.6" y="106" width="21.4" height="26" rx="3" fill="#9d9a93"/><rect x="165.9" y="106" width="29.0" height="26" rx="3" fill="#9d9a93"/><rect x="176.4" y="106" width="19.6" height="26" rx="3" fill="#9d9a93"/><rect x="176.4" y="106" width="19.6" height="26" rx="3" fill="#9d9a93"/><rect x="178.0" y="106" width="18.0" height="26" rx="3" fill="#9d9a93"/><rect x="177.7" y="106" width="18.0" height="26" rx="3" fill="#9d9a93"/><rect x="180.8" y="106" width="54.8" height="26" rx="3" fill="#9d9a93"/><rect x="188.8" y="106" width="8.4" height="26" rx="3" fill="#9d9a93"/><rect x="198.4" y="140" width="88.0" height="26" rx="3" fill="#6f6c66"/><rect x="198.4" y="38" width="8.6" height="26" rx="3" fill="#F4F4F6"/><rect x="199.6" y="4" width="5.9" height="26" rx="3" fill="#F5C451"/><rect x="200.3" y="4" width="62.8" height="26" rx="3" fill="#F5C451"/><rect x="204.4" y="38" width="5.3" height="26" rx="3" fill="#F4F4F6"/><rect x="207.6" y="140" width="78.8" height="26" rx="3" fill="#6f6c66"/><rect x="207.5" y="38" width="54.8" height="26" rx="3" fill="#F4F4F6"/><rect x="210.3" y="38" width="54.8" height="26" rx="3" fill="#F4F4F6"/><rect x="219.2" y="38" width="11.8" height="26" rx="3" fill="#F4F4F6"/><rect x="220.3" y="4" width="29.4" height="26" rx="3" fill="#F5C451"/><rect x="220.6" y="38" width="54.8" height="26" rx="3" fill="#F4F4F6"/><rect x="221.3" y="38" width="54.8" height="26" rx="3" fill="#F4F4F6"/><rect x="208.6" y="174" width="80.4" height="26" rx="3" fill="#F4F4F6"/><rect x="224.8" y="38" width="4.7" height="26" rx="3" fill="#F4F4F6"/><rect x="237.2" y="38" width="48.4" height="26" rx="3" fill="#F4F4F6"/><rect x="238.9" y="38" width="46.8" height="26" rx="3" fill="#F4F4F6"/><rect x="244.8" y="38" width="24.8" height="26" rx="3" fill="#F4F4F6"/><rect x="247.9" y="38" width="38.8" height="26" rx="3" fill="#F4F4F6"/><rect x="247.5" y="38" width="10.5" height="26" rx="3" fill="#F4F4F6"/><rect x="255.6" y="140" width="30.8" height="26" rx="3" fill="#6f6c66"/><rect x="254.8" y="38" width="30.8" height="26" rx="3" fill="#F4F4F6"/><rect x="259.2" y="38" width="27.6" height="26" rx="3" fill="#F4F4F6"/><rect x="256.1" y="38" width="26.0" height="26" rx="3" fill="#F4F4F6"/><rect x="260.8" y="140" width="26.0" height="26" rx="3" fill="#6f6c66"/><rect x="261.9" y="4" width="24.4" height="26" rx="3" fill="#F5C451"/><rect x="262.4" y="38" width="4.3" height="26" rx="3" fill="#F4F4F6"/><rect x="264.0" y="38" width="22.8" height="26" rx="3" fill="#F4F4F6"/><rect x="267.6" y="72" width="18.0" height="26" rx="3" fill="#F5C451"/><rect x="268.8" y="4" width="18.0" height="26" rx="3" fill="#F5C451"/><rect x="268.8" y="38" width="4.8" height="26" rx="3" fill="#F4F4F6"/><rect x="274.0" y="4" width="11.6" height="26" rx="3" fill="#F5C451"/><rect x="274.7" y="38" width="3.8" height="26" rx="3" fill="#F4F4F6"/><rect x="281.6" y="38" width="5.2" height="26" rx="3" fill="#F4F4F6"/><rect x="286.8" y="140" width="98.8" height="26" rx="3" fill="#6f6c66"/><rect x="288.0" y="72" width="22.7" height="26" rx="3" fill="#F5C451"/><rect x="288.0" y="4" width="4.0" height="26" rx="3" fill="#F5C451"/><rect x="288.0" y="4" width="62.8" height="26" rx="3" fill="#F5C451"/><rect x="288.0" y="38" width="5.8" height="26" rx="3" fill="#F4F4F6"/><rect x="288.0" y="38" width="14.1" height="26" rx="3" fill="#F4F4F6"/><rect x="288.0" y="38" width="11.8" height="26" rx="3" fill="#F4F4F6"/><rect x="271.0" y="174" width="80.4" height="26" rx="3" fill="#F4F4F6"/><rect x="291.0" y="72" width="28.4" height="26" rx="3" fill="#F5C451"/><rect x="297.6" y="140" width="98.8" height="26" rx="3" fill="#6f6c66"/><rect x="297.6" y="38" width="58.0" height="26" rx="3" fill="#F4F4F6"/><rect x="297.2" y="4" width="62.8" height="26" rx="3" fill="#F5C451"/><rect x="297.3" y="38" width="3.7" height="26" rx="3" fill="#F4F4F6"/><rect x="302.4" y="140" width="98.8" height="26" rx="3" fill="#6f6c66"/><rect x="302.9" y="4" width="62.8" height="26" rx="3" fill="#F5C451"/><rect x="303.5" y="72" width="28.3" height="26" rx="3" fill="#F5C451"/><rect x="303.6" y="38" width="28.6" height="26" rx="3" fill="#F4F4F6"/><rect x="307.1" y="4" width="62.8" height="26" rx="3" fill="#F5C451"/><rect x="309.9" y="72" width="27.5" height="26" rx="3" fill="#F5C451"/><rect x="314.0" y="38" width="33.3" height="26" rx="3" fill="#F4F4F6"/><rect x="316.3" y="72" width="4.0" height="26" rx="3" fill="#F5C451"/><rect x="318.4" y="38" width="6.2" height="26" rx="3" fill="#F4F4F6"/><rect x="320.0" y="38" width="54.8" height="26" rx="3" fill="#F4F4F6"/><rect x="318.8" y="4" width="62.8" height="26" rx="3" fill="#F5C451"/><rect x="319.8" y="38" width="12.5" height="26" rx="3" fill="#F4F4F6"/><rect x="324.8" y="72" width="21.3" height="26" rx="3" fill="#F5C451"/><rect x="324.8" y="38" width="54.8" height="26" rx="3" fill="#F4F4F6"/><rect x="325.3" y="140" width="77.2" height="26" rx="3" fill="#6f6c66"/><rect x="325.9" y="38" width="77.2" height="26" rx="3" fill="#F4F4F6"/><rect x="312.3" y="4" width="62.8" height="26" rx="3" fill="#F5C451"/><rect x="329.1" y="4" width="6.6" height="26" rx="3" fill="#F5C451"/><rect x="308.4" y="174" width="65.1" height="26" rx="3" fill="#F4F4F6"/><rect x="332.7" y="38" width="3.7" height="26" rx="3" fill="#F4F4F6"/><rect x="333.9" y="72" width="26.5" height="26" rx="3" fill="#F5C451"/><rect x="335.6" y="4" width="5.6" height="26" rx="3" fill="#F5C451"/><rect x="339.2" y="38" width="7.1" height="26" rx="3" fill="#F4F4F6"/><rect x="343.6" y="72" width="4.4" height="26" rx="3" fill="#F5C451"/><rect x="345.1" y="140" width="58.0" height="26" rx="3" fill="#6f6c66"/><rect x="353.6" y="72" width="22.8" height="26" rx="3" fill="#F5C451"/><rect x="358.4" y="38" width="4.0" height="26" rx="3" fill="#F4F4F6"/><rect x="362.8" y="72" width="28.1" height="26" rx="3" fill="#F5C451"/><rect x="364.8" y="38" width="7.6" height="26" rx="3" fill="#F4F4F6"/><rect x="371.0" y="140" width="32.4" height="26" rx="3" fill="#6f6c66"/><rect x="377.6" y="72" width="15.0" height="26" rx="3" fill="#F5C451"/><rect x="377.6" y="38" width="7.0" height="26" rx="3" fill="#F4F4F6"/><rect x="383.5" y="38" width="8.4" height="26" rx="3" fill="#F4F4F6"/><rect x="393.6" y="38" width="4.9" height="26" rx="3" fill="#F4F4F6"/><rect x="396.8" y="140" width="98.8" height="26" rx="3" fill="#6f6c66"/><rect x="404.4" y="140" width="98.8" height="26" rx="3" fill="#6f6c66"/><rect x="404.8" y="4" width="62.8" height="26" rx="3" fill="#F5C451"/><rect x="403.6" y="72" width="34.8" height="26" rx="3" fill="#F5C451"/><rect x="404.8" y="140" width="91.1" height="26" rx="3" fill="#6f6c66"/><rect x="404.3" y="4" width="62.8" height="26" rx="3" fill="#F5C451"/><rect x="403.9" y="4" width="62.8" height="26" rx="3" fill="#F5C451"/><rect x="407.9" y="140" width="88.4" height="26" rx="3" fill="#6f6c66"/><rect x="407.6" y="38" width="6.8" height="26" rx="3" fill="#F4F4F6"/><rect x="412.8" y="38" width="58.0" height="26" rx="3" fill="#F4F4F6"/><rect x="412.4" y="4" width="62.8" height="26" rx="3" fill="#F5C451"/><rect x="413.9" y="72" width="34.8" height="26" rx="3" fill="#F5C451"/><rect x="418.6" y="38" width="54.8" height="26" rx="3" fill="#F4F4F6"/><rect x="423.5" y="72" width="34.8" height="26" rx="3" fill="#F5C451"/><rect x="428.4" y="4" width="62.8" height="26" rx="3" fill="#F5C451"/><rect x="433.2" y="140" width="62.8" height="26" rx="3" fill="#6f6c66"/><rect x="432.3" y="38" width="54.8" height="26" rx="3" fill="#F4F4F6"/><rect x="434.7" y="72" width="4.4" height="26" rx="3" fill="#F5C451"/><rect x="439.6" y="4" width="62.8" height="26" rx="3" fill="#F5C451"/><rect x="441.6" y="38" width="4.0" height="26" rx="3" fill="#F4F4F6"/><rect x="444.8" y="72" width="34.5" height="26" rx="3" fill="#F5C451"/><rect x="452.8" y="4" width="62.8" height="26" rx="3" fill="#F5C451"/><rect x="456.0" y="140" width="98.8" height="26" rx="3" fill="#6f6c66"/><rect x="460.6" y="72" width="34.8" height="26" rx="3" fill="#F5C451"/><rect x="460.4" y="38" width="5.3" height="26" rx="3" fill="#F4F4F6"/><rect x="462.8" y="4" width="62.8" height="26" rx="3" fill="#F5C451"/><rect x="466.0" y="140" width="78.8" height="26" rx="3" fill="#6f6c66"/><rect x="468.7" y="38" width="6.0" height="26" rx="3" fill="#F4F4F6"/><rect x="476.5" y="38" width="3.7" height="26" rx="3" fill="#F4F4F6"/><rect x="479.6" y="4" width="62.8" height="26" rx="3" fill="#F5C451"/><rect x="481.5" y="4" width="10.0" height="26" rx="3" fill="#F5C451"/><rect x="489.3" y="4" width="6.8" height="26" rx="3" fill="#F5C451"/><rect x="496.0" y="140" width="98.8" height="26" rx="3" fill="#6f6c66"/><rect x="497.6" y="140" width="46.5" height="26" rx="3" fill="#6f6c66"/><rect x="497.6" y="38" width="46.5" height="26" rx="3" fill="#F4F4F6"/><rect x="499.2" y="4" width="9.1" height="26" rx="3" fill="#F5C451"/><rect x="501.8" y="4" width="8.3" height="26" rx="3" fill="#F5C451"/><rect x="505.6" y="38" width="7.0" height="26" rx="3" fill="#F4F4F6"/><rect x="508.4" y="140" width="35.6" height="26" rx="3" fill="#6f6c66"/><rect x="508.8" y="140" width="35.6" height="26" rx="3" fill="#6f6c66"/><rect x="509.7" y="4" width="34.0" height="26" rx="3" fill="#F5C451"/><rect x="513.6" y="38" width="13.1" height="26" rx="3" fill="#F4F4F6"/><rect x="519.8" y="4" width="13.8" height="26" rx="3" fill="#F5C451"/><rect x="521.6" y="38" width="4.0" height="26" rx="3" fill="#F4F4F6"/><rect x="529.2" y="72" width="14.8" height="26" rx="3" fill="#F5C451"/><rect x="529.6" y="38" width="3.6" height="26" rx="3" fill="#F4F4F6"/><rect x="531.7" y="38" width="11.6" height="26" rx="3" fill="#F4F4F6"/><rect x="534.0" y="72" width="10.0" height="26" rx="3" fill="#F5C451"/><rect x="534.4" y="38" width="4.7" height="26" rx="3" fill="#F4F4F6"/><rect x="537.6" y="38" width="4.6" height="26" rx="3" fill="#F4F4F6"/><rect x="542.4" y="38" width="2.4" height="26" rx="3" fill="#F4F4F6"/><rect x="546.1" y="106" width="34.0" height="26" rx="3" fill="#9d9a93"/><rect x="542.9" y="174" width="104.4" height="26" rx="3" fill="#F4F4F6"/><rect x="552.8" y="72" width="27.6" height="26" rx="3" fill="#F5C451"/><rect x="552.3" y="106" width="27.6" height="26" rx="3" fill="#9d9a93"/><rect x="552.3" y="106" width="27.6" height="26" rx="3" fill="#9d9a93"/><rect x="561.6" y="106" width="3.8" height="26" rx="3" fill="#9d9a93"/><rect x="569.6" y="106" width="7.7" height="26" rx="3" fill="#9d9a93"/><rect x="572.8" y="140" width="8.4" height="26" rx="3" fill="#6f6c66"/><rect x="572.1" y="140" width="98.8" height="26" rx="3" fill="#6f6c66"/><rect x="578.0" y="140" width="138.8" height="26" rx="3" fill="#6f6c66"/><rect x="575.0" y="106" width="138.8" height="26" rx="3" fill="#9d9a93"/><rect x="582.4" y="72" width="25.4" height="26" rx="3" fill="#F5C451"/><rect x="581.9" y="38" width="54.8" height="26" rx="3" fill="#F4F4F6"/><rect x="579.1" y="140" width="98.8" height="26" rx="3" fill="#6f6c66"/><rect x="582.4" y="38" width="53.2" height="26" rx="3" fill="#F4F4F6"/><rect x="582.4" y="38" width="53.2" height="26" rx="3" fill="#F4F4F6"/><rect x="582.4" y="38" width="3.8" height="26" rx="3" fill="#F4F4F6"/><rect x="582.4" y="38" width="54.8" height="26" rx="3" fill="#F4F4F6"/><rect x="582.4" y="38" width="52.1" height="26" rx="3" fill="#F4F4F6"/><rect x="582.4" y="38" width="10.4" height="26" rx="3" fill="#F4F4F6"/><rect x="585.2" y="4" width="13.8" height="26" rx="3" fill="#F5C451"/><rect x="590.1" y="38" width="3.8" height="26" rx="3" fill="#F4F4F6"/><rect x="593.2" y="4" width="13.8" height="26" rx="3" fill="#F5C451"/><rect x="593.2" y="38" width="13.7" height="26" rx="3" fill="#F4F4F6"/><rect x="595.2" y="72" width="34.8" height="26" rx="3" fill="#F5C451"/><rect x="596.8" y="38" width="7.1" height="26" rx="3" fill="#F4F4F6"/><rect x="601.1" y="4" width="13.4" height="26" rx="3" fill="#F5C451"/><rect x="601.2" y="38" width="13.5" height="26" rx="3" fill="#F4F4F6"/><rect x="602.8" y="38" width="4.0" height="26" rx="3" fill="#F4F4F6"/><rect x="608.0" y="72" width="34.8" height="26" rx="3" fill="#F5C451"/><rect x="608.0" y="38" width="27.6" height="26" rx="3" fill="#F4F4F6"/><rect x="609.2" y="4" width="13.6" height="26" rx="3" fill="#F5C451"/><rect x="609.6" y="38" width="12.3" height="26" rx="3" fill="#F4F4F6"/><rect x="615.6" y="38" width="4.6" height="26" rx="3" fill="#F4F4F6"/><rect x="617.2" y="4" width="13.0" height="26" rx="3" fill="#F5C451"/><rect x="617.2" y="38" width="13.3" height="26" rx="3" fill="#F4F4F6"/><rect x="622.4" y="38" width="3.7" height="26" rx="3" fill="#F4F4F6"/><rect x="625.1" y="4" width="10.0" height="26" rx="3" fill="#F5C451"/><rect x="628.8" y="38" width="6.8" height="26" rx="3" fill="#F4F4F6"/><rect x="630.1" y="140" width="5.2" height="26" rx="3" fill="#6f6c66"/><rect x="635.1" y="38" width="2.4" height="26" rx="3" fill="#F4F4F6"/><rect x="636.8" y="72" width="3.7" height="26" rx="3" fill="#F5C451"/><rect x="636.3" y="140" width="98.8" height="26" rx="3" fill="#6f6c66"/><rect x="636.8" y="4" width="12.7" height="26" rx="3" fill="#F5C451"/><rect x="636.8" y="38" width="54.8" height="26" rx="3" fill="#F4F4F6"/><rect x="636.8" y="38" width="4.7" height="26" rx="3" fill="#F4F4F6"/><rect x="636.8" y="38" width="50.4" height="26" rx="3" fill="#F4F4F6"/><rect x="636.8" y="38" width="34.6" height="26" rx="3" fill="#F4F4F6"/><rect x="636.8" y="38" width="3.5" height="26" rx="3" fill="#F4F4F6"/><rect x="646.0" y="38" width="13.1" height="26" rx="3" fill="#F4F4F6"/><rect x="647.6" y="38" width="13.2" height="26" rx="3" fill="#F4F4F6"/><rect x="647.7" y="4" width="18.7" height="26" rx="3" fill="#F5C451"/><rect x="649.4" y="72" width="34.8" height="26" rx="3" fill="#F5C451"/><rect x="651.2" y="38" width="4.4" height="26" rx="3" fill="#F4F4F6"/><rect x="652.6" y="38" width="5.7" height="26" rx="3" fill="#F4F4F6"/><rect x="651.3" y="38" width="32.4" height="26" rx="3" fill="#F4F4F6"/><rect x="657.2" y="38" width="13.6" height="26" rx="3" fill="#F4F4F6"/><rect x="657.2" y="38" width="12.7" height="26" rx="3" fill="#F4F4F6"/><rect x="659.2" y="72" width="21.4" height="26" rx="3" fill="#F5C451"/><rect x="659.2" y="4" width="4.7" height="26" rx="3" fill="#F5C451"/><rect x="665.6" y="38" width="5.4" height="26" rx="3" fill="#F4F4F6"/><rect x="668.4" y="4" width="12.8" height="26" rx="3" fill="#F5C451"/><rect x="668.8" y="38" width="7.3" height="26" rx="3" fill="#F4F4F6"/><rect x="670.6" y="72" width="34.8" height="26" rx="3" fill="#F5C451"/><rect x="673.1" y="38" width="13.0" height="26" rx="3" fill="#F4F4F6"/><rect x="675.2" y="4" width="7.4" height="26" rx="3" fill="#F5C451"/><rect x="675.2" y="38" width="13.2" height="26" rx="3" fill="#F4F4F6"/><rect x="681.1" y="38" width="6.8" height="26" rx="3" fill="#F4F4F6"/><rect x="682.5" y="140" width="98.8" height="26" rx="3" fill="#6f6c66"/><rect x="687.5" y="140" width="98.8" height="26" rx="3" fill="#6f6c66"/><rect x="687.5" y="4" width="62.8" height="26" rx="3" fill="#F5C451"/><rect x="689.6" y="140" width="60.7" height="26" rx="3" fill="#6f6c66"/><rect x="689.6" y="106" width="53.6" height="26" rx="3" fill="#9d9a93"/><rect x="692.5" y="140" width="58.0" height="26" rx="3" fill="#6f6c66"/><rect x="704.4" y="140" width="43.4" height="26" rx="3" fill="#6f6c66"/><rect x="713.2" y="140" width="37.2" height="26" rx="3" fill="#6f6c66"/><rect x="713.6" y="106" width="6.6" height="26" rx="3" fill="#9d9a93"/><rect x="717.9" y="72" width="32.4" height="26" rx="3" fill="#F5C451"/><rect x="719.6" y="106" width="29.2" height="26" rx="3" fill="#9d9a93"/><rect x="723.5" y="106" width="26.0" height="26" rx="3" fill="#9d9a93"/><rect x="738.1" y="106" width="11.6" height="26" rx="3" fill="#9d9a93"/><rect x="737.1" y="106" width="10.0" height="26" rx="3" fill="#9d9a93"/><rect x="752.0" y="140" width="49.8" height="26" rx="3" fill="#6f6c66"/><rect x="752.0" y="38" width="12.1" height="26" rx="3" fill="#F4F4F6"/><rect x="760.3" y="72" width="32.4" height="26" rx="3" fill="#F5C451"/><rect x="764.7" y="4" width="27.1" height="26" rx="3" fill="#F5C451"/><rect x="764.8" y="38" width="3.7" height="26" rx="3" fill="#F4F4F6"/><rect x="768.0" y="4" width="7.6" height="26" rx="3" fill="#F5C451"/><rect x="768.0" y="38" width="6.2" height="26" rx="3" fill="#F4F4F6"/><rect x="774.0" y="140" width="27.6" height="26" rx="3" fill="#6f6c66"/><rect x="773.9" y="38" width="4.0" height="26" rx="3" fill="#F4F4F6"/><rect x="776.0" y="38" width="5.0" height="26" rx="3" fill="#F4F4F6"/><rect x="777.2" y="4" width="24.4" height="26" rx="3" fill="#F5C451"/><rect x="782.6" y="4" width="18.0" height="26" rx="3" fill="#F5C451"/><rect x="783.6" y="38" width="4.2" height="26" rx="3" fill="#F4F4F6"/><rect x="787.2" y="4" width="14.8" height="26" rx="3" fill="#F5C451"/><rect x="789.6" y="38" width="11.6" height="26" rx="3" fill="#F4F4F6"/><rect x="790.8" y="4" width="10.0" height="26" rx="3" fill="#F5C451"/><rect x="793.6" y="38" width="8.4" height="26" rx="3" fill="#F4F4F6"/><rect x="795.1" y="38" width="3.7" height="26" rx="3" fill="#F4F4F6"/><rect x="804.3" y="72" width="34.8" height="26" rx="3" fill="#F5C451"/><rect x="806.0" y="38" width="54.8" height="26" rx="3" fill="#F4F4F6"/><rect x="812.3" y="72" width="4.9" height="26" rx="3" fill="#F5C451"/><rect x="817.2" y="38" width="31.9" height="26" rx="3" fill="#F4F4F6"/><rect x="819.5" y="38" width="35.4" height="26" rx="3" fill="#F4F4F6"/><rect x="822.4" y="72" width="22.8" height="26" rx="3" fill="#F5C451"/><rect x="821.6" y="38" width="8.9" height="26" rx="3" fill="#F4F4F6"/><rect x="824.0" y="38" width="6.2" height="26" rx="3" fill="#F4F4F6"/><rect x="823.8" y="38" width="6.3" height="26" rx="3" fill="#F4F4F6"/><rect x="824.3" y="38" width="42.0" height="26" rx="3" fill="#F4F4F6"/><rect x="828.3" y="72" width="26.6" height="26" rx="3" fill="#F5C451"/><rect x="829.2" y="38" width="37.2" height="26" rx="3" fill="#F4F4F6"/><rect x="830.4" y="38" width="5.0" height="26" rx="3" fill="#F4F4F6"/><rect x="833.2" y="72" width="26.1" height="26" rx="3" fill="#F5C451"/><rect x="836.8" y="38" width="4.3" height="26" rx="3" fill="#F4F4F6"/><rect x="766.5" y="174" width="224.5" height="26" rx="3" fill="#F4F4F6"/><rect x="837.1" y="140" width="29.2" height="26" rx="3" fill="#6f6c66"/><rect x="837.9" y="72" width="3.7" height="26" rx="3" fill="#F5C451"/><rect x="840.0" y="38" width="6.9" height="26" rx="3" fill="#F4F4F6"/><rect x="842.8" y="72" width="10.0" height="26" rx="3" fill="#F5C451"/><rect x="844.8" y="38" width="6.0" height="26" rx="3" fill="#F4F4F6"/><rect x="849.1" y="72" width="11.3" height="26" rx="3" fill="#F5C451"/><rect x="849.6" y="38" width="7.4" height="26" rx="3" fill="#F4F4F6"/><rect x="854.4" y="38" width="4.6" height="26" rx="3" fill="#F4F4F6"/><rect x="855.5" y="72" width="10.6" height="26" rx="3" fill="#F5C451"/><rect x="860.8" y="38" width="4.2" height="26" rx="3" fill="#F4F4F6"/><rect x="860.8" y="38" width="6.8" height="26" rx="3" fill="#F4F4F6"/><rect x="863.5" y="72" width="3.6" height="26" rx="3" fill="#F5C451"/><rect x="865.6" y="38" width="2.4" height="26" rx="3" fill="#F4F4F6"/><rect x="866.7" y="72" width="2.4" height="26" rx="3" fill="#F5C451"/><rect x="868.8" y="4" width="13.3" height="26" rx="3" fill="#F5C451"/><rect x="868.8" y="38" width="38.8" height="26" rx="3" fill="#F4F4F6"/><rect x="872.5" y="38" width="34.0" height="26" rx="3" fill="#F4F4F6"/><rect x="873.4" y="38" width="7.1" height="26" rx="3" fill="#F4F4F6"/><rect x="878.7" y="4" width="27.6" height="26" rx="3" fill="#F5C451"/><rect x="880.0" y="38" width="27.6" height="26" rx="3" fill="#F4F4F6"/><rect x="884.3" y="72" width="34.8" height="26" rx="3" fill="#F5C451"/><rect x="884.8" y="38" width="22.8" height="26" rx="3" fill="#F4F4F6"/><rect x="885.1" y="4" width="21.2" height="26" rx="3" fill="#F5C451"/><rect x="885.1" y="38" width="21.2" height="26" rx="3" fill="#F4F4F6"/><rect x="892.3" y="72" width="14.8" height="26" rx="3" fill="#F5C451"/><rect x="891.8" y="4" width="14.8" height="26" rx="3" fill="#F5C451"/><rect x="892.8" y="38" width="8.0" height="26" rx="3" fill="#F4F4F6"/><rect x="899.2" y="38" width="8.4" height="26" rx="3" fill="#F4F4F6"/><rect x="905.1" y="4" width="2.4" height="26" rx="3" fill="#F5C451"/><rect x="905.4" y="38" width="2.4" height="26" rx="3" fill="#F4F4F6"/><rect x="908.8" y="106" width="14.2" height="26" rx="3" fill="#9d9a93"/><rect x="910.4" y="106" width="37.2" height="26" rx="3" fill="#9d9a93"/><rect x="909.2" y="106" width="37.2" height="26" rx="3" fill="#9d9a93"/><rect x="909.2" y="106" width="37.2" height="26" rx="3" fill="#9d9a93"/><rect x="914.8" y="106" width="6.9" height="26" rx="3" fill="#9d9a93"/><rect x="920.0" y="106" width="27.6" height="26" rx="3" fill="#9d9a93"/><rect x="918.7" y="106" width="27.6" height="26" rx="3" fill="#9d9a93"/><rect x="923.7" y="106" width="13.6" height="26" rx="3" fill="#9d9a93"/><rect x="931.7" y="106" width="14.8" height="26" rx="3" fill="#9d9a93"/><rect x="948.8" y="106" width="4.9" height="26" rx="3" fill="#9d9a93"/><rect x="950.4" y="106" width="13.4" height="26" rx="3" fill="#9d9a93"/><rect x="949.2" y="106" width="23.7" height="26" rx="3" fill="#9d9a93"/><rect x="950.4" y="106" width="5.0" height="26" rx="3" fill="#9d9a93"/><rect x="954.8" y="106" width="7.2" height="26" rx="3" fill="#9d9a93"/><rect x="960.0" y="72" width="19.6" height="26" rx="3" fill="#F5C451"/><rect x="961.6" y="106" width="42.0" height="26" rx="3" fill="#9d9a93"/><rect x="964.6" y="106" width="7.2" height="26" rx="3" fill="#9d9a93"/><rect x="970.0" y="106" width="31.8" height="26" rx="3" fill="#9d9a93"/><rect x="976.0" y="106" width="27.6" height="26" rx="3" fill="#9d9a93"/><rect x="980.8" y="106" width="5.4" height="26" rx="3" fill="#9d9a93"/><rect x="982.4" y="106" width="21.2" height="26" rx="3" fill="#9d9a93"/><rect x="981.1" y="106" width="19.6" height="26" rx="3" fill="#9d9a93"/><rect x="987.2" y="106" width="6.1" height="26" rx="3" fill="#9d9a93"/><rect x="989.9" y="72" width="13.2" height="26" rx="3" fill="#F5C451"/><rect x="991.4" y="4" width="62.8" height="26" rx="3" fill="#F5C451"/><rect x="992.0" y="106" width="4.2" height="26" rx="3" fill="#9d9a93"/><rect x="993.6" y="106" width="5.3" height="26" rx="3" fill="#9d9a93"/><rect x="993.9" y="106" width="8.4" height="26" rx="3" fill="#9d9a93"/><rect x="998.4" y="106" width="3.8" height="26" rx="3" fill="#9d9a93"/><rect x="999.5" y="72" width="3.6" height="26" rx="3" fill="#F5C451"/><rect x="1004.8" y="72" width="34.3" height="26" rx="3" fill="#F5C451"/><rect x="1004.8" y="140" width="59.4" height="26" rx="3" fill="#6f6c66"/><rect x="1004.8" y="4" width="33.9" height="26" rx="3" fill="#F5C451"/><rect x="1004.8" y="38" width="5.0" height="26" rx="3" fill="#F4F4F6"/><rect x="980.1" y="174" width="126.9" height="26" rx="3" fill="#F4F4F6"/><rect x="1008.0" y="4" width="62.8" height="26" rx="3" fill="#F5C451"/><rect x="1006.7" y="38" width="54.8" height="26" rx="3" fill="#F4F4F6"/><rect x="1010.7" y="140" width="69.2" height="26" rx="3" fill="#6f6c66"/><rect x="1012.8" y="38" width="18.6" height="26" rx="3" fill="#F4F4F6"/><rect x="1018.7" y="4" width="61.2" height="26" rx="3" fill="#F5C451"/><rect x="1020.7" y="4" width="4.7" height="26" rx="3" fill="#F5C451"/><rect x="1020.8" y="38" width="6.7" height="26" rx="3" fill="#F4F4F6"/><rect x="1020.8" y="38" width="54.8" height="26" rx="3" fill="#F4F4F6"/><rect x="1023.8" y="38" width="11.3" height="26" rx="3" fill="#F4F4F6"/><rect x="1022.9" y="38" width="54.8" height="26" rx="3" fill="#F4F4F6"/><rect x="1025.6" y="4" width="23.7" height="26" rx="3" fill="#F5C451"/><rect x="1027.6" y="38" width="51.6" height="26" rx="3" fill="#F4F4F6"/><rect x="1023.9" y="140" width="98.8" height="26" rx="3" fill="#6f6c66"/><rect x="1033.6" y="4" width="39.0" height="26" rx="3" fill="#F5C451"/><rect x="1033.6" y="38" width="14.8" height="26" rx="3" fill="#F4F4F6"/><rect x="1033.6" y="72" width="18.8" height="26" rx="3" fill="#F5C451"/><rect x="1032.8" y="38" width="4.7" height="26" rx="3" fill="#F4F4F6"/><rect x="1040.0" y="38" width="4.1" height="26" rx="3" fill="#F4F4F6"/><rect x="1044.8" y="4" width="20.3" height="26" rx="3" fill="#F5C451"/><rect x="1046.4" y="38" width="4.3" height="26" rx="3" fill="#F4F4F6"/><rect x="1052.8" y="38" width="27.6" height="26" rx="3" fill="#F4F4F6"/><rect x="1056.0" y="4" width="24.4" height="26" rx="3" fill="#F5C451"/><rect x="1062.0" y="72" width="4.8" height="26" rx="3" fill="#F5C451"/><rect x="1062.4" y="4" width="18.0" height="26" rx="3" fill="#F5C451"/><rect x="1063.9" y="38" width="4.6" height="26" rx="3" fill="#F4F4F6"/><rect x="1067.6" y="4" width="11.6" height="26" rx="3" fill="#F5C451"/><rect x="1070.4" y="72" width="10.0" height="26" rx="3" fill="#F5C451"/><rect x="1068.2" y="38" width="10.0" height="26" rx="3" fill="#F4F4F6"/><rect x="1075.0" y="4" width="3.6" height="26" rx="3" fill="#F5C451"/><rect x="1076.3" y="72" width="3.6" height="26" rx="3" fill="#F5C451"/><rect x="1076.6" y="38" width="3.6" height="26" rx="3" fill="#F4F4F6"/><rect x="1115.2" y="4" width="18.0" height="26" rx="3" fill="#F5C451"/><rect x="1120.0" y="4" width="13.2" height="26" rx="3" fill="#F5C451"/><rect x="1128.0" y="140" width="5.2" height="26" rx="3" fill="#6f6c66"/><rect x="1129.6" y="4" width="3.6" height="26" rx="3" fill="#F5C451"/><rect x="1132.8" y="4" width="2.4" height="26" rx="3" fill="#F5C451"/><rect x="1134.4" y="4" width="21.0" height="26" rx="3" fill="#F5C451"/><rect x="1138.0" y="4" width="10.8" height="26" rx="3" fill="#F5C451"/><rect x="1139.5" y="4" width="32.8" height="26" rx="3" fill="#F5C451"/><rect x="1141.7" y="4" width="56.4" height="26" rx="3" fill="#F5C451"/><rect x="1142.2" y="140" width="54.8" height="26" rx="3" fill="#6f6c66"/><rect x="1143.2" y="4" width="54.8" height="26" rx="3" fill="#F5C451"/><rect x="1145.6" y="4" width="53.2" height="26" rx="3" fill="#F5C451"/><rect x="1149.2" y="4" width="48.4" height="26" rx="3" fill="#F5C451"/><rect x="1150.2" y="4" width="48.4" height="26" rx="3" fill="#F5C451"/><rect x="1153.2" y="4" width="7.7" height="26" rx="3" fill="#F5C451"/><rect x="1158.2" y="4" width="40.4" height="26" rx="3" fill="#F5C451"/><rect x="655.0" y="174" width="129.9" height="26" rx="3" fill="#F4F4F6"/><rect x="879.3" y="174" width="48.6" height="26" rx="3" fill="#F4F4F6"/><rect x="1038.6" y="174" width="90.8" height="26" rx="3" fill="#F4F4F6"/></svg></div>
+      <p class="leva-formatos"><span><b>AAF</b> e <b>XML</b> com as trilhas montadas</span><span><b>WAV</b> separado por trilha</span><span><b>MP4</b> com o som para aprovar</span></p>
+      <p class="leva-miudo">As trilhas são as do comercial do começo da página: 421 sons em 30 segundos de filme.</p>
+    </article>
+
+    <div class="leva-par">
+      <article class="leva-muda">
+        <h3>Pediram uma mudança? Troque só ela.</h3>
+        <ol class="leva-conversa" aria-label="Exemplo de conversa">
+          <li class="eu">A porta está pesada demais.</li>
+          <li>Troquei por uma porta de madeira leve. O resto do filme ficou igual.</li>
+          <li class="eu">Mais chuva na segunda cena.</li>
+          <li>Subi a chuva só nessa cena.</li>
+        </ol>
+        <p>Escreva ou fale, como numa conversa. Não gostou? Um clique desfaz.</p>
+      </article>
+      <article class="leva-seu">
+        <h3>Tem o seu banco? Ele procura lá também.</h3>
+        <p>Aponte as pastas de som que você já tem ou ligue a sua conta do Splice. Quanto mais sons, mais perto da cena ele chega. Os arquivos ficam onde estão.</p>
+        <details>
+          <summary>Como montar a sua biblioteca</summary>
           <ol>
             <li>Assine um banco com licença de uso, como o Artlist ou a Epidemic Sound, e baixe o máximo que puder.</li>
             <li>Comece pelo que todo filme pede: passos, roupa, ambientes, portas e objetos.</li>
             <li>Guarde tudo em pastas no computador e aponte para elas em Biblioteca de sons. Os arquivos ficam onde estão.</li>
             <li>Dê nomes claros, porque o app lê o nome e a duração. Assim:</li>
           </ol>
-        </div>
-        <ul class="arquivos" aria-hidden="true">
-          <li>Passos - sapato social, madeira 01.wav</li>
-          <li>Roupa - algodão, braço 03.wav</li>
-          <li>Pombos - voo, asas 02.wav</li>
-          <li>Rua calma - Paris, manhã.wav</li>
-        </ul>
+          
+        </details>
       </article>
-      <ul class="conectores">
-        <li><b>Claude</b><span>O cérebro: assiste o filme e faz o mapa. Já vem no plano</span></li>
-        <li><b>Sua biblioteca</b><span>As pastas de som que você já tem</span></li>
-        <li><b>Banco do Timeline</b><span>2.258 sons, com gravações reais, que já vêm no app</span></li>
-        <li><b>Splice</b><span>Sons do catálogo, pela sua conta</span></li>
-        <li><b>E outros conectores</b><span>A lista cresce com o app</span></li>
-        <li class="fim" id="whatsapp"><b>WhatsApp</b><span>Em breve, e só se você quiser. <a href="whatsapp.html">Como vai funcionar</a></span></li>
-      </ul>
     </div>
   </section>
 
-  <section class="biblio" id="library" aria-labelledby="library-t">
-    <canvas aria-hidden="true"></canvas>
-    <div class="biblio-texto">
-      <h2 id="library-t">A música do seu vídeo <mark>está pronta.</mark></h2>
-      <p>Na Timeline Library você ouve a trilha inteira, escolhe e baixa com licença. Para filme, marca e redes.</p>
-      <div class="biblio-acoes"><a class="botao botao--amarelo botao--g" href="trilhas.html">Escolher a trilha</a><button class="botao biblio-tocar" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="ir" d="M7 4l13 8-13 8z"/><path class="pausa" d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg><span>Ouvir agora</span></button></div>
-    </div>
-    <div class="arco" aria-hidden="true"></div>
-    <div class="biblio-pe"><p class="biblio-legenda"><b lang="en"></b><span></span></p><a class="biblio-ver" href="trilhas.html">Baixar por <b>US$ 7</b></a><p class="biblio-aviso" role="status"></p></div>
-    <ul class="biblio-fatos"><li><h3>US$ 7</h3><p>Paga uma vez e usa em quantos vídeos quiser.</p></li><li><h3>60, 45, 30 e 15 s</h3><p>Além da inteira, cada trilha já vem cortada.</p></li><li><h3>Abra e remixe<em>Novo</em></h3><p>Desligue instrumentos, corte trechos e ponha o seu vídeo junto. Mexer é grátis. <a href="open-your-track/">Abrir uma trilha</a></p></li></ul>
-    <script type="application/json" class="biblio-dados">{"base": "", "loja": "trilhas.html", "ouvir": "Ouvir agora", "parar": "Pausar", "erro": "A trilha não carregou. Tente de novo.", "primeira": "canoa", "precos": {"canoa": "7", "sapato-de-domingo": "7", "terraco": "7", "estrada-clara": "7", "pe-na-terra": "7", "feira-boa": "7", "meio-dia-na-praca": "7", "volta-da-tabla": "7", "janela-do-trem": "7", "seis-cordas": "7", "poeira-boa": "7", "primeira-luz": "7", "sol-na-laje": "7", "casa-de-campo": "7", "varal-no-sol": "7", "salto-de-verniz": "7", "bicicleta-emprestada": "7", "pimenta-doce": "7", "roda-de-sabado": "7", "folego": "7", "fogueira-baixa": "7", "deixa-pra-la": "7", "correndo-na-chuva": "7", "meia-sombra": "7", "quintal-da-frente": "7", "beira-de-estrada": "7", "cafe-no-mato": "7", "cinco-no-chao": "7", "domingo-na-serra": "7", "varanda-67": "7", "vagalume": "7", "bossa-de-tarde": "7", "mare-mansa": "7", "sapato-novo": "7"}}</script>
-  </section>
-
-  <section class="studio chatm" id="chat-music">
+  <section class="videos prova" id="videos">
     <div class="aberto-topo">
-      <h2>Timeline<br>Chat Music.</h2>
-      <div>
-        <span class="selo">Dentro do Timeline Studio</span>
-        <p>Faça música conversando. Você pede e escolhe; o chat escreve as notas e monta os loops, canal por canal. O som vem de instrumentos e gravações, não de um gerador de música.</p>
-      </div>
+      <h2>Ouça em outros filmes.</h2>
+      <p>Os dois começaram mudos. O chat analisou a cena, escolheu cada som e pôs no quadro.</p>
     </div>
-    <figure class="chatm-cena" aria-label="Exemplo: três pedidos no chat e os cinco canais que eles viram">
-      <ol class="chatm-pedidos">
-        <li>Um piano calmo, com baixo e pad. 84 BPM, 30 segundos.</li>
-        <li>Agora um violoncelo por baixo.</li>
-        <li>Percussão leve só no fim.</li>
-      </ol>
-      <ul class="chatm-pistas">
-        <li class="pista pista--n"><b>Piano</b><span class="pista-som" aria-hidden="true"><svg viewBox="0 0 720 44" preserveAspectRatio="none"><rect x="0" y="8" width="34" height="5" rx="2"/><rect x="45" y="17" width="34" height="5" rx="2"/><rect x="90" y="26" width="34" height="5" rx="2"/><rect x="135" y="14" width="34" height="5" rx="2"/><rect x="180" y="30" width="34" height="5" rx="2"/><rect x="225" y="20" width="34" height="5" rx="2"/><rect x="270" y="11" width="34" height="5" rx="2"/><rect x="315" y="24" width="34" height="5" rx="2"/><rect x="360" y="8" width="34" height="5" rx="2"/><rect x="405" y="17" width="34" height="5" rx="2"/><rect x="450" y="26" width="34" height="5" rx="2"/><rect x="495" y="14" width="34" height="5" rx="2"/><rect x="540" y="30" width="34" height="5" rx="2"/><rect x="585" y="20" width="34" height="5" rx="2"/><rect x="630" y="11" width="34" height="5" rx="2"/><rect x="675" y="24" width="34" height="5" rx="2"/></svg></span><em>Notas</em></li>
-        <li class="pista pista--g"><b>Violoncelo</b><span class="pista-som" aria-hidden="true"><svg viewBox="0 0 720 44" preserveAspectRatio="none"><rect x="0.0" y="18.5" width="3.4" height="7" rx="1.7"/><rect x="7.0" y="18.0" width="3.4" height="8" rx="1.7"/><rect x="14.0" y="16.0" width="3.4" height="12" rx="1.7"/><rect x="21.0" y="18.5" width="3.4" height="7" rx="1.7"/><rect x="28.0" y="18.0" width="3.4" height="8" rx="1.7"/><rect x="35.0" y="17.5" width="3.4" height="9" rx="1.7"/><rect x="42.0" y="20.0" width="3.4" height="4" rx="1.7"/><rect x="49.0" y="18.0" width="3.4" height="8" rx="1.7"/><rect x="56.0" y="17.0" width="3.4" height="10" rx="1.7"/><rect x="63.0" y="16.0" width="3.4" height="12" rx="1.7"/><rect x="70.0" y="20.0" width="3.4" height="4" rx="1.7"/><rect x="77.0" y="19.0" width="3.4" height="6" rx="1.7"/><rect x="84.0" y="20.0" width="3.4" height="4" rx="1.7"/><rect x="91.0" y="15.5" width="3.4" height="13" rx="1.7"/><rect x="98.0" y="16.0" width="3.4" height="12" rx="1.7"/><rect x="105.0" y="20.5" width="3.4" height="3" rx="1.7"/><rect x="112.0" y="14.0" width="3.4" height="16" rx="1.7"/><rect x="119.0" y="14.0" width="3.4" height="16" rx="1.7"/><rect x="126.0" y="16.0" width="3.4" height="12" rx="1.7"/><rect x="133.0" y="16.0" width="3.4" height="12" rx="1.7"/><rect x="140.0" y="19.5" width="3.4" height="5" rx="1.7"/><rect x="147.0" y="20.5" width="3.4" height="3" rx="1.7"/><rect x="154.0" y="16.5" width="3.4" height="11" rx="1.7"/><rect x="161.0" y="20.0" width="3.4" height="4" rx="1.7"/><rect x="168.0" y="19.0" width="3.4" height="6" rx="1.7"/><rect x="175.0" y="18.5" width="3.4" height="7" rx="1.7"/><rect x="182.0" y="20.0" width="3.4" height="4" rx="1.7"/><rect x="189.0" y="17.0" width="3.4" height="10" rx="1.7"/><rect x="196.0" y="17.0" width="3.4" height="10" rx="1.7"/><rect x="203.0" y="13.5" width="3.4" height="17" rx="1.7"/><rect x="210.0" y="16.0" width="3.4" height="12" rx="1.7"/><rect x="217.0" y="15.0" width="3.4" height="14" rx="1.7"/><rect x="224.0" y="16.0" width="3.4" height="12" rx="1.7"/><rect x="231.0" y="15.0" width="3.4" height="14" rx="1.7"/><rect x="238.0" y="16.5" width="3.4" height="11" rx="1.7"/><rect x="245.0" y="18.0" width="3.4" height="8" rx="1.7"/><rect x="252.0" y="11.5" width="3.4" height="21" rx="1.7"/><rect x="259.0" y="11.5" width="3.4" height="21" rx="1.7"/><rect x="266.0" y="13.0" width="3.4" height="18" rx="1.7"/><rect x="273.0" y="14.0" width="3.4" height="16" rx="1.7"/><rect x="280.0" y="17.5" width="3.4" height="9" rx="1.7"/><rect x="287.0" y="18.0" width="3.4" height="8" rx="1.7"/><rect x="294.0" y="17.5" width="3.4" height="9" rx="1.7"/><rect x="301.0" y="19.5" width="3.4" height="5" rx="1.7"/><rect x="308.0" y="13.0" width="3.4" height="18" rx="1.7"/><rect x="315.0" y="16.5" width="3.4" height="11" rx="1.7"/><rect x="322.0" y="12.0" width="3.4" height="20" rx="1.7"/><rect x="329.0" y="16.5" width="3.4" height="11" rx="1.7"/><rect x="336.0" y="10.5" width="3.4" height="23" rx="1.7"/><rect x="343.0" y="11.5" width="3.4" height="21" rx="1.7"/><rect x="350.0" y="20.0" width="3.4" height="4" rx="1.7"/><rect x="357.0" y="18.0" width="3.4" height="8" rx="1.7"/><rect x="364.0" y="10.5" width="3.4" height="23" rx="1.7"/><rect x="371.0" y="15.0" width="3.4" height="14" rx="1.7"/><rect x="378.0" y="9.5" width="3.4" height="25" rx="1.7"/><rect x="385.0" y="15.5" width="3.4" height="13" rx="1.7"/><rect x="392.0" y="19.0" width="3.4" height="6" rx="1.7"/><rect x="399.0" y="13.0" width="3.4" height="18" rx="1.7"/><rect x="406.0" y="11.5" width="3.4" height="21" rx="1.7"/><rect x="413.0" y="17.0" width="3.4" height="10" rx="1.7"/><rect x="420.0" y="19.0" width="3.4" height="6" rx="1.7"/><rect x="427.0" y="16.0" width="3.4" height="12" rx="1.7"/><rect x="434.0" y="9.0" width="3.4" height="26" rx="1.7"/><rect x="441.0" y="11.0" width="3.4" height="22" rx="1.7"/><rect x="448.0" y="18.5" width="3.4" height="7" rx="1.7"/><rect x="455.0" y="17.0" width="3.4" height="10" rx="1.7"/><rect x="462.0" y="18.5" width="3.4" height="7" rx="1.7"/><rect x="469.0" y="19.0" width="3.4" height="6" rx="1.7"/><rect x="476.0" y="10.5" width="3.4" height="23" rx="1.7"/><rect x="483.0" y="17.5" width="3.4" height="9" rx="1.7"/><rect x="490.0" y="13.0" width="3.4" height="18" rx="1.7"/><rect x="497.0" y="14.0" width="3.4" height="16" rx="1.7"/><rect x="504.0" y="17.5" width="3.4" height="9" rx="1.7"/><rect x="511.0" y="10.5" width="3.4" height="23" rx="1.7"/><rect x="518.0" y="18.0" width="3.4" height="8" rx="1.7"/><rect x="525.0" y="11.5" width="3.4" height="21" rx="1.7"/><rect x="532.0" y="18.0" width="3.4" height="8" rx="1.7"/><rect x="539.0" y="14.0" width="3.4" height="16" rx="1.7"/><rect x="546.0" y="17.0" width="3.4" height="10" rx="1.7"/><rect x="553.0" y="16.0" width="3.4" height="12" rx="1.7"/><rect x="560.0" y="7.0" width="3.4" height="30" rx="1.7"/><rect x="567.0" y="9.0" width="3.4" height="26" rx="1.7"/><rect x="574.0" y="15.5" width="3.4" height="13" rx="1.7"/><rect x="581.0" y="7.5" width="3.4" height="29" rx="1.7"/><rect x="588.0" y="16.5" width="3.4" height="11" rx="1.7"/><rect x="595.0" y="14.0" width="3.4" height="16" rx="1.7"/><rect x="602.0" y="8.0" width="3.4" height="28" rx="1.7"/><rect x="609.0" y="10.5" width="3.4" height="23" rx="1.7"/><rect x="616.0" y="18.0" width="3.4" height="8" rx="1.7"/><rect x="623.0" y="5.5" width="3.4" height="33" rx="1.7"/><rect x="630.0" y="16.5" width="3.4" height="11" rx="1.7"/><rect x="637.0" y="15.5" width="3.4" height="13" rx="1.7"/><rect x="644.0" y="8.5" width="3.4" height="27" rx="1.7"/><rect x="651.0" y="14.5" width="3.4" height="15" rx="1.7"/><rect x="658.0" y="15.0" width="3.4" height="14" rx="1.7"/><rect x="665.0" y="18.0" width="3.4" height="8" rx="1.7"/><rect x="672.0" y="20.5" width="3.4" height="3" rx="1.7"/><rect x="679.0" y="17.5" width="3.4" height="9" rx="1.7"/><rect x="686.0" y="19.5" width="3.4" height="5" rx="1.7"/><rect x="693.0" y="17.5" width="3.4" height="9" rx="1.7"/><rect x="700.0" y="18.5" width="3.4" height="7" rx="1.7"/><rect x="707.0" y="18.0" width="3.4" height="8" rx="1.7"/></svg></span><em>Gravação</em></li>
-        <li class="pista pista--n"><b>Baixo</b><span class="pista-som" aria-hidden="true"><svg viewBox="0 0 720 44" preserveAspectRatio="none"><rect x="0" y="30" width="78" height="5" rx="2"/><rect x="90" y="30" width="78" height="5" rx="2"/><rect x="180" y="30" width="78" height="5" rx="2"/><rect x="270" y="30" width="78" height="5" rx="2"/><rect x="360" y="24" width="78" height="5" rx="2"/><rect x="450" y="24" width="78" height="5" rx="2"/><rect x="540" y="34" width="78" height="5" rx="2"/><rect x="630" y="34" width="78" height="5" rx="2"/></svg></span><em>Notas</em></li>
-        <li class="pista pista--g"><b>Percussão</b><span class="pista-som" aria-hidden="true"><svg viewBox="0 0 720 44" preserveAspectRatio="none"><rect x="450.0" y="15.5" width="3.4" height="13" rx="1.7"/><rect x="457.0" y="12.0" width="3.4" height="20" rx="1.7"/><rect x="464.0" y="15.5" width="3.4" height="13" rx="1.7"/><rect x="471.0" y="14.0" width="3.4" height="16" rx="1.7"/><rect x="478.0" y="15.0" width="3.4" height="14" rx="1.7"/><rect x="485.0" y="20.0" width="3.4" height="4" rx="1.7"/><rect x="492.0" y="20.5" width="3.4" height="3" rx="1.7"/><rect x="499.0" y="18.5" width="3.4" height="7" rx="1.7"/><rect x="506.0" y="15.0" width="3.4" height="14" rx="1.7"/><rect x="513.0" y="16.0" width="3.4" height="12" rx="1.7"/><rect x="520.0" y="8.0" width="3.4" height="28" rx="1.7"/><rect x="527.0" y="15.5" width="3.4" height="13" rx="1.7"/><rect x="540.0" y="15.5" width="3.4" height="13" rx="1.7"/><rect x="547.0" y="12.0" width="3.4" height="20" rx="1.7"/><rect x="554.0" y="15.5" width="3.4" height="13" rx="1.7"/><rect x="561.0" y="14.0" width="3.4" height="16" rx="1.7"/><rect x="568.0" y="15.0" width="3.4" height="14" rx="1.7"/><rect x="575.0" y="20.0" width="3.4" height="4" rx="1.7"/><rect x="582.0" y="20.5" width="3.4" height="3" rx="1.7"/><rect x="589.0" y="18.5" width="3.4" height="7" rx="1.7"/><rect x="596.0" y="15.0" width="3.4" height="14" rx="1.7"/><rect x="603.0" y="16.0" width="3.4" height="12" rx="1.7"/><rect x="610.0" y="8.0" width="3.4" height="28" rx="1.7"/><rect x="617.0" y="15.5" width="3.4" height="13" rx="1.7"/><rect x="630.0" y="15.5" width="3.4" height="13" rx="1.7"/><rect x="637.0" y="12.0" width="3.4" height="20" rx="1.7"/><rect x="644.0" y="15.5" width="3.4" height="13" rx="1.7"/><rect x="651.0" y="14.0" width="3.4" height="16" rx="1.7"/><rect x="658.0" y="15.0" width="3.4" height="14" rx="1.7"/><rect x="665.0" y="20.0" width="3.4" height="4" rx="1.7"/><rect x="672.0" y="20.5" width="3.4" height="3" rx="1.7"/><rect x="679.0" y="18.5" width="3.4" height="7" rx="1.7"/><rect x="686.0" y="15.0" width="3.4" height="14" rx="1.7"/><rect x="693.0" y="16.0" width="3.4" height="12" rx="1.7"/><rect x="700.0" y="8.0" width="3.4" height="28" rx="1.7"/><rect x="707.0" y="15.5" width="3.4" height="13" rx="1.7"/></svg></span><em>Loop gravado</em></li>
-        <li class="pista pista--n"><b>Pad</b><span class="pista-som" aria-hidden="true"><svg viewBox="0 0 720 44" preserveAspectRatio="none"><rect x="0" y="8" width="172" height="5" rx="2"/><rect x="0" y="20" width="172" height="5" rx="2"/><rect x="0" y="33" width="172" height="5" rx="2"/><rect x="180" y="11" width="172" height="5" rx="2"/><rect x="180" y="23" width="172" height="5" rx="2"/><rect x="180" y="33" width="172" height="5" rx="2"/><rect x="360" y="8" width="172" height="5" rx="2"/><rect x="360" y="20" width="172" height="5" rx="2"/><rect x="360" y="33" width="172" height="5" rx="2"/><rect x="540" y="11" width="172" height="5" rx="2"/><rect x="540" y="23" width="172" height="5" rx="2"/><rect x="540" y="33" width="172" height="5" rx="2"/></svg></span><em>Notas</em></li>
-      </ul>
-    </figure>
-    <p class="legenda">Exemplo de projeto. Em amarelo, notas que você pode mudar. Em branco, som gravado.</p>
-    <ul class="chatm-tres">
-      <li><h3>Dá para abrir</h3><p>Cada instrumento fica no seu canal. Mude uma nota, troque o som ou refaça só um trecho.</p></li>
-      <li><h3>Você sabe de onde veio</h3><p>Loops e instrumentos do Splice, do Arcade, da sua biblioteca e do seu Mac.</p></li>
-      <li><h3>Você dirige</h3><p>O chat sugere e executa. O que fica na música é você quem decide.</p></li>
-    </ul>
-    <div class="studio-fim">
-      <p><b>Vai lançar no streaming?</b> <a href="musica-e-ia.html">Veja o que as plataformas e a lei dizem sobre som feito com IA.</a></p>
-      <div class="studio-botoes">
-        <a class="botao botao--tinta botao--g" href="chat-music.html">Conhecer o Chat Music</a>
-        <button class="botao botao--fio botao--g" type="button" data-video="midia/videos/chat-pt.mp4" data-capa="midia/videos/chat-pt.jpg" data-nome="O chat do Timeline Studio">Ver em vídeo · 1:46</button>
-      </div>
-    </div>
-  </section>
-
-  <section class="studio" id="studio">
-    <div class="aberto-topo">
-      <h2>Timeline Studio.<br>Som e música juntos.</h2>
-      <div>
-        <span class="selo">Novo</span>
-        <p>O Timeline Music e o Timeline SFX num programa só. Faça a trilha, os efeitos e a mixagem do seu vídeo, conversando.</p>
-      </div>
-    </div>
-    <div class="studio-video">
-      <video id="video-studio" controls playsinline preload="none" poster="midia/capa-timeline-pt.jpg" width="1920" height="1080" aria-label="Vídeo do Timeline Studio, 51 segundos">
-        <source src="midia/timeline-pt.mp4" type="video/mp4">
-      </video>
-    </div>
-    <p class="legenda">51 segundos. Os sons do filme foram feitos no Timeline. Telas com o tempo reduzido.</p>
-
-    <div class="dentro">
-      <div class="faz-topo">
-        <h3>Dois programas num só.</h3>
-        <p>A música e os efeitos ficam no mesmo projeto, em cima do mesmo vídeo.</p>
-      </div>
-      <div class="dentro-grade">
-        <article class="lado lado--musica">
-          <span class="trilhas" aria-hidden="true"><i></i><i></i><i></i></span>
-          <h4>Timeline Music</h4>
-          <p class="lado-frase">A trilha do seu vídeo.</p>
-          <dl>
-            <div><dt>Melody</dt><dd>Cante ou assovie. Vira notas, para o instrumento que você quiser.</dd></div>
-            <div><dt>Groove</dt><dd>Bata o ritmo ou mande uma gravação. Vira bateria, no mesmo tempo.</dd></div>
-            <div><dt>Chorus</dt><dd>Uma voz vira um coro, no tom que você escolher.</dd></div>
-            <div><dt>Recriar e Acrescentar</dt><dd>Refaça uma faixa com outros instrumentos ou ponha novos na música pronta.</dd></div>
-            <div><dt>Stems</dt><dd>Tira a voz de uma música e separa os instrumentos. Pede macOS 14.</dd></div>
-            <div><dt>Suno, Splice e Arcade</dt><dd>Sem sair do projeto, com a sua conta de cada um.</dd></div>
-          </dl>
-        </article>
-        <p class="tecla"><kbd>Tab</kbd><span>troca de lado</span></p>
-        <article class="lado lado--sfx">
-          <span class="trilhas" aria-hidden="true"><i></i><i></i><i></i></span>
-          <h4>Timeline SFX</h4>
-          <p class="lado-frase">Os efeitos do seu vídeo.</p>
-          <dl>
-            <div><dt>Assiste</dt><dd>A IA lê o vídeo inteiro: quem aparece, onde pisa, o que toca.</dd></div>
-            <div><dt>Mapeia</dt><dd>Cada ação ganha uma linha, no quadro em que acontece.</dd></div>
-            <div><dt>Desenha em camadas</dt><dd>Ambiência, passos, roupa, objetos, gente e câmera.</dd></div>
-            <div><dt>Usa a sua biblioteca</dt><dd>As suas pastas de som, o Splice e os 2.258 sons que já vêm no app.</dd></div>
-            <div><dt>Muda pelo chat</dt><dd>Peça mais forte, mais baixo ou outro som.</dd></div>
-            <div><dt>Exporta</dt><dd>AAF, XML e WAV por trilha, para o Logic, o Pro Tools, o Premiere ou o Resolve.</dd></div>
-          </dl>
-        </article>
-      </div>
-      <p class="mesa"><b>E a mesa de mixagem junta tudo.</b> Use os plugins que você já tem no Mac e junte canais em grupos. O arquivo sai igual ao que você ouve.</p>
-      <div class="faz faz-vem">
-        <span class="selo">Vem aí</span>
-        <ul>
-          <li><h4>Kontakt</h4><p>Toca os instrumentos do Kontakt que você já tem no Mac.</p></li>
-          <li><h4>WhatsApp</h4><p>Peça, ouça a prévia e aprove pelo celular.</p></li>
-        </ul>
-      </div>
-    </div>
-
-    <ol class="conversa">
-      <li>
-        <h3>Jogue tudo no chat</h3>
-        <p>Vídeo, voz gravada, briefing e referências, de uma vez só. Antes mesmo de criar o projeto.</p>
-      </li>
-      <li>
-        <h3>Diga sim</h3>
-        <p>Ele mostra o que vai fazer e quanto custa. Só começa com o seu OK.</p>
-      </li>
-      <li>
-        <h3>Ele monta para você</h3>
-        <p>Põe o vídeo e a voz no lugar, faz os efeitos de som e a música. Você recebe a primeira versão.</p>
-      </li>
-      <li>
-        <h3>Peça as mudanças</h3>
-        <p>Escreva ou fale, como numa conversa. Não gostou? Um clique desfaz.</p>
-      </li>
-    </ol>
-
-    <div class="studio-grade">
-      <article class="card-studio card-studio--escuro">
-        <h3>Quanto mais você usa, <mark>mais ele acerta.</mark></h3>
-        <p>O chat aprende o seu gosto. Ele anota o que você aprovou e o que não quis, e já usa no próximo projeto. Você vê a lista, corrige ou apaga quando quiser.</p>
-        <ul class="aprendi" aria-label="Exemplo do que ele anota">
-          <li>Som realista, nada exagerado</li>
-          <li>Poucos efeitos nas trocas de cena</li>
-          <li>Música que começa leve</li>
-        </ul>
-      </article>
-      <article class="card-studio card-studio--papel">
-        <h3>Peça uma música. Ele compõe com o que você já tem.</h3>
-        <ul class="ferramentas">
-          <li><b>Splice</b><span>Procura sons e batidas no catálogo e toca os instrumentos.</span></li>
-          <li><b>Suno</b><span>Pede a música na sua conta e põe no projeto.</span></li>
-          <li><b>Arcade</b><span>Abre os instrumentos e toca na sua música.</span></li>
-          <li><b>Kontakt</b><span>Vem aí: os instrumentos que você já tem no Mac.</span></li>
-        </ul>
-        <p class="miudo">Cada ferramenta usa a sua própria conta. As marcas são dos seus donos.</p>
-      </article>
-      <article class="card-studio card-studio--papel">
-        <h3>Um clique guarda o projeto no seu Google Drive.</h3>
-        <p>Vai o projeto inteiro, em duas cópias conferidas. Precisou mexer de novo? Outro clique traz de volta.</p>
-      </article>
-      <article class="card-studio card-studio--amarelo">
-        <h3>O link para o cliente sai pronto.</h3>
-        <p>Peça no chat. Ele sobe o vídeo no seu Drive e escreve a mensagem com o link. Você copia e manda.</p>
-      </article>
-    </div>
-    <div class="studio-fim" id="baixar-studio">
-      <div>
-        <p><b>Teste grátis com 15 segundos do seu vídeo.</b> Com efeitos e música, sem cartão. É um teste por pessoa: no Studio ou no Timeline SFX.</p>
-        <p class="studio-miudo">Mac com chip M1 ou mais novo, macOS 13 ou mais novo · 2,1 GB. Na primeira vez, abra Ajustes do Sistema, Privacidade e Segurança, e clique em Abrir Mesmo Assim.</p>
-      </div>
-      <div class="studio-botoes">
-        <a class="botao botao--tinta botao--g" href="https://github.com/Eugeniofim/timeline-sfx-site/releases/download/studio-v0.31.9/Timeline-Studio-0.31.9.dmg">Baixar e testar grátis</a>
-        <a class="botao botao--fio botao--g" href="#valores">Ver o plano</a>
-      </div>
-    </div>
-  </section>
-
-  <section class="studio mao" id="hand-control">
-    <div class="aberto-topo">
-      <h2>Timeline Hand Control.</h2>
-      <div>
-        <span class="selo">Em breve</span>
-        <p>Toque sem teclado: a câmera do Mac vê as suas mãos e a mesa vira instrumento. É um programa do Timeline: ele abre pelo botão da mão no canal MIDI do Studio e toca o som que estiver nesse canal.</p>
-      </div>
-    </div>
-    <div class="studio-video">
-      <video id="video-mao" controls playsinline preload="none" poster="midia/videos/hand-control-pt.jpg" width="1920" height="1080" aria-label="Vídeo do Timeline Hand Control, 39 segundos">
-        <source src="midia/videos/hand-control-pt.mp4" type="video/mp4">
-      </video>
-    </div>
-    <p class="legenda">39 segundos. Mãos e cena em 3D. A tela é a do programa, lendo essas mãos.</p>
-
-    <ol class="conversa">
-      <li>
-        <h3>Abra no canal</h3>
-        <p>Clique no botão da mão, no canal MIDI. A câmera liga e o canal fica pronto para receber.</p>
-      </li>
-      <li>
-        <h3>Apoie as mãos</h3>
-        <p>Dois segundos com as mãos paradas e ele acha a mesa. Sem luva, sem sensor.</p>
-      </li>
-      <li>
-        <h3>Toque</h3>
-        <p>Bata na mesa, use os dedos ou mexa a mão no ar. Bateu mais forte, tocou mais forte.</p>
-      </li>
-      <li>
-        <h3>Vira nota</h3>
-        <p>Com a gravação ligada, o que você tocou fica no canal. Depois dá para corrigir as notas e trocar o instrumento.</p>
-      </li>
-    </ol>
-
-    <h3 class="mao-sub">Seis jeitos de tocar</h3>
-    <ul class="mao-modos">
-      <li><h4>Madeira</h4><p>Bata a mão na mesa. Cada mão tem um som, e perto ou longe muda o grave e o agudo.</p></li>
-      <li><h4>Pads</h4><p>Quadrados na mesa, só com as notas do tom que você escolheu. Toque com os indicadores.</p></li>
-      <li><h4>Piano</h4><p>As teclas aparecem na mesa. Soa a tecla que a ponta do dedo encostar.</p></li>
-      <li><h4>Dedos</h4><p>Um som para cada dedo. Levante o dedo e ele toca.</p></li>
-      <li><h4>Corpo</h4><p>Bata no peito e faça a batida com o próprio corpo.</p></li>
-      <li><h4>Filtro</h4><p>Abra, feche, suba ou desça a mão no ar para abafar, abrir ou pôr eco na música.</p></li>
-    </ul>
-    <p class="legenda">A imagem da câmera não sai do seu Mac.</p>
-  </section>
-
-  <section class="videos" id="videos">
-    <div class="aberto-topo">
-      <h2>Em vídeo.</h2>
-      <p>Comece por estes dois: o chat fazendo o SFX de um filme, do pedido ao som pronto. Depois, veja os completos e cada parte em menos de um minuto.</p>
-    </div>
-    <div class="videos-grade videos-grade--par">
-      <article class="filme">
+    <div class="videos-grade videos-grade--par"><article class="filme">
         <button class="video-capa" type="button" aria-label="Ver o vídeo: Floresta: o SFX feito pelo chat, 0:57" data-video="midia/videos/sfx-chat-floresta-pt.mp4" data-capa="midia/videos/sfx-chat-floresta-pt.jpg" data-nome="Floresta: o SFX feito pelo chat">
           <img src="midia/videos/sfx-chat-floresta-pt.jpg" alt="" width="960" height="540" loading="lazy" decoding="async">
           <span class="video-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg></span>
         </button>
         <span class="etiqueta">0:57 · Timeline Studio</span>
-        <h3>Floresta: o SFX feito pelo chat</h3>
+        <h3>Floresta</h3>
         <p>Um pedido no chat e o filme mudo ganha vento, folhas, pássaros, a gota e o galho. Tudo com som gravado de verdade.</p>
         <details class="creditos-som">
           <summary>Créditos dos sons</summary>
           <p><a href="https://creativecommons.org/publicdomain/zero/1.0/deed.pt-br" target="_blank" rel="noopener">CC0</a>: <a href="https://freesound.org/people/Nox_Sound/sounds/570492/" target="_blank" rel="noopener">Ambiance_Natural_Forest_Birds_Wind_Loop_Stereo</a> de Nox_Sound, <a href="https://freesound.org/people/Kinoton/sounds/352436/" target="_blank" rel="noopener">Forest, Winter, Light Wind</a> de Kinoton, <a href="https://freesound.org/people/Kinoton/sounds/347557/" target="_blank" rel="noopener">Rustling leaves</a> de Kinoton, <a href="https://freesound.org/people/Nox_Sound/sounds/530907/" target="_blank" rel="noopener">Ambiance_Wind_Forest_Trees_Loop_02</a> de Nox_Sound, <a href="https://freesound.org/people/Nox_Sound/sounds/546759/" target="_blank" rel="noopener">Ambiance_Wind_Trees_Leaves_Moderate_Loop_Stereo</a> de Nox_Sound, <a href="https://freesound.org/people/sama66/sounds/462137/" target="_blank" rel="noopener">forest-bird (1)</a> de sama66, <a href="https://freesound.org/people/Vrymaa/sounds/770112/" target="_blank" rel="noopener">Plants or ferns - Manipulation &amp; Hit</a> de Vrymaa, <a href="https://freesound.org/people/newtad1/sounds/836411/" target="_blank" rel="noopener">dripping rain hitting leaves 2</a> de newtad1, <a href="https://freesound.org/people/deleted_user_2104797/sounds/166325/" target="_blank" rel="noopener">Water_drop_9</a> de deleted_user_2104797, <a href="https://freesound.org/people/wniebelski/sounds/695978/" target="_blank" rel="noopener">falling branches</a> de wniebelski, <a href="https://freesound.org/people/loganzsound/sounds/774269/" target="_blank" rel="noopener">wooden_rod_drop</a> de loganzsound.</p>
           <p>Sons do Freesound, que não tem vínculo com o Timeline. Foram cortados e ajustados para o filme.</p>
         </details>
-      </article>
-      <article class="filme">
+      </article><article class="filme">
         <button class="video-capa" type="button" aria-label="Ver o vídeo: Reação em cadeia: o SFX pelo chat, 0:57" data-video="midia/videos/sfx-chat-reacao-pt.mp4" data-capa="midia/videos/sfx-chat-reacao-pt.jpg" data-nome="Reação em cadeia: o SFX pelo chat">
           <img src="midia/videos/sfx-chat-reacao-pt.jpg" alt="" width="960" height="540" loading="lazy" decoding="async">
           <span class="video-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg></span>
         </button>
         <span class="etiqueta">0:57 · Timeline Studio</span>
-        <h3>Reação em cadeia: o SFX pelo chat</h3>
+        <h3>Reação em cadeia</h3>
         <p>A bola, as teclas, os dominós e as lâmpadas. O chat assiste ao filme, escolhe cada som e põe no quadro certo.</p>
         <details class="creditos-som">
           <summary>Créditos dos sons</summary>
@@ -419,225 +219,61 @@
           <p><a href="https://creativecommons.org/publicdomain/zero/1.0/deed.pt-br" target="_blank" rel="noopener">CC0</a>: <a href="https://freesound.org/people/pushkin/sounds/146435/" target="_blank" rel="noopener">room tone_M24</a> de pushkin, <a href="https://freesound.org/people/Nightflame/sounds/397602/" target="_blank" rel="noopener">Latch Clicks</a> de Nightflame, <a href="https://freesound.org/people/Robo9418/sounds/867257/" target="_blank" rel="noopener">Rolling Metal Loop</a> de Robo9418, <a href="https://freesound.org/people/curesforbrokenhearts/sounds/761433/" target="_blank" rel="noopener">WOODEN XYLOPHONE</a> de curesforbrokenhearts, <a href="https://freesound.org/people/KaleidacousticsAudio/sounds/628994/" target="_blank" rel="noopener">Marbles_Bouncing on wooden floor 1</a> de KaleidacousticsAudio, <a href="https://freesound.org/people/Robo9418/sounds/873306/" target="_blank" rel="noopener">Various Domino Falling</a> de Robo9418, <a href="https://freesound.org/people/miekyj/sounds/326470/" target="_blank" rel="noopener">Dominos OWI</a> de miekyj, <a href="https://freesound.org/people/kyles/sounds/454067/" target="_blank" rel="noopener">light bulb hum buzz3</a> de kyles, <a href="https://freesound.org/people/ABouch/sounds/174940/" target="_blank" rel="noopener">bassy thumps</a> de ABouch, <a href="https://freesound.org/people/Anthousai/sounds/448333/" target="_blank" rel="noopener">marbles - 15cm ceramic bowl - drop - handful of ~13mm marbles 06</a> de Anthousai, <a href="https://freesound.org/people/Ted_Erski/sounds/535286/" target="_blank" rel="noopener">Steel Balls Dropping Into Cardboard Box</a> de Ted_Erski.</p>
           <p>Sons do Freesound, que não tem vínculo com o Timeline. Foram cortados e ajustados para o filme.</p>
         </details>
-      </article>
+      </article></div>
+    <p class="prova-mais"><a href="testar/">Ouvir um filme camada por camada</a><a href="videos.html">Ver todos os vídeos</a></p>
+  </section>
+
+  <section class="origem" id="origem" aria-labelledby="origem-t">
+    <h2 id="origem-t">Se perguntarem de onde veio o som, você mostra.</h2>
+    <div>
+      <p>Várias plataformas já marcam ou recusam música de gerador de IA, e as regras continuam mudando. No Timeline SFX, a IA analisa a cena e monta. Os sons são arquivos do banco ou da sua biblioteca, cada um na sua trilha, e o projeto fica com você.</p>
+      <p><a href="musica-e-ia.html">O que dizem as plataformas e a lei hoje</a></p>
     </div>
-    <article class="filme filme--destaque">
-      <button class="video-capa" type="button" aria-label="Ver o vídeo: Timeline SFX em 28 segundos, 0:28" data-video="midia/videos/sfx-28s-pt.mp4" data-capa="midia/videos/sfx-28s-pt.jpg" data-nome="Timeline SFX em 28 segundos">
-        <img src="midia/videos/sfx-28s-pt.jpg" alt="" width="960" height="540" loading="lazy" decoding="async">
-        <span class="video-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg></span>
-      </button>
-      <div>
-        <span class="etiqueta">0:28 · Disponível</span>
-        <h3>Timeline SFX em 28 segundos</h3>
-        <p>O vídeo chega sem som e sai sonorizado. Se quiser mudar, é só pedir no chat.</p>
-      </div>
-    </article>
-    <article class="filme filme--destaque">
-      <button class="video-capa" type="button" aria-label="Ver o vídeo: O chat do Timeline Studio, 1:46" data-video="midia/videos/chat-pt.mp4" data-capa="midia/videos/chat-pt.jpg" data-nome="O chat do Timeline Studio">
-        <img src="midia/videos/chat-pt.jpg" alt="" width="960" height="540" loading="lazy" decoding="async">
-        <span class="video-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg></span>
-      </button>
-      <div>
-        <span class="etiqueta">1:46</span>
-        <h3>O chat do Timeline Studio</h3>
-        <p>Você joga o filme e o briefing no chat e dirige. Em três pedidos, a trilha está composta. E ele aprende o seu gosto.</p>
-      </div>
-    </article>
-    <div class="videos-grade">
-      <article class="filme">
-        <button class="video-capa" type="button" aria-label="Ver o vídeo: Timeline SFX, completo, 1:06" data-video="midia/videos/sfx-completo-pt.mp4" data-capa="midia/videos/sfx-completo-pt.jpg" data-nome="Timeline SFX, completo">
-          <img src="midia/videos/sfx-completo-pt.jpg" alt="" width="960" height="540" loading="lazy" decoding="async">
-          <span class="video-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg></span>
-        </button>
-        <span class="etiqueta">1:06 · Disponível</span>
-        <h3>Timeline SFX, completo</h3>
-        <p>Como nasce o som de um filme: ele assiste, busca nos bancos, escolhe e põe no quadro.</p>
-      </article>
-      <article class="filme">
-        <button class="video-capa" type="button" aria-label="Ver o vídeo: Timeline Studio, completo, 1:34" data-video="midia/videos/studio-completo-pt.mp4" data-capa="midia/videos/studio-completo-pt.jpg" data-nome="Timeline Studio, completo">
-          <img src="midia/videos/studio-completo-pt.jpg" alt="" width="960" height="540" loading="lazy" decoding="async">
-          <span class="video-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg></span>
-        </button>
-        <span class="etiqueta">1:34</span>
-        <h3>Timeline Studio, completo</h3>
-        <p>Jogue o vídeo, a trilha e o briefing no chat. Ele monta o projeto e muda o que você pedir.</p>
-      </article>
-      <article class="filme">
-        <button class="video-capa" type="button" aria-label="Ver o vídeo: Timeline Music, completo, 1:04" data-video="midia/videos/music-completo-pt.mp4" data-capa="midia/videos/music-completo-pt.jpg" data-nome="Timeline Music, completo">
-          <img src="midia/videos/music-completo-pt.jpg" alt="" width="960" height="540" loading="lazy" decoding="async">
-          <span class="video-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg></span>
-        </button>
-        <span class="etiqueta">1:04</span>
-        <h3>Timeline Music, completo</h3>
-        <p>Você pede a trilha e ele toca com o Splice e o Arcade.</p>
-      </article>
-    </div>
-    <h3 class="videos-sub">Uma parte de cada vez</h3>
-    <article class="filme filme--destaque">
-      <button class="video-capa" type="button" aria-label="Ver o vídeo: Timeline Melody, 0:43" data-video="midia/videos/melody-telanova-pt.mp4" data-capa="midia/videos/melody-telanova-pt.jpg" data-nome="Timeline Melody">
-        <img src="midia/videos/melody-telanova-pt.jpg" alt="" width="960" height="540" loading="lazy" decoding="async">
-        <span class="video-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg></span>
-      </button>
-      <div>
-        <span class="etiqueta">0:43 · Novo</span>
-        <h4>Melody</h4>
-        <p>Cante ou assovie uma ideia. Ela vira nota, com o som que você escolher, e já entra na sua música.</p>
-      </div>
-    </article>
-    <div class="videos-grade videos-grade--curtos">
-      <article class="filme">
-        <button class="video-capa" type="button" aria-label="Ver o vídeo: Timeline SFX, 0:35" data-video="midia/videos/sfx-pt.mp4" data-capa="midia/videos/sfx-pt.jpg" data-nome="Timeline SFX">
-          <img src="midia/videos/sfx-pt.jpg" alt="" width="960" height="540" loading="lazy" decoding="async">
-          <span class="video-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg></span>
-        </button>
-        <span class="etiqueta">0:35 · Disponível</span>
-        <h4>SFX</h4>
-        <p>Os efeitos sonoros do seu vídeo, na cena pronta.</p>
-      </article>
-      <article class="filme">
-        <button class="video-capa" type="button" aria-label="Ver o vídeo: Timeline Music, 0:42" data-video="midia/videos/music-pt.mp4" data-capa="midia/videos/music-pt.jpg" data-nome="Timeline Music">
-          <img src="midia/videos/music-pt.jpg" alt="" width="960" height="540" loading="lazy" decoding="async">
-          <span class="video-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg></span>
-        </button>
-        <span class="etiqueta">0:42</span>
-        <h4>Music</h4>
-        <p>A trilha do seu vídeo, pedida por escrito.</p>
-      </article>
-      <article class="filme">
-        <button class="video-capa" type="button" aria-label="Ver o vídeo: Timeline Studio, 0:37" data-video="midia/videos/studio-pt.mp4" data-capa="midia/videos/studio-pt.jpg" data-nome="Timeline Studio">
-          <img src="midia/videos/studio-pt.jpg" alt="" width="960" height="540" loading="lazy" decoding="async">
-          <span class="video-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg></span>
-        </button>
-        <span class="etiqueta">0:37</span>
-        <h4>Studio</h4>
-        <p>SFX, música e voz num projeto só.</p>
-      </article>
-      <article class="filme">
-        <button class="video-capa" type="button" aria-label="Ver o vídeo: Timeline Studio, a tecla Tab, 0:28" data-video="midia/videos/tab-pt.mp4" data-capa="midia/videos/tab-pt.jpg" data-nome="Timeline Studio, a tecla Tab">
-          <img src="midia/videos/tab-pt.jpg" alt="" width="960" height="540" loading="lazy" decoding="async">
-          <span class="video-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg></span>
-        </button>
-        <span class="etiqueta">0:28</span>
-        <h4>A tecla Tab</h4>
-        <p>De um lado o SFX, do outro a música, no mesmo projeto.</p>
-      </article>
-      <article class="filme">
-        <button class="video-capa" type="button" aria-label="Ver o vídeo: Timeline Chorus, 0:36" data-video="midia/videos/chorus-passaros-pt.mp4" data-capa="midia/videos/chorus-passaros-pt.jpg" data-nome="Timeline Chorus">
-          <img src="midia/videos/chorus-passaros-pt.jpg" alt="" width="960" height="540" loading="lazy" decoding="async">
-          <span class="video-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg></span>
-        </button>
-        <span class="etiqueta">0:36 · Novo</span>
-        <h4>Chorus</h4>
-        <p>Uma voz vira um coro.</p>
-      </article>
-      <article class="filme">
-        <button class="video-capa" type="button" aria-label="Ver o vídeo: Timeline Groove, 0:43" data-video="midia/videos/groove-telanova-pt.mp4" data-capa="midia/videos/groove-telanova-pt.jpg" data-nome="Timeline Groove">
-          <img src="midia/videos/groove-telanova-pt.jpg" alt="" width="960" height="540" loading="lazy" decoding="async">
-          <span class="video-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg></span>
-        </button>
-        <span class="etiqueta">0:43 · Novo</span>
-        <h4>Groove</h4>
-        <p>Bata na mesa. A sua batida vira bateria.</p>
-      </article>
-      <article class="filme">
-        <button class="video-capa" type="button" aria-label="Ver o vídeo: WhatsApp e Drive, 0:46" data-video="midia/videos/workflow-pt.mp4" data-capa="midia/videos/workflow-pt.jpg" data-nome="WhatsApp e Drive">
-          <img src="midia/videos/workflow-pt.jpg" alt="" width="960" height="540" loading="lazy" decoding="async">
-          <span class="video-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg></span>
-        </button>
-        <span class="etiqueta">0:46 · Em breve</span>
-        <h4>WhatsApp e Drive</h4>
-        <p>O estúdio no seu WhatsApp, com o projeto no Google Drive.</p>
-      </article>
-      <article class="filme">
-        <button class="video-capa" type="button" aria-label="Ver o vídeo: Timeline Studio, conexões, 0:46" data-video="midia/videos/conexoes-pt.mp4" data-capa="midia/videos/conexoes-pt.jpg" data-nome="Timeline Studio, conexões">
-          <img src="midia/videos/conexoes-pt.jpg" alt="" width="960" height="540" loading="lazy" decoding="async">
-          <span class="video-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg></span>
-        </button>
-        <span class="etiqueta">0:46 · Em breve</span>
-        <h4>Conexões</h4>
-        <p>Suno, Splice, Arcade e Kontakt no mesmo projeto.</p>
-      </article>
-      <article class="filme">
-        <button class="video-capa" type="button" aria-label="Ver o vídeo: Timeline Stems, 0:36" data-video="midia/videos/stems-pt.mp4" data-capa="midia/videos/stems-pt.jpg" data-nome="Timeline Stems">
-          <img src="midia/videos/stems-pt.jpg" alt="" width="960" height="540" loading="lazy" decoding="async">
-          <span class="video-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg></span>
-        </button>
-        <span class="etiqueta">0:36</span>
-        <h4>Stems</h4>
-        <p>Separa a voz e os instrumentos de uma música.</p>
-      </article>
-    </div>
-    <p class="legenda">Vídeos com legendas na tela, sem locução. O filme de demonstração é o comercial da GLS. A música do Stems é “Reionizar”, de Eugênio Fim. As outras músicas e as vozes são de demonstração, licenciadas. As marcas são dos seus donos.</p>
   </section>
 
   <section class="valores" id="valores">
     <div class="aberto-topo">
-      <h2>Planos.</h2>
-      <p>Você assina a ferramenta por mês, e todos os planos já vêm com a nossa IA, sem chave nenhuma: os créditos do mês saem primeiro e, se acabarem, é só somar um pacote ao plano. O teste é grátis, com 15 segundos do seu vídeo, sem cartão.</p>
+      <h2>Assine o<br>Timeline SFX.</h2>
+      <p>Todo plano traz o app completo e a nossa IA. Escolha pelo tanto de filme que você faz no mês.</p>
     </div>
-    <article class="plano-studio" id="plano-studio">
-      <div>
-        <span class="etiqueta">Música e efeitos</span>
-        <h3>Timeline Studio</h3>
-        <p class="plano-preco">R$ 249<small>/mês</small></p>
-        <p class="plano-nota">700 créditos por mês.</p>
-      </div>
-      <ul>
-        <li>O Timeline Music e o Timeline SFX num programa só</li>
-        <li>Uns 2 minutos de filme por mês, usando só nos efeitos, na qualidade Econômica</li>
-        <li>A música e o chat usam os mesmos créditos</li>
-        <li>1 pessoa, em até 2 computadores Mac</li>
-      </ul>
-      <div class="plano-formas">
-        <a class="botao botao--amarelo" href="#baixar-studio">Testar 15 segundos grátis</a>
-        <a class="plano-assinar" href="assinar.html?plano=Estudio">Assinar agora</a>
-      </div>
-    </article>
-    <h3 class="planos-titulo">Só os efeitos? Timeline SFX.</h3>
     <div class="planos">
       <article class="plano">
         <span class="etiqueta">Para começar</span>
         <h3>Pro</h3>
         <p class="plano-preco">R$ 82<small>/mês</small></p>
-        <p class="plano-nota">340 créditos por mês.</p>
-        <ul>
-          <li>O app completo e a nossa IA</li>
-          <li>Cerca de 1 minuto de filme por mês, na qualidade Econômica</li>
-          <li>Até 2 computadores</li>
-        </ul>
-        <a class="botao botao--fio" href="#baixar">Testar 15 segundos grátis</a>
-        <a class="plano-assinar" href="assinar.html?plano=Pro">Assinar agora</a>
+        <p class="plano-nota">Uns 2 filmes de 30 segundos por mês*</p>
+        <ul><li>Análise de cada cena e mudanças pelo chat</li><li>Os 2.258 sons do banco</li><li>Exportação em AAF, XML e WAV por trilha</li><li>1 pessoa, em até 2 computadores</li></ul>
+        <a class="botao botao--fio" href="#baixar">Testar grátis</a>
+        <a class="plano-assinar" href="assinar.html?plano=Pro">Assinar o Pro</a>
       </article>
       <article class="plano plano--destaque">
         <span class="etiqueta">Para produzir todo mês</span>
         <h3>Premium</h3>
         <p class="plano-preco">R$ 149<small>/mês</small></p>
-        <p class="plano-nota">550 créditos por mês.</p>
-        <ul>
-          <li>O app completo e a nossa IA</li>
-          <li>Uns 1 minuto e meio de filme por mês, na qualidade Econômica</li>
-          <li>Até 2 computadores</li>
-        </ul>
-        <a class="botao botao--amarelo" href="#baixar">Testar 15 segundos grátis</a>
-        <a class="plano-assinar" href="assinar.html?plano=Premium">Assinar agora</a>
+        <p class="plano-nota">Uns 3 filmes de 30 segundos por mês*</p>
+        <ul><li>Análise de cada cena e mudanças pelo chat</li><li>Os 2.258 sons do banco</li><li>Exportação em AAF, XML e WAV por trilha</li><li>1 pessoa, em até 2 computadores</li></ul>
+        <a class="botao botao--amarelo" href="#baixar">Testar grátis</a>
+        <a class="plano-assinar" href="assinar.html?plano=Premium">Assinar o Premium</a>
       </article>
       <article class="plano">
-        <span class="etiqueta">Para empresas com equipe</span>
+        <span class="etiqueta">Para produtoras e equipes</span>
         <h3>Full</h3>
         <p class="plano-preco">R$ 499<small>/mês</small></p>
-        <p class="plano-nota">1.900 créditos por mês.</p>
-        <ul>
-          <li>O app completo e a nossa IA</li>
-          <li>Uns 5 minutos e meio de filme por mês, na qualidade Econômica</li>
-          <li>Uma conta para até 3 pessoas, em até 6 computadores</li>
-        </ul>
-        <a class="botao botao--fio" href="#baixar">Testar 15 segundos grátis</a>
-        <a class="plano-assinar" href="assinar.html?plano=Full">Assinar agora</a>
+        <p class="plano-nota">Uns 11 filmes de 30 segundos por mês*</p>
+        <ul><li>Análise de cada cena e mudanças pelo chat</li><li>Os 2.258 sons do banco</li><li>Exportação em AAF, XML e WAV por trilha</li><li>Até 3 pessoas, em até 6 computadores</li></ul>
+        <a class="botao botao--fio" href="#baixar">Testar grátis</a>
+        <a class="plano-assinar" href="assinar.html?plano=Full">Assinar o Full</a>
       </article>
     </div>
-    <p class="planos-sons"><b>O app já vem com 2.258 sons, entre gravações reais e efeitos prontos.</b> Os outros sons saem da sua biblioteca ou da sua conta do Splice.</p>
-    <p class="planos-miudo">Assine com cartão, que renova sozinho todo mês, ou com Pix, um mês por vez. Se o pagamento parar, você continua abrindo e ouvindo os seus projetos, e nada é apagado.</p>
-    <div class="valores-grade">
+    <ul class="valores-calma">
+      <li><b>Teste antes</b>15 segundos do seu vídeo, sem cartão.</li>
+      <li><b>7 dias para desistir</b>Devolvemos o valor inteiro.</li>
+      <li><b>Cancele quando quiser</b>Sem multa. Os seus projetos continuam seus.</li>
+    </ul>
+    <p class="planos-miudo">*Conta aproximada, na qualidade Econômica: um filme de 30 segundos usa uns 170 créditos e varia com o que aparece na cena. O app mostra o gasto antes de começar. Créditos do mês: Pro 340, Premium 550, Full 1.900.</p>
+    <details class="valores-creditos">
+      <summary>Como funcionam os créditos e os pacotes extras</summary>
+      <div class="valores-grade">
       <article class="valor valor--chaves">
         <h3>Quanto gasta um minuto</h3>
         <p class="valor-grande">uns <b>340</b> créditos</p>
@@ -656,6 +292,80 @@
         <p class="nota">Para quando o mês apertar. Somam a um plano ativo e não vencem. Os minutos são aproximados, na qualidade Econômica. Compre com cartão ou Pix na <a href="assinar.html#creditos">página de assinar</a>.</p>
       </article>
     </div>
+  
+      <p class="planos-miudo">Assine com cartão, que renova sozinho todo mês, ou com Pix, um mês por vez. Se o pagamento parar, você continua abrindo e ouvindo os seus projetos, e nada é apagado.</p>
+    </details>
+    <p class="valores-ponte">Também precisa de música no mesmo projeto? <a href="#studio">Conheça o Timeline Chat Studio</a></p>
+  </section>
+
+  <section class="biblio" id="library" aria-labelledby="library-t">
+    <canvas aria-hidden="true"></canvas>
+    <div class="biblio-texto">
+      <h2 id="library-t">A música do seu vídeo <mark>está pronta.</mark></h2>
+      <p>Escolha na Timeline Library, suba o seu vídeo e ouça a trilha entrar no tempo dos cortes. Mexer é grátis. Você só paga quando baixar.</p>
+      <div class="biblio-acoes"><a class="botao botao--amarelo botao--g" href="trilhas.html">Escolher a trilha</a><button class="botao biblio-tocar" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="ir" d="M7 4l13 8-13 8z"/><path class="pausa" d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg><span>Ouvir agora</span></button></div>
+    </div>
+    <div class="arco" aria-hidden="true"></div>
+    <div class="biblio-pe"><p class="biblio-legenda"><b lang="en"></b><span></span></p><a class="biblio-ver" href="trilhas.html">Baixar por <b>US$ 7</b></a><p class="biblio-aviso" role="status"></p></div>
+    <div class="sincro" data-estado="antes">
+      <div class="sincro-texto">
+        <h3>Open Your Track: a música obedece ao seu corte.</h3>
+        <p>Um toque em Resync e as viradas da trilha caem nos cortes do vídeo. Depois, desligue instrumentos e tire trechos até ficar do seu jeito.</p>
+        <div class="biblio-acoes"><a class="botao botao--amarelo" href="open-your-track/">Abrir uma trilha</a><button class="botao biblio-video" type="button" data-video="midia/videos/library-pt.mp4" data-capa="midia/videos/library-pt.jpg" data-nome="Timeline Library e Open Your Track">Ver como funciona</button></div>
+      </div>
+      <figure class="sincro-tela">
+        <div class="sincro-linha"><span>Cortes do vídeo</span><div class="sincro-pista sincro-cortes"></div></div>
+        <div class="sincro-linha"><span>Viradas da música</span><div class="sincro-pista sincro-musica"></div></div>
+        <figcaption><output class="sincro-conta">2 de 11 cortes na batida</output><button type="button" class="sincro-botao" aria-pressed="false">Resync</button></figcaption>
+        <p class="leva-miudo">Exemplo da página do Open Your Track, com um vídeo de 11 cortes.</p>
+      </figure>
+    </div>
+    <ul class="biblio-fatos"><li><h3>US$ 7</h3><p>A trilha pronta, inteira e em cortes de 60, 45, 30 e 15 segundos. Use em quantos vídeos quiser.</p></li><li><h3>US$ 10</h3><p>A sua mix: a trilha do jeito que você deixou no Open Your Track.</p></li><li><h3>US$ 19,90 por mês</h3><p>Escolha entre todas, com o Resync incluído. Cancele quando quiser.</p></li></ul>
+    <script type="application/json" class="biblio-dados">{"base": "", "loja": "trilhas.html", "ouvir": "Ouvir agora", "parar": "Pausar", "erro": "A trilha não carregou. Tente de novo.", "primeira": "canoa", "precos": {"canoa": "7", "sapato-de-domingo": "7", "terraco": "7", "estrada-clara": "7", "pe-na-terra": "7", "feira-boa": "7", "meio-dia-na-praca": "7", "volta-da-tabla": "7", "janela-do-trem": "7", "seis-cordas": "7", "poeira-boa": "7", "primeira-luz": "7", "sol-na-laje": "7", "casa-de-campo": "7", "varal-no-sol": "7", "salto-de-verniz": "7", "bicicleta-emprestada": "7", "pimenta-doce": "7", "roda-de-sabado": "7", "folego": "7", "fogueira-baixa": "7", "deixa-pra-la": "7", "correndo-na-chuva": "7", "meia-sombra": "7", "quintal-da-frente": "7", "beira-de-estrada": "7", "cafe-no-mato": "7", "cinco-no-chao": "7", "domingo-na-serra": "7", "varanda-67": "7", "vagalume": "7", "bossa-de-tarde": "7", "mare-mansa": "7", "sapato-novo": "7"}}</script>
+  </section>
+
+  <section class="studio chat-studio" id="studio">
+    <div class="aberto-topo" id="chat-music">
+      <h2>Timeline<br>Chat Studio.</h2>
+      <p>Para quem cuida do desenho de som e da música do mesmo vídeo. Jogue o filme e o briefing no chat: ele monta, você dirige. Tudo num projeto só.</p>
+    </div>
+    <div class="studio-video">
+      <video id="video-studio" controls playsinline preload="none" poster="midia/capa-timeline-pt.jpg" width="1920" height="1080" aria-label="Vídeo do Timeline Studio, 51 segundos">
+        <source src="midia/timeline-pt.mp4" type="video/mp4">
+      </video>
+    </div>
+    <p class="legenda">51 segundos. Os sons do filme foram feitos no Timeline. Telas com o tempo reduzido.</p>
+    <ul class="portas">
+      <li><button class="video-capa" type="button" aria-label="Ver o vídeo: Timeline SFX" data-video="midia/videos/sfx-pt.mp4" data-capa="midia/videos/sfx-pt.jpg" data-nome="Timeline SFX"><img src="midia/videos/sfx-pt.jpg" alt="" width="960" height="540" loading="lazy" decoding="async"><span class="video-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg></span></button><h3>Timeline SFX</h3><p>O desenho de som completo, com a análise de cada cena e o banco próprio.</p></li>
+      <li><button class="video-capa" type="button" aria-label="Ver o vídeo: Timeline Music" data-video="midia/videos/music-pt.mp4" data-capa="midia/videos/music-pt.jpg" data-nome="Timeline Music"><img src="midia/videos/music-pt.jpg" alt="" width="960" height="540" loading="lazy" decoding="async"><span class="video-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg></span></button><h3>Timeline Music</h3><p>Peça a trilha conversando. Cada instrumento fica aberto no seu canal.</p></li>
+      <li><button class="video-capa" type="button" aria-label="Ver o vídeo: Timeline Library" data-video="midia/videos/library-pt.mp4" data-capa="midia/videos/library-pt.jpg" data-nome="Timeline Library"><img src="midia/videos/library-pt.jpg" alt="" width="960" height="540" loading="lazy" decoding="async"><span class="video-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg></span></button><h3>Timeline Library</h3><p>A livraria inteira dentro da assinatura, para abrir, mixar e sincronizar.</p></li>
+      <li><button class="video-capa" type="button" aria-label="Ver o vídeo: Plugins exclusivos" data-video="midia/videos/groove-pt.mp4" data-capa="midia/videos/groove-pt.jpg" data-nome="Plugins exclusivos"><img src="midia/videos/groove-pt.jpg" alt="" width="960" height="540" loading="lazy" decoding="async"><span class="video-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg></span></button><h3>Plugins exclusivos</h3><p>Groove, Melody, Chorus, Voz e Stems: a sua batida vira bateria, a sua voz vira instrumento ou coro.</p></li>
+    </ul>
+    <article class="plano-studio" id="baixar-studio">
+      <div>
+        <span class="etiqueta">Tudo num plano</span>
+        <h3>Timeline Chat Studio</h3>
+        <p class="plano-preco">R$ 249<small>/mês</small></p>
+        <p class="plano-nota">700 créditos por mês, para o desenho de som, a música e o chat.</p>
+      </div>
+      <ul>
+        <li>Timeline SFX e Timeline Music no mesmo projeto</li>
+        <li>A Timeline Library inteira</li>
+        <li>Os plugins do Timeline</li>
+        <li>1 pessoa, em até 2 computadores Mac</li>
+      </ul>
+      <div class="plano-formas">
+        <a class="botao botao--amarelo" href="https://github.com/Eugeniofim/timeline-sfx-site/releases/download/studio-v0.31.9/Timeline-Studio-0.31.9.dmg">Baixar e testar grátis</a>
+        <a class="plano-assinar" href="assinar.html?plano=Estudio">Assinar o Studio</a>
+      </div>
+    </article>
+    <p class="estudio-miudo">Mac com chip M1 ou mais novo, macOS 13 ou mais novo · 2,1 GB. Na primeira vez, abra Ajustes do Sistema, Privacidade e Segurança, e clique em Abrir Mesmo Assim.</p>
+    <p class="prova-mais"><a href="studio.html">Ver tudo o que o Chat Studio faz</a><a href="chat-music.html">Conhecer o Chat Music</a></p>
+  </section>
+
+  <section class="perguntas" id="perguntas" aria-labelledby="perg-t">
+    <h2 id="perg-t">Antes de assinar.</h2>
+    <div><details><summary>Preciso entender de áudio?</summary><p>Para começar, não. Você põe o vídeo, ele analisa e monta, e você pede as mudanças escrevendo. Se você entende, abre o projeto e mexe em cada trilha.</p></details><details><summary>Posso usar em trabalho de cliente?</summary><p>Sim. Os sons que já vêm no app podem ir para os seus trabalhos, inclusive comerciais. Nos da sua biblioteca ou do Splice, vale a licença que você tem com cada um.</p></details><details><summary>O som é gerado por IA?</summary><p>No Timeline SFX, a IA analisa o vídeo, escolhe e monta. O áudio vem de gravações e de efeitos prontos. No Chat Studio dá para ligar um gerador, como o Suno, com a sua conta. Aí aquele áudio é gerado, e valem as regras de quem recebe.</p></details><details><summary>E se os créditos acabarem no meio do mês?</summary><p>Some um pacote extra ao seu plano. Ele não vence.</p></details><details><summary>Posso cancelar?</summary><p>Quando quiser, sem multa. E nos 7 dias depois do pagamento, você pode desistir e receber tudo de volta.</p></details><details><summary>Tem para Windows?</summary><p>Ainda não. Hoje ele roda em Mac com chip M1 ou mais novo, macOS 13 ou mais novo.</p></details></div>
   </section>
 
   <section class="baixar" id="baixar">
@@ -664,7 +374,7 @@
         <span class="barras"><i></i><i></i><i></i></span>
         <span class="nome">Timeline <b>SFX</b></span>
       </div>
-      <h2 class="oculto">Baixar o Timeline SFX</h2>
+      <h2 class="oculto">Testar o Timeline SFX</h2>
 
       <form class="baixar-caixa mandar-link" id="mandar-link" hidden>
         <p class="baixar-frase">O Timeline roda no Mac. Mande o link para lá e teste de graça com 15 segundos do seu vídeo.</p>
@@ -680,7 +390,7 @@
       </form>
 
       <div class="baixar-caixa" id="caixa-entrar">
-        <p class="baixar-frase">Entre com o Google, baixe para o seu Mac e teste de graça com 15 segundos do seu vídeo.</p>
+        <p class="baixar-frase">Ouça o desenho de som no seu próprio vídeo. Entre com o Google, baixe para o Mac e teste 15 segundos de graça.</p>
         <button class="botao botao--branco botao--g" type="button" id="entrar-google">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5a5.5 5.5 0 0 1-2.4 3.6v3h3.9c2.2-2.1 3.5-5.1 3.5-8.8z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-2.9l-3.9-3c-1.1.7-2.5 1.2-4.1 1.2-3.1 0-5.8-2.1-6.7-5H1.2v3.1A12 12 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.3 14.3a7.2 7.2 0 0 1 0-4.6V6.6H1.2a12 12 0 0 0 0 10.8z"/><path fill="#EA4335" d="M12 4.8c1.8 0 3.3.6 4.6 1.8l3.4-3.4A11.9 11.9 0 0 0 1.2 6.6l4.1 3.1c.9-2.9 3.6-4.9 6.7-4.9z"/></svg>
           Continuar com o Google
@@ -723,6 +433,8 @@
 <footer class="rodape">
   <span>© 2026 TI ARTES E PROJETOS LTDA · CNPJ 17.927.729/0001-00<br>Travessa Oliveira Bello, 80, Centro, Curitiba, PR, CEP 80020-030</span>
   <nav class="rodape-links" aria-label="Rodapé">
+    <a href="videos.html">Vídeos</a>
+    <a href="studio.html">Chat Studio por dentro</a>
     <a href="conta.html">Minha conta</a>
     <a href="musica-e-ia.html">Som e IA</a>
     <a href="privacidade.html">Privacidade</a>
@@ -736,10 +448,7 @@
   <span>Fale no WhatsApp</span>
 </a>
 
-<button class="voz" id="voz" type="button" aria-pressed="false" aria-label="Ouvir a locução do site enquanto rola a página">
-  <span class="voz-disco" aria-hidden="true"></span>
-  <span class="voz-rotulo">Ouvir enquanto rola</span>
-</button>
+
 
 <dialog id="d-review" aria-label="Timeline SFX, completo">
   <button class="fechar" type="button" id="fechar-review" aria-label="Fechar">
@@ -756,5 +465,6 @@
 <script type="module" src="app.js?v=4"></script>
 <script src="vitrine.js?v=3" defer></script>
 <script src="biblio.js?v=1" defer></script>
+<script src="venda.js?v=1" defer></script>
 </body>
 </html>

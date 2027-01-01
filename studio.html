@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="medir.js?v=1"></script>
+<script src="lingua.js"></script>
+<title>Timeline Chat Studio por dentro</title>
+<meta name="description" content="Desenho de som e música no mesmo projeto, conversando.">
+<meta property="og:title" content="Timeline Chat Studio por dentro">
+<meta property="og:description" content="Desenho de som e música no mesmo projeto, conversando.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:url" content="https://www.timelinesfx.com/studio.html">
+<meta property="og:image" content="https://www.timelinesfx.com/midia/og-timeline.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#EFE6D6">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230B0B0D'/%3E%3Crect x='7' y='14' width='5' height='11' rx='1.5' fill='%23F5C451'/%3E%3Crect x='13.5' y='7' width='5' height='18' rx='1.5' fill='%23F5C451'/%3E%3Crect x='20' y='11' width='5' height='14' rx='1.5' fill='%23F5C451'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=Instrument+Sans:wght@400..700&family=JetBrains+Mono:wght@400;600&family=Sora:wght@800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css?v=9">
+<link rel="stylesheet" href="venda.css?v=1">
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+<header class="topo">
+  <a class="marca" href="./" aria-label="Timeline SFX, início">
+    <span class="barras" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span class="nome">Timeline <b>SFX</b></span>
+  </a>
+  <nav aria-label="Principal">
+    <a href="./#como">Como funciona</a>
+    <a href="./#leva">O que você leva</a>
+    <a href="./#valores">Planos</a>
+    <a href="./#library">Timeline Library</a>
+    <a href="./#studio">Chat Studio</a>
+  </nav>
+    <a class="topo-conta" href="conta.html" aria-label="Minha conta"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="4"/><path d="M4.500 20c.8-4 3.800-6 7.500-6s6.700 2 7.500 6"/></svg><span>Minha conta</span></a>
+  <a class="botao botao--tinta botao--p" href="./#baixar"><span class="so-largo">Testar grátis</span><span class="so-fino">Testar</span></a>
+</header>
+
+<main id="conteudo">
+  <section class="studio" id="studio">
+    <div class="aberto-topo">
+      <h2>Timeline Studio.<br>Som e música juntos.</h2>
+      <div>
+        <span class="selo">Novo</span>
+        <p>O Timeline Music e o Timeline SFX num programa só. Faça a trilha, os efeitos e a mixagem do seu vídeo, conversando.</p>
+      </div>
+    </div>
+    <div class="studio-video">
+      <video id="video-studio" controls playsinline preload="none" poster="midia/capa-timeline-pt.jpg" width="1920" height="1080" aria-label="Vídeo do Timeline Studio, 51 segundos">
+        <source src="midia/timeline-pt.mp4" type="video/mp4">
+      </video>
+    </div>
+    <p class="legenda">51 segundos. Os sons do filme foram feitos no Timeline. Telas com o tempo reduzido.</p>
+
+    <div class="dentro">
+      <div class="faz-topo">
+        <h3>Dois programas num só.</h3>
+        <p>A música e os efeitos ficam no mesmo projeto, em cima do mesmo vídeo.</p>
+      </div>
+      <div class="dentro-grade">
+        <article class="lado lado--musica">
+          <span class="trilhas" aria-hidden="true"><i></i><i></i><i></i></span>
+          <h4>Timeline Music</h4>
+          <p class="lado-frase">A trilha do seu vídeo.</p>
+          <dl>
+            <div><dt>Melody</dt><dd>Cante ou assovie. Vira notas, para o instrumento que você quiser.</dd></div>
+            <div><dt>Groove</dt><dd>Bata o ritmo ou mande uma gravação. Vira bateria, no mesmo tempo.</dd></div>
+            <div><dt>Chorus</dt><dd>Uma voz vira um coro, no tom que você escolher.</dd></div>
+            <div><dt>Recriar e Acrescentar</dt><dd>Refaça uma faixa com outros instrumentos ou ponha novos na música pronta.</dd></div>
+            <div><dt>Stems</dt><dd>Tira a voz de uma música e separa os instrumentos. Pede macOS 14.</dd></div>
+            <div><dt>Suno, Splice e Arcade</dt><dd>Sem sair do projeto, com a sua conta de cada um.</dd></div>
+          </dl>
+        </article>
+        <p class="tecla"><kbd>Tab</kbd><span>troca de lado</span></p>
+        <article class="lado lado--sfx">
+          <span class="trilhas" aria-hidden="true"><i></i><i></i><i></i></span>
+          <h4>Timeline SFX</h4>
+          <p class="lado-frase">Os efeitos do seu vídeo.</p>
+          <dl>
+            <div><dt>Assiste</dt><dd>A IA lê o vídeo inteiro: quem aparece, onde pisa, o que toca.</dd></div>
+            <div><dt>Mapeia</dt><dd>Cada ação ganha uma linha, no quadro em que acontece.</dd></div>
+            <div><dt>Desenha em camadas</dt><dd>Ambiência, passos, roupa, objetos, gente e câmera.</dd></div>
+            <div><dt>Usa a sua biblioteca</dt><dd>As suas pastas de som, o Splice e os 2.258 sons que já vêm no app.</dd></div>
+            <div><dt>Muda pelo chat</dt><dd>Peça mais forte, mais baixo ou outro som.</dd></div>
+            <div><dt>Exporta</dt><dd>AAF, XML e WAV por trilha, para o Logic, o Pro Tools, o Premiere ou o Resolve.</dd></div>
+          </dl>
+        </article>
+      </div>
+      <p class="mesa"><b>E a mesa de mixagem junta tudo.</b> Use os plugins que você já tem no Mac e junte canais em grupos. O arquivo sai igual ao que você ouve.</p>
+      <div class="faz faz-vem">
+        <span class="selo">Vem aí</span>
+        <ul>
+          <li><h4>Kontakt</h4><p>Toca os instrumentos do Kontakt que você já tem no Mac.</p></li>
+          <li><h4>WhatsApp</h4><p>Peça, ouça a prévia e aprove pelo celular.</p></li>
+        </ul>
+      </div>
+    </div>
+
+    <ol class="conversa">
+      <li>
+        <h3>Jogue tudo no chat</h3>
+        <p>Vídeo, voz gravada, briefing e referências, de uma vez só. Antes mesmo de criar o projeto.</p>
+      </li>
+      <li>
+        <h3>Diga sim</h3>
+        <p>Ele mostra o que vai fazer e quanto custa. Só começa com o seu OK.</p>
+      </li>
+      <li>
+        <h3>Ele monta para você</h3>
+        <p>Põe o vídeo e a voz no lugar, faz os efeitos de som e a música. Você recebe a primeira versão.</p>
+      </li>
+      <li>
+        <h3>Peça as mudanças</h3>
+        <p>Escreva ou fale, como numa conversa. Não gostou? Um clique desfaz.</p>
+      </li>
+    </ol>
+
+    <div class="studio-grade">
+      <article class="card-studio card-studio--escuro">
+        <h3>Quanto mais você usa, <mark>mais ele acerta.</mark></h3>
+        <p>O chat aprende o seu gosto. Ele anota o que você aprovou e o que não quis, e já usa no próximo projeto. Você vê a lista, corrige ou apaga quando quiser.</p>
+        <ul class="aprendi" aria-label="Exemplo do que ele anota">
+          <li>Som realista, nada exagerado</li>
+          <li>Poucos efeitos nas trocas de cena</li>
+          <li>Música que começa leve</li>
+        </ul>
+      </article>
+      <article class="card-studio card-studio--papel">
+        <h3>Peça uma música. Ele compõe com o que você já tem.</h3>
+        <ul class="ferramentas">
+          <li><b>Splice</b><span>Procura sons e batidas no catálogo e toca os instrumentos.</span></li>
+          <li><b>Suno</b><span>Pede a música na sua conta e põe no projeto.</span></li>
+          <li><b>Arcade</b><span>Abre os instrumentos e toca na sua música.</span></li>
+          <li><b>Kontakt</b><span>Vem aí: os instrumentos que você já tem no Mac.</span></li>
+        </ul>
+        <p class="miudo">Cada ferramenta usa a sua própria conta. As marcas são dos seus donos.</p>
+      </article>
+      <article class="card-studio card-studio--papel">
+        <h3>Um clique guarda o projeto no seu Google Drive.</h3>
+        <p>Vai o projeto inteiro, em duas cópias conferidas. Precisou mexer de novo? Outro clique traz de volta.</p>
+      </article>
+      <article class="card-studio card-studio--amarelo">
+        <h3>O link para o cliente sai pronto.</h3>
+        <p>Peça no chat. Ele sobe o vídeo no seu Drive e escreve a mensagem com o link. Você copia e manda.</p>
+      </article>
+    </div>
+    <div class="studio-fim" id="baixar-dmg">
+      <div>
+        <p><b>Teste grátis com 15 segundos do seu vídeo.</b> Com efeitos e música, sem cartão. É um teste por pessoa: no Studio ou no Timeline SFX.</p>
+        <p class="studio-miudo">Mac com chip M1 ou mais novo, macOS 13 ou mais novo · 2,1 GB. Na primeira vez, abra Ajustes do Sistema, Privacidade e Segurança, e clique em Abrir Mesmo Assim.</p>
+      </div>
+      <div class="studio-botoes">
+        <a class="botao botao--tinta botao--g" href="https://github.com/Eugeniofim/timeline-sfx-site/releases/download/studio-v0.31.9/Timeline-Studio-0.31.9.dmg">Baixar e testar grátis</a>
+        <a class="botao botao--fio botao--g" href="./#studio">Ver o plano</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="studio chatm" id="chat-music">
+    <div class="aberto-topo">
+      <h2>Timeline<br>Chat Music.</h2>
+      <div>
+        <span class="selo">Dentro do Timeline Studio</span>
+        <p>Faça música conversando. Você pede e escolhe; o chat escreve as notas e monta os loops, canal por canal. O som vem de instrumentos e gravações, não de um gerador de música.</p>
+      </div>
+    </div>
+    <figure class="chatm-cena" aria-label="Exemplo: três pedidos no chat e os cinco canais que eles viram">
+      <ol class="chatm-pedidos">
+        <li>Um piano calmo, com baixo e pad. 84 BPM, 30 segundos.</li>
+        <li>Agora um violoncelo por baixo.</li>
+        <li>Percussão leve só no fim.</li>
+      </ol>
+      <ul class="chatm-pistas">
+        <li class="pista pista--n"><b>Piano</b><span class="pista-som" aria-hidden="true"><svg viewBox="0 0 720 44" preserveAspectRatio="none"><rect x="0" y="8" width="34" height="5" rx="2"/><rect x="45" y="17" width="34" height="5" rx="2"/><rect x="90" y="26" width="34" height="5" rx="2"/><rect x="135" y="14" width="34" height="5" rx="2"/><rect x="180" y="30" width="34" height="5" rx="2"/><rect x="225" y="20" width="34" height="5" rx="2"/><rect x="270" y="11" width="34" height="5" rx="2"/><rect x="315" y="24" width="34" height="5" rx="2"/><rect x="360" y="8" width="34" height="5" rx="2"/><rect x="405" y="17" width="34" height="5" rx="2"/><rect x="450" y="26" width="34" height="5" rx="2"/><rect x="495" y="14" width="34" height="5" rx="2"/><rect x="540" y="30" width="34" height="5" rx="2"/><rect x="585" y="20" width="34" height="5" rx="2"/><rect x="630" y="11" width="34" height="5" rx="2"/><rect x="675" y="24" width="34" height="5" rx="2"/></svg></span><em>Notas</em></li>
+        <li class="pista pista--g"><b>Violoncelo</b><span class="pista-som" aria-hidden="true"><svg viewBox="0 0 720 44" preserveAspectRatio="none"><rect x="0.0" y="18.5" width="3.4" height="7" rx="1.7"/><rect x="7.0" y="18.0" width="3.4" height="8" rx="1.7"/><rect x="14.0" y="16.0" width="3.4" height="12" rx="1.7"/><rect x="21.0" y="18.5" width="3.4" height="7" rx="1.7"/><rect x="28.0" y="18.0" width="3.4" height="8" rx="1.7"/><rect x="35.0" y="17.5" width="3.4" height="9" rx="1.7"/><rect x="42.0" y="20.0" width="3.4" height="4" rx="1.7"/><rect x="49.0" y="18.0" width="3.4" height="8" rx="1.7"/><rect x="56.0" y="17.0" width="3.4" height="10" rx="1.7"/><rect x="63.0" y="16.0" width="3.4" height="12" rx="1.7"/><rect x="70.0" y="20.0" width="3.4" height="4" rx="1.7"/><rect x="77.0" y="19.0" width="3.4" height="6" rx="1.7"/><rect x="84.0" y="20.0" width="3.4" height="4" rx="1.7"/><rect x="91.0" y="15.5" width="3.4" height="13" rx="1.7"/><rect x="98.0" y="16.0" width="3.4" height="12" rx="1.7"/><rect x="105.0" y="20.5" width="3.4" height="3" rx="1.7"/><rect x="112.0" y="14.0" width="3.4" height="16" rx="1.7"/><rect x="119.0" y="14.0" width="3.4" height="16" rx="1.7"/><rect x="126.0" y="16.0" width="3.4" height="12" rx="1.7"/><rect x="133.0" y="16.0" width="3.4" height="12" rx="1.7"/><rect x="140.0" y="19.5" width="3.4" height="5" rx="1.7"/><rect x="147.0" y="20.5" width="3.4" height="3" rx="1.7"/><rect x="154.0" y="16.5" width="3.4" height="11" rx="1.7"/><rect x="161.0" y="20.0" width="3.4" height="4" rx="1.7"/><rect x="168.0" y="19.0" width="3.4" height="6" rx="1.7"/><rect x="175.0" y="18.5" width="3.4" height="7" rx="1.7"/><rect x="182.0" y="20.0" width="3.4" height="4" rx="1.7"/><rect x="189.0" y="17.0" width="3.4" height="10" rx="1.7"/><rect x="196.0" y="17.0" width="3.4" height="10" rx="1.7"/><rect x="203.0" y="13.5" width="3.4" height="17" rx="1.7"/><rect x="210.0" y="16.0" width="3.4" height="12" rx="1.7"/><rect x="217.0" y="15.0" width="3.4" height="14" rx="1.7"/><rect x="224.0" y="16.0" width="3.4" height="12" rx="1.7"/><rect x="231.0" y="15.0" width="3.4" height="14" rx="1.7"/><rect x="238.0" y="16.5" width="3.4" height="11" rx="1.7"/><rect x="245.0" y="18.0" width="3.4" height="8" rx="1.7"/><rect x="252.0" y="11.5" width="3.4" height="21" rx="1.7"/><rect x="259.0" y="11.5" width="3.4" height="21" rx="1.7"/><rect x="266.0" y="13.0" width="3.4" height="18" rx="1.7"/><rect x="273.0" y="14.0" width="3.4" height="16" rx="1.7"/><rect x="280.0" y="17.5" width="3.4" height="9" rx="1.7"/><rect x="287.0" y="18.0" width="3.4" height="8" rx="1.7"/><rect x="294.0" y="17.5" width="3.4" height="9" rx="1.7"/><rect x="301.0" y="19.5" width="3.4" height="5" rx="1.7"/><rect x="308.0" y="13.0" width="3.4" height="18" rx="1.7"/><rect x="315.0" y="16.5" width="3.4" height="11" rx="1.7"/><rect x="322.0" y="12.0" width="3.4" height="20" rx="1.7"/><rect x="329.0" y="16.5" width="3.4" height="11" rx="1.7"/><rect x="336.0" y="10.5" width="3.4" height="23" rx="1.7"/><rect x="343.0" y="11.5" width="3.4" height="21" rx="1.7"/><rect x="350.0" y="20.0" width="3.4" height="4" rx="1.7"/><rect x="357.0" y="18.0" width="3.4" height="8" rx="1.7"/><rect x="364.0" y="10.5" width="3.4" height="23" rx="1.7"/><rect x="371.0" y="15.0" width="3.4" height="14" rx="1.7"/><rect x="378.0" y="9.5" width="3.4" height="25" rx="1.7"/><rect x="385.0" y="15.5" width="3.4" height="13" rx="1.7"/><rect x="392.0" y="19.0" width="3.4" height="6" rx="1.7"/><rect x="399.0" y="13.0" width="3.4" height="18" rx="1.7"/><rect x="406.0" y="11.5" width="3.4" height="21" rx="1.7"/><rect x="413.0" y="17.0" width="3.4" height="10" rx="1.7"/><rect x="420.0" y="19.0" width="3.4" height="6" rx="1.7"/><rect x="427.0" y="16.0" width="3.4" height="12" rx="1.7"/><rect x="434.0" y="9.0" width="3.4" height="26" rx="1.7"/><rect x="441.0" y="11.0" width="3.4" height="22" rx="1.7"/><rect x="448.0" y="18.5" width="3.4" height="7" rx="1.7"/><rect x="455.0" y="17.0" width="3.4" height="10" rx="1.7"/><rect x="462.0" y="18.5" width="3.4" height="7" rx="1.7"/><rect x="469.0" y="19.0" width="3.4" height="6" rx="1.7"/><rect x="476.0" y="10.5" width="3.4" height="23" rx="1.7"/><rect x="483.0" y="17.5" width="3.4" height="9" rx="1.7"/><rect x="490.0" y="13.0" width="3.4" height="18" rx="1.7"/><rect x="497.0" y="14.0" width="3.4" height="16" rx="1.7"/><rect x="504.0" y="17.5" width="3.4" height="9" rx="1.7"/><rect x="511.0" y="10.5" width="3.4" height="23" rx="1.7"/><rect x="518.0" y="18.0" width="3.4" height="8" rx="1.7"/><rect x="525.0" y="11.5" width="3.4" height="21" rx="1.7"/><rect x="532.0" y="18.0" width="3.4" height="8" rx="1.7"/><rect x="539.0" y="14.0" width="3.4" height="16" rx="1.7"/><rect x="546.0" y="17.0" width="3.4" height="10" rx="1.7"/><rect x="553.0" y="16.0" width="3.4" height="12" rx="1.7"/><rect x="560.0" y="7.0" width="3.4" height="30" rx="1.7"/><rect x="567.0" y="9.0" width="3.4" height="26" rx="1.7"/><rect x="574.0" y="15.5" width="3.4" height="13" rx="1.7"/><rect x="581.0" y="7.5" width="3.4" height="29" rx="1.7"/><rect x="588.0" y="16.5" width="3.4" height="11" rx="1.7"/><rect x="595.0" y="14.0" width="3.4" height="16" rx="1.7"/><rect x="602.0" y="8.0" width="3.4" height="28" rx="1.7"/><rect x="609.0" y="10.5" width="3.4" height="23" rx="1.7"/><rect x="616.0" y="18.0" width="3.4" height="8" rx="1.7"/><rect x="623.0" y="5.5" width="3.4" height="33" rx="1.7"/><rect x="630.0" y="16.5" width="3.4" height="11" rx="1.7"/><rect x="637.0" y="15.5" width="3.4" height="13" rx="1.7"/><rect x="644.0" y="8.5" width="3.4" height="27" rx="1.7"/><rect x="651.0" y="14.5" width="3.4" height="15" rx="1.7"/><rect x="658.0" y="15.0" width="3.4" height="14" rx="1.7"/><rect x="665.0" y="18.0" width="3.4" height="8" rx="1.7"/><rect x="672.0" y="20.5" width="3.4" height="3" rx="1.7"/><rect x="679.0" y="17.5" width="3.4" height="9" rx="1.7"/><rect x="686.0" y="19.5" width="3.4" height="5" rx="1.7"/><rect x="693.0" y="17.5" width="3.4" height="9" rx="1.7"/><rect x="700.0" y="18.5" width="3.4" height="7" rx="1.7"/><rect x="707.0" y="18.0" width="3.4" height="8" rx="1.7"/></svg></span><em>Gravação</em></li>
+        <li class="pista pista--n"><b>Baixo</b><span class="pista-som" aria-hidden="true"><svg viewBox="0 0 720 44" preserveAspectRatio="none"><rect x="0" y="30" width="78" height="5" rx="2"/><rect x="90" y="30" width="78" height="5" rx="2"/><rect x="180" y="30" width="78" height="5" rx="2"/><rect x="270" y="30" width="78" height="5" rx="2"/><rect x="360" y="24" width="78" height="5" rx="2"/><rect x="450" y="24" width="78" height="5" rx="2"/><rect x="540" y="34" width="78" height="5" rx="2"/><rect x="630" y="34" width="78" height="5" rx="2"/></svg></span><em>Notas</em></li>
+        <li class="pista pista--g"><b>Percussão</b><span class="pista-som" aria-hidden="true"><svg viewBox="0 0 720 44" preserveAspectRatio="none"><rect x="450.0" y="15.5" width="3.4" height="13" rx="1.7"/><rect x="457.0" y="12.0" width="3.4" height="20" rx="1.7"/><rect x="464.0" y="15.5" width="3.4" height="13" rx="1.7"/><rect x="471.0" y="14.0" width="3.4" height="16" rx="1.7"/><rect x="478.0" y="15.0" width="3.4" height="14" rx="1.7"/><rect x="485.0" y="20.0" width="3.4" height="4" rx="1.7"/><rect x="492.0" y="20.5" width="3.4" height="3" rx="1.7"/><rect x="499.0" y="18.5" width="3.4" height="7" rx="1.7"/><rect x="506.0" y="15.0" width="3.4" height="14" rx="1.7"/><rect x="513.0" y="16.0" width="3.4" height="12" rx="1.7"/><rect x="520.0" y="8.0" width="3.4" height="28" rx="1.7"/><rect x="527.0" y="15.5" width="3.4" height="13" rx="1.7"/><rect x="540.0" y="15.5" width="3.4" height="13" rx="1.7"/><rect x="547.0" y="12.0" width="3.4" height="20" rx="1.7"/><rect x="554.0" y="15.5" width="3.4" height="13" rx="1.7"/><rect x="561.0" y="14.0" width="3.4" height="16" rx="1.7"/><rect x="568.0" y="15.0" width="3.4" height="14" rx="1.7"/><rect x="575.0" y="20.0" width="3.4" height="4" rx="1.7"/><rect x="582.0" y="20.5" width="3.4" height="3" rx="1.7"/><rect x="589.0" y="18.5" width="3.4" height="7" rx="1.7"/><rect x="596.0" y="15.0" width="3.4" height="14" rx="1.7"/><rect x="603.0" y="16.0" width="3.4" height="12" rx="1.7"/><rect x="610.0" y="8.0" width="3.4" height="28" rx="1.7"/><rect x="617.0" y="15.5" width="3.4" height="13" rx="1.7"/><rect x="630.0" y="15.5" width="3.4" height="13" rx="1.7"/><rect x="637.0" y="12.0" width="3.4" height="20" rx="1.7"/><rect x="644.0" y="15.5" width="3.4" height="13" rx="1.7"/><rect x="651.0" y="14.0" width="3.4" height="16" rx="1.7"/><rect x="658.0" y="15.0" width="3.4" height="14" rx="1.7"/><rect x="665.0" y="20.0" width="3.4" height="4" rx="1.7"/><rect x="672.0" y="20.5" width="3.4" height="3" rx="1.7"/><rect x="679.0" y="18.5" width="3.4" height="7" rx="1.7"/><rect x="686.0" y="15.0" width="3.4" height="14" rx="1.7"/><rect x="693.0" y="16.0" width="3.4" height="12" rx="1.7"/><rect x="700.0" y="8.0" width="3.4" height="28" rx="1.7"/><rect x="707.0" y="15.5" width="3.4" height="13" rx="1.7"/></svg></span><em>Loop gravado</em></li>
+        <li class="pista pista--n"><b>Pad</b><span class="pista-som" aria-hidden="true"><svg viewBox="0 0 720 44" preserveAspectRatio="none"><rect x="0" y="8" width="172" height="5" rx="2"/><rect x="0" y="20" width="172" height="5" rx="2"/><rect x="0" y="33" width="172" height="5" rx="2"/><rect x="180" y="11" width="172" height="5" rx="2"/><rect x="180" y="23" width="172" height="5" rx="2"/><rect x="180" y="33" width="172" height="5" rx="2"/><rect x="360" y="8" width="172" height="5" rx="2"/><rect x="360" y="20" width="172" height="5" rx="2"/><rect x="360" y="33" width="172" height="5" rx="2"/><rect x="540" y="11" width="172" height="5" rx="2"/><rect x="540" y="23" width="172" height="5" rx="2"/><rect x="540" y="33" width="172" height="5" rx="2"/></svg></span><em>Notas</em></li>
+      </ul>
+    </figure>
+    <p class="legenda">Exemplo de projeto. Em amarelo, notas que você pode mudar. Em branco, som gravado.</p>
+    <ul class="chatm-tres">
+      <li><h3>Dá para abrir</h3><p>Cada instrumento fica no seu canal. Mude uma nota, troque o som ou refaça só um trecho.</p></li>
+      <li><h3>Você sabe de onde veio</h3><p>Loops e instrumentos do Splice, do Arcade, da sua biblioteca e do seu Mac.</p></li>
+      <li><h3>Você dirige</h3><p>O chat sugere e executa. O que fica na música é você quem decide.</p></li>
+    </ul>
+    <div class="studio-fim">
+      <p><b>Vai lançar no streaming?</b> <a href="musica-e-ia.html">Veja o que as plataformas e a lei dizem sobre som feito com IA.</a></p>
+      <div class="studio-botoes">
+        <a class="botao botao--tinta botao--g" href="chat-music.html">Conhecer o Chat Music</a>
+        <button class="botao botao--fio botao--g" type="button" data-video="midia/videos/chat-pt.mp4" data-capa="midia/videos/chat-pt.jpg" data-nome="O chat do Timeline Studio">Ver em vídeo · 1:46</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="studio mao" id="hand-control">
+    <div class="aberto-topo">
+      <h2>Timeline Hand Control.</h2>
+      <div>
+        <span class="selo">Em breve</span>
+        <p>Toque sem teclado: a câmera do Mac vê as suas mãos e a mesa vira instrumento. É um programa do Timeline: ele abre pelo botão da mão no canal MIDI do Studio e toca o som que estiver nesse canal.</p>
+      </div>
+    </div>
+    <div class="studio-video">
+      <video id="video-mao" controls playsinline preload="none" poster="midia/videos/hand-control-pt.jpg" width="1920" height="1080" aria-label="Vídeo do Timeline Hand Control, 39 segundos">
+        <source src="midia/videos/hand-control-pt.mp4" type="video/mp4">
+      </video>
+    </div>
+    <p class="legenda">39 segundos. Mãos e cena em 3D. A tela é a do programa, lendo essas mãos.</p>
+
+    <ol class="conversa">
+      <li>
+        <h3>Abra no canal</h3>
+        <p>Clique no botão da mão, no canal MIDI. A câmera liga e o canal fica pronto para receber.</p>
+      </li>
+      <li>
+        <h3>Apoie as mãos</h3>
+        <p>Dois segundos com as mãos paradas e ele acha a mesa. Sem luva, sem sensor.</p>
+      </li>
+      <li>
+        <h3>Toque</h3>
+        <p>Bata na mesa, use os dedos ou mexa a mão no ar. Bateu mais forte, tocou mais forte.</p>
+      </li>
+      <li>
+        <h3>Vira nota</h3>
+        <p>Com a gravação ligada, o que você tocou fica no canal. Depois dá para corrigir as notas e trocar o instrumento.</p>
+      </li>
+    </ol>
+
+    <h3 class="mao-sub">Seis jeitos de tocar</h3>
+    <ul class="mao-modos">
+      <li><h4>Madeira</h4><p>Bata a mão na mesa. Cada mão tem um som, e perto ou longe muda o grave e o agudo.</p></li>
+      <li><h4>Pads</h4><p>Quadrados na mesa, só com as notas do tom que você escolheu. Toque com os indicadores.</p></li>
+      <li><h4>Piano</h4><p>As teclas aparecem na mesa. Soa a tecla que a ponta do dedo encostar.</p></li>
+      <li><h4>Dedos</h4><p>Um som para cada dedo. Levante o dedo e ele toca.</p></li>
+      <li><h4>Corpo</h4><p>Bata no peito e faça a batida com o próprio corpo.</p></li>
+      <li><h4>Filtro</h4><p>Abra, feche, suba ou desça a mão no ar para abafar, abrir ou pôr eco na música.</p></li>
+    </ul>
+    <p class="legenda">A imagem da câmera não sai do seu Mac.</p>
+  </section>
+</main>
+
+<footer class="rodape">
+  <span>© 2026 TI ARTES E PROJETOS LTDA · CNPJ 17.927.729/0001-00<br>Travessa Oliveira Bello, 80, Centro, Curitiba, PR, CEP 80020-030</span>
+  <nav class="rodape-links" aria-label="Rodapé">
+    <a href="videos.html">Vídeos</a>
+    <a href="studio.html">Chat Studio por dentro</a>
+    <a href="conta.html">Minha conta</a>
+    <a href="musica-e-ia.html">Som e IA</a>
+    <a href="privacidade.html">Privacidade</a>
+    <a href="termos.html">Termos</a>
+    <a href="mailto:contato@eugeniofim.com">contato@eugeniofim.com</a>
+  </nav>
+</footer>
+
+<a class="whats" href="https://wa.me/5541991566444?text=Ol%C3%A1!%20Vim%20pelo%20site%20do%20Timeline%20SFX%20e%20quero%20saber%20mais." target="_blank" rel="noopener" aria-label="Falar pelo WhatsApp">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  <span>Fale no WhatsApp</span>
+</a>
+
+
+
+<dialog id="d-review" aria-label="Timeline SFX, completo">
+  <button class="fechar" type="button" id="fechar-review" aria-label="Fechar">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+  </button>
+  <video id="review" controls playsinline preload="none"></video>
+</dialog>
+
+<script src="paginas.js?v=1" defer></script>
+</body>
+</html>
