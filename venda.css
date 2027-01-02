@@ -101,3 +101,16 @@
   .perguntas { padding-block: 96px; } .perguntas summary { font-size: 19px; }
 }
 @media (prefers-reduced-motion: reduce) { .sincro-pista i, .sincro-pista i::before { transition: none; } }
+
+/* 02/01, depois das revisões de design e de venda: alvos de toque, foco visível no escuro e telas de 360 px */
+.plano-assinar { margin-top: 4px; padding: 12px 0; }
+.leva-seu :focus-visible, .sincro :focus-visible, .plano--destaque :focus-visible { outline-color: var(--amarelo); }
+.heroi-miudo a { display: inline-block; padding: 8px 0; }
+.link-sair { padding: 15px 10px; }
+.rodape-links { gap: 0 24px; } .rodape-links a { padding: 11px 0; }
+.studio-final { margin-top: 90px; padding-top: 44px; border-top: 1px solid var(--linha); }
+@media (max-width: 680px) {
+  .lingua > * { min-width: 44px; min-height: 44px; }
+  .portas .video-play { width: 32px; height: 32px; right: 8px; bottom: 8px; }
+}
+@media (max-width: 400px) { .marca--grande { --a: 44px; } .marca--grande .nome { font-size: 2.3rem; } }

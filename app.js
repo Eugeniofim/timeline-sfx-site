@@ -32,6 +32,8 @@ for (const a of document.querySelectorAll('a[href^="#"]')) {
 
 // ---- o vídeo: toca mudo; o som só com o clique da pessoa
 const demo = $('#demo'), som = $('#som');
+// 02/01: quem pediu menos movimento ou economia de dados não recebe o filme tocando sozinho: ele fica parado, com os controles
+if (demo && (parado || navigator.connection?.saveData)) { demo.removeAttribute('autoplay'); demo.pause(); demo.controls = true; }
 function ligarSom(ligar, doComeco) {
   demo.muted = !ligar;
   if (ligar && doComeco) demo.currentTime = 0;
@@ -149,7 +151,7 @@ if (parado || !temWebGL) {
     if (!e.isIntersecting) return;
     vigia.disconnect();
     iniciar().catch(() => document.documentElement.classList.add('sem-movimento'));
-  }, { rootMargin: '150% 0px' });
+  }, { rootMargin: '60% 0px' });
   vigia.observe($('.cena'));
 }
 

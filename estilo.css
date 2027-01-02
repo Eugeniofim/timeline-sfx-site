@@ -296,7 +296,7 @@ h1, h2 { font-family: var(--titulo); font-weight: 800; font-stretch: 125%; font-
 
 /* os vídeos (23/12): três completos em cima, seis curtos embaixo; tocam no mesmo diálogo */
 .videos { padding: 150px var(--margem) 0; }
-.videos h2 { font-size: clamp(2.5rem, 5.5vw, 6.2rem); }
+.videos h1, .videos h2 { font-size: clamp(2.5rem, 5.5vw, 6.2rem); }
 .videos-grade { display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px 20px; margin-top: 64px; }
 .videos-grade--curtos { margin-top: 28px; }
 .videos-grade--par { grid-template-columns: 1fr 1fr; }

@@ -71,7 +71,7 @@ function mostrarConta(s) {
   window.TLMedir?.conta(s);
   const email = s?.user?.email;
   $('#conta-texto').textContent = email ? tr(`Conta: ${email}. É esta conta que será liberada.`, `Account: ${email}. This is the account that will be unlocked.`)
-                                       : tr('Entre com a mesma conta que você usa no app.', 'Sign in with the same account you use in the app.');
+                                       : tr('Entre com o Google para assinar. Já usa o app? Use a mesma conta.', 'Sign in with Google to subscribe. Already use the app? Use the same account.');
   $('#entrar').hidden = !!email;
   $('#sair').hidden = !email;
   $('#portal').hidden = !email; $('#minha-conta').hidden = !email;
@@ -89,8 +89,8 @@ function retomar() {
   if (botao) comprar(botao, p);
 }
 const parametros = new URLSearchParams(location.search);
-if (parametros.has('pago')) avisar(tr('Pagamento enviado. Assim que ele cair, o plano libera sozinho e você recebe os dados no seu e-mail. Para usar, baixe o app na página inicial e entre com esta mesma conta.',
-  "Payment sent. As soon as it goes through, your plan unlocks on its own and you'll get the details by email. To use it, download the app from the home page and sign in with this same account."));
+if (parametros.has('pago')) avisar(tr('Pagamento enviado. Assim que ele cair, o plano libera sozinho e você recebe os dados no seu e-mail. Falta só baixar o app e entrar com esta mesma conta: o botão de baixar fica no fim da página inicial.',
+  "Payment sent. As soon as it goes through, your plan unlocks on its own and you'll get the details by email. All that's left is to download the app and sign in with this same account: the download button is at the end of the home page."));
 if (parametros.has('teste')) $('#teste').hidden = false;
 if (parametros.has('cancelou')) avisar(tr('O pagamento não foi concluído. Nada foi cobrado.', "The payment wasn't completed. You haven't been charged."));
 let escolhido = parametros.get('plano');
