@@ -109,13 +109,15 @@ if (parado || !temWebGL) {
 
   // o manifesto acende palavra por palavra
   const texto = $('#manifesto');
-  const palavras = texto.textContent.trim().split(/\s+/);
-  texto.setAttribute('aria-label', texto.textContent.trim());
-  texto.innerHTML = palavras.map((p) => `<span aria-hidden="true">${p}</span>`).join(' ');
-  gsap.fromTo(texto.children, { opacity: 0.16 }, {
-    opacity: 1, stagger: 0.5, ease: 'none',
-    scrollTrigger: { trigger: texto, start: 'top 80%', end: 'bottom 45%', scrub: true },
-  });
+  if (texto) {
+    const palavras = texto.textContent.trim().split(/\s+/);
+    texto.setAttribute('aria-label', texto.textContent.trim());
+    texto.innerHTML = palavras.map((p) => `<span aria-hidden="true">${p}</span>`).join(' ');
+    gsap.fromTo(texto.children, { opacity: 0.16 }, {
+      opacity: 1, stagger: 0.5, ease: 'none',
+      scrollTrigger: { trigger: texto, start: 'top 80%', end: 'bottom 45%', scrub: true },
+    });
+  }
 
   const iniciar = async () => {
     const { criarCena } = await import('./cena3d.js');

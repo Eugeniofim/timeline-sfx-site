@@ -5,7 +5,7 @@
 <script src="../lingua.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Testar agora | Timeline SFX</title>
-<meta name="description" content="Ouça um vídeo mudo ganhar som, ligue e desligue cada camada e ponha uma música no mesmo vídeo, direto no navegador.">
+<meta name="description" content="Ouça um vídeo mudo ganhar o desenho de som, ligue e desligue cada camada e ponha uma música no mesmo vídeo, direto no navegador.">
 <meta name="timeline-api" content="desligado">
 <meta name="theme-color" content="#EFE6D6">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -50,26 +50,26 @@
           <input type="range" id="inicio" min="0" max="0" step="0.1" value="0">
           <output id="faixa" for="inicio"></output>
         </div>
-        <div class="acoes"><button type="button" class="botao botao--tinta botao--g" id="fazer">Pôr som</button><button type="button" class="botao botao--fio botao--g" id="outro">Trocar vídeo</button></div>
+        <div class="acoes"><button type="button" class="botao botao--tinta botao--g" id="fazer">Fazer o desenho de som</button><button type="button" class="botao botao--fio botao--g" id="outro">Trocar vídeo</button></div>
         <p class="nota" id="nota-entrar"></p>
       </div>
       <div data-tela="andando" hidden>
         <p class="etapa" id="etapa">Enviando o seu vídeo</p>
         <div class="barra" role="progressbar" aria-labelledby="etapa" aria-valuemin="0" aria-valuemax="100" id="barra"><i></i></div>
-        <p class="nota" id="nota-andando">Pode deixar esta página aberta ou voltar depois: o som continua sendo feito.</p>
+        <p class="nota" id="nota-andando">Pode deixar esta página aberta ou voltar depois: o desenho de som continua sendo feito.</p>
       </div>
       <div data-tela="pronto" hidden>
         <div class="toca" id="resultado"></div>
         <div class="acoes"><a class="botao botao--tinta botao--g" id="baixar" download>Baixar o vídeo</a><a class="botao botao--fio botao--g" href="../#valores">Ver os planos</a></div>
         <p class="nota">O teste sai com a marca do Timeline. Nos planos, o vídeo sai inteiro e com cada som na sua pista.</p>
-        <div class="musicas"><h3>Agora a música</h3><p>Escolha uma. O seu vídeo vai junto, já com os efeitos.</p><div class="capas" data-video="resultado"></div></div>
+        <div class="musicas"><h3>Agora a música</h3><p>Escolha uma. O seu vídeo vai junto, já com o desenho de som.</p><div class="capas" data-video="resultado"></div></div>
       </div>
       <div data-tela="erro" hidden>
         <p class="etapa" id="erro"></p>
         <div class="acoes"><button type="button" class="botao botao--tinta botao--g" id="de-novo">Tentar de novo</button><a class="botao botao--tinta botao--g" id="planos" href="../#valores">Ver os planos</a></div>
       </div>
       <div data-tela="fechado" hidden>
-        <p class="etapa">Os efeitos no seu vídeo saem no programa para Mac. A música já dá para pôr aqui.</p>
+        <p class="etapa">O desenho de som do seu vídeo sai no programa para Mac. A música já dá para pôr aqui.</p>
         <div class="acoes"><a class="botao botao--tinta botao--g" href="../#baixar">Baixar para Mac</a><a class="botao botao--fio botao--g" href="../open-your-track/">Pôr música no meu vídeo</a></div>
         <p class="nota">No programa, o teste é grátis: 15 segundos do seu vídeo, sem cartão.</p>
       </div>
