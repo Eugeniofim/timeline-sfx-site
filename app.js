@@ -40,7 +40,7 @@ function ligarSom(ligar, doComeco) {
   som.querySelector('span').textContent = ligar ? tr('Desligar o som', 'Turn sound off') : tr('Ligar o som', 'Turn sound on');
 }
 som.addEventListener('click', () => ligarSom(demo.muted, true));
-$('[data-ligar-som]').addEventListener('click', () => {
+$('[data-ligar-som]')?.addEventListener('click', () => {
   ligarSom(true, true);
   if (lenis) lenis.scrollTo('#palco-video', { offset: -90 }); else $('#palco-video').scrollIntoView();
 });
@@ -80,7 +80,7 @@ if (mao) {
 if (studio) {
   studio.addEventListener('play', () => { ligarSom(false); voz?.pausar(true); });
   for (const ev of ['pause', 'ended']) studio.addEventListener(ev, () => { if (!dlg.open) voz?.pausar(false); });
-  $('[data-ligar-som]').addEventListener('click', () => studio.pause());
+  $('[data-ligar-som]')?.addEventListener('click', () => studio.pause());
   som.addEventListener('click', () => studio.pause());
 }
 
