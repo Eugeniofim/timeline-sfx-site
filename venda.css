@@ -114,3 +114,24 @@
   .portas .video-play { width: 32px; height: 32px; right: 8px; bottom: 8px; }
 }
 @media (max-width: 400px) { .marca--grande { --a: 44px; } .marca--grande .nome { font-size: 2.3rem; } }
+
+/* 02/01, o topo refeito depois da crítica dele ("melhora essa disposição visual"): uma coluna só, o destaque inteiro numa linha, uma linha miúda no lugar de três */
+.heroi { padding-top: clamp(32px, 4.6vw, 72px); }
+.heroi h1 { max-width: none; font-size: clamp(2rem, 4.55vw, 5.6rem); line-height: 1.02; text-wrap: balance; }
+.heroi h1 mark { white-space: nowrap; }
+.heroi-pe { flex-direction: column; align-items: flex-start; gap: 30px; margin-top: clamp(22px, 2.4vw, 34px); }
+.heroi-pe > p { max-width: 50ch; font-size: clamp(19px, 1.7vw, 23px); line-height: 1.38; }
+.heroi-venda { width: 100%; }
+.heroi-acoes { flex-wrap: wrap; }
+.heroi-pe p.heroi-miudo { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 0; margin-top: 18px; font-size: 16px; line-height: 1.5; }
+.heroi-miudo span::after { content: '·'; margin: 0 10px; color: var(--tinta-2); }
+.heroi-miudo a { display: inline-block; padding: 8px 0; font-weight: 600; color: var(--tinta); }
+.heroi .video-cena { margin-top: clamp(40px, 4.4vw, 64px); }
+@media (max-width: 1000px) { .heroi-miudo span:last-of-type::after { display: none; } .heroi-pe p.heroi-miudo a { flex-basis: 100%; } }
+@media (max-width: 680px) {
+  .heroi h1 { font-size: 7.3vw; line-height: 1.08; }
+  .heroi-pe { gap: 22px; }
+  .heroi-pe p.heroi-miudo { display: block; margin-top: 14px; font-size: 15px; }
+  .heroi-miudo span::after { margin: 0 7px; }
+  .heroi-miudo a { display: block; }
+}
