@@ -87,7 +87,7 @@ h1, h2 { font-family: var(--titulo); font-weight: 800; font-stretch: 125%; font-
 
 /* Timeline Studio (21/12/2026) */
 .studio { padding: 150px var(--margem) 0; }
-.studio h2 { font-size: clamp(2.5rem, 5.5vw, 6.2rem); }
+.studio h1, .studio h2 { font-size: clamp(2.5rem, 5.5vw, 6.2rem); }
 .selo { display: inline-block; margin-bottom: 14px; padding: 7px 14px; border-radius: 999px; background: var(--amarelo); font-size: 15px; font-weight: 600; line-height: 1.2; }
 .studio-video { margin-top: 56px; border-radius: var(--raio); overflow: hidden; background: var(--palco); }
 .studio-video video { width: 100%; height: auto; aspect-ratio: 16 / 9; }
